@@ -57,30 +57,7 @@ function App() {
 
   return (
   <>
-    <div className="orientation-gate" role="status" aria-live="polite">
-      <div className="orientation-gate-content">
-        <div className="orientation-icon">
-          <span>↻</span>
-        </div>
-
-        <span className="orientation-label">
-          ETE 007 — OPERATION: INNOVATION
-        </span>
-
-        <h1>ROTATE YOUR DEVICE</h1>
-
-        <p>
-          This mission is optimised for landscape orientation.
-          Turn your device sideways to access the operation.
-        </p>
-
-        <div className="orientation-divider" />
-
-        <span className="orientation-status">
-          AWAITING LANDSCAPE ORIENTATION...
-        </span>
-      </div>
-    </div>
+    <main className="ete-site"></main>
 
     <main className="ete-site">
 
