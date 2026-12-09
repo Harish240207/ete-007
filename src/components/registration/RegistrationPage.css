@@ -1,0 +1,1250 @@
+
+/* =========================================================
+   ETE 007 — CLASSIFIED MISSION REGISTRATION
+   Vintage Intelligence Dossier / Parchment Design
+========================================================= */
+
+.registration-page {
+  --paper: #e9dfc8;
+  --paper-light: #f1e9d7;
+  --paper-dark: #d8cbb0;
+  --ink: #252019;
+  --ink-soft: #665c4c;
+  --red: #963c32;
+  --red-dark: #792b25;
+  --line: rgba(54, 45, 33, 0.48);
+
+  position: relative;
+  min-height: 100vh;
+  padding: 0 5%;
+  overflow: hidden;
+  color: var(--ink);
+  background: #c9bda5;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+.registration-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 12% 18%,
+      rgba(116, 77, 38, 0.13),
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 88% 78%,
+      rgba(103, 67, 35, 0.16),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      transparent 45%,
+      rgba(64, 46, 27, 0.16) 100%
+    ),
+    #c9bda5;
+}
+
+.registration-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   TOP NAVIGATION
+========================================================= */
+
+.registration-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  gap: 20px;
+  color: #e8dfcd;
+}
+
+.registration-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border: none;
+  background: transparent;
+  color: #e8dfcd;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.registration-back:hover {
+  color: #c5a45d;
+}
+
+.registration-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.registration-brand span {
+  color: #c5a45d;
+}
+
+.registration-classification {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #c5a45d;
+  text-align: right;
+}
+
+/* =========================================================
+   MAIN DOCUMENT
+========================================================= */
+
+.registration-document {
+  position: relative;
+  width: 100%;
+  margin: 15px auto 55px;
+  padding: 35px 55px 25px;
+  background:
+    radial-gradient(
+      ellipse at 4% 8%,
+      rgba(105, 76, 39, 0.11),
+      transparent 25%
+    ),
+    radial-gradient(
+      ellipse at 95% 91%,
+      rgba(105, 76, 39, 0.12),
+      transparent 27%
+    ),
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.2),
+      transparent 45%,
+      rgba(105, 76, 39, 0.06)
+    ),
+    var(--paper);
+
+  border: 1px solid rgba(46, 37, 26, 0.7);
+
+  box-shadow:
+    0 25px 70px rgba(24, 18, 12, 0.28),
+    0 4px 12px rgba(24, 18, 12, 0.12),
+    inset 0 0 60px rgba(110, 82, 47, 0.08);
+}
+
+.registration-document::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(64, 51, 35, 0.28);
+  pointer-events: none;
+}
+
+.registration-document::after {
+  content: 'FODSE INTELLIGENCE DIVISION';
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-32deg);
+  font-family: 'Cinzel', serif;
+  font-size: clamp(25px, 5vw, 65px);
+  font-weight: 700;
+  letter-spacing: 8px;
+  white-space: nowrap;
+  color: rgba(80, 66, 43, 0.035);
+  pointer-events: none;
+}
+
+/* =========================================================
+   DOCUMENT TOPLINE
+========================================================= */
+
+.document-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--ink-soft);
+}
+
+.registration-title-area {
+  position: relative;
+  padding: 45px 0 35px;
+}
+
+.document-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--red-dark);
+}
+
+.registration-title-area h1 {
+  margin: 13px 0 12px;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(30px, 5vw, 49px);
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  color: #211c15;
+}
+
+.registration-title-area p {
+  max-width: 570px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.9;
+  color: var(--ink-soft);
+}
+
+.confidential-stamp {
+  position: absolute;
+  top: 45px;
+  right: 5px;
+  padding: 9px 13px;
+  border: 3px double var(--red);
+  color: var(--red);
+  font-family: 'Courier New', monospace;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  transform: rotate(-12deg);
+  opacity: 0.83;
+}
+
+/* =========================================================
+   DIVIDERS
+========================================================= */
+
+.document-divider {
+  position: relative;
+  height: 1px;
+  margin: 23px 0;
+  background: rgba(54, 45, 33, 0.43);
+}
+
+.document-divider::after {
+  content: '◆';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 0 10px;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  color: var(--red);
+  font-size: 9px;
+}
+
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
+
+.registration-section {
+  position: relative;
+  margin: 30px 0;
+}
+
+.registration-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.section-heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border: 1px solid rgba(48, 40, 29, 0.65);
+  color: var(--red);
+}
+
+.registration-section-heading h2 {
+  margin: 5px 0 0;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--ink);
+}
+
+/* =========================================================
+   TEAM MEMBER DOSSIERS
+========================================================= */
+
+.registration-member {
+  position: relative;
+  padding: 23px;
+  border: 1px solid rgba(57, 47, 34, 0.48);
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.member-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 23px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(57, 47, 34, 0.4);
+}
+
+.member-heading h3 {
+  margin: 6px 0 0;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.leader-stamp {
+  padding: 6px 9px;
+  border: 2px solid var(--red);
+  color: var(--red);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transform: rotate(-5deg);
+}
+
+.member-entry {
+  margin-top: 22px;
+}
+
+.member-entry:not(:last-child) {
+  padding-bottom: 22px;
+  border-bottom: 1px dashed rgba(57, 47, 34, 0.42);
+}
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+.registration-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px 25px;
+}
+
+.registration-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 9px;
+}
+
+.field-full {
+  grid-column: 1 / -1;
+}
+
+.registration-field label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #40372a;
+}
+
+.registration-field input,
+.registration-field select {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: none;
+  border-bottom: 1px dotted rgba(46, 37, 26, 0.72);
+  border-radius: 0;
+  outline: none;
+  background: rgba(255, 255, 255, 0.13);
+  color: #252019;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 12px;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.registration-field input::placeholder {
+  color: rgba(70, 59, 44, 0.55);
+  font-style: italic;
+}
+
+.registration-field input:focus,
+.registration-field select:focus {
+  border-bottom: 2px solid var(--red);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.registration-field select {
+  cursor: pointer;
+}
+
+.registration-field select option {
+  background: var(--paper-light);
+  color: var(--ink);
+}
+
+.field-note {
+  font-size: 9px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* =========================================================
+   DECLARATION
+========================================================= */
+
+.registration-declaration {
+  position: relative;
+  margin: 30px 0;
+  padding: 20px;
+  border: 1px solid rgba(57, 47, 34, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.declaration-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 16px;
+  cursor: pointer;
+}
+
+.declaration-checkbox input {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+
+.declaration-checkbox span {
+  font-size: 10px;
+  line-height: 1.9;
+  color: #40372a;
+}
+
+/* =========================================================
+   SUBMISSION
+========================================================= */
+
+.registration-submit-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 17px;
+  padding: 20px 0 30px;
+  text-align: center;
+}
+
+.submit-classification {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--red);
+}
+
+.registration-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 54px;
+  padding: 0 30px;
+  border: 1px solid #231d16;
+  background: #28221b;
+  color: #e9dfc8;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.registration-submit:hover {
+  background: var(--red-dark);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.registration-submit:active {
+  transform: translateY(0);
+}
+
+.registration-message {
+  max-width: 520px;
+  padding: 12px 15px;
+  border: 1px solid rgba(70, 90, 48, 0.5);
+  background: rgba(112, 126, 78, 0.1);
+  color: #43502e;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   DOCUMENT FOOTER
+========================================================= */
+
+.registration-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 768px) {
+  .registration-page {
+    padding: 0 3%;
+  }
+
+  .registration-topbar {
+    min-height: 68px;
+    gap: 10px;
+  }
+
+  .registration-back {
+    font-size: 8px;
+    letter-spacing: 0.7px;
+  }
+
+  .registration-brand {
+    font-size: 19px;
+  }
+
+  .registration-classification {
+    font-size: 7px;
+    letter-spacing: 0.7px;
+  }
+
+  .registration-document {
+    margin-top: 10px;
+    padding: 25px 25px 20px;
+  }
+
+  .registration-title-area {
+    padding: 35px 0 30px;
+  }
+
+  .registration-title-area h1 {
+    max-width: 80%;
+    font-size: 32px;
+  }
+
+  .confidential-stamp {
+    top: 20px;
+    right: 0;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .registration-section-heading h2 {
+    font-size: 16px;
+  }
+
+  .registration-member {
+    padding: 17px;
+  }
+}
+
+@media (max-width: 520px) {
+  .registration-page {
+    padding: 0 12px;
+  }
+
+  .registration-topbar {
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+
+  .registration-back {
+    order: 1;
+  }
+
+  .registration-brand {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .registration-classification {
+    display: none;
+  }
+
+  .registration-document {
+    padding: 22px 17px 18px;
+    margin-bottom: 25px;
+  }
+
+  .registration-document::before {
+    inset: 5px;
+  }
+
+  .document-topline {
+    flex-wrap: wrap;
+    font-size: 7px;
+    gap: 8px;
+  }
+
+  .registration-title-area {
+    padding: 37px 0 25px;
+  }
+
+  .registration-title-area h1 {
+    max-width: 100%;
+    margin-top: 18px;
+    font-size: 27px;
+  }
+
+  .registration-title-area p {
+    font-size: 10px;
+  }
+
+  .confidential-stamp {
+    position: relative;
+    display: inline-block;
+    top: auto;
+    right: auto;
+    margin-top: 22px;
+    font-size: 12px;
+  }
+
+  .registration-fields {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .field-full {
+    grid-column: auto;
+  }
+
+  .registration-section-heading {
+    gap: 11px;
+  }
+
+  .registration-section-heading h2 {
+    font-size: 14px;
+  }
+
+  .section-heading-icon {
+    width: 37px;
+    height: 37px;
+  }
+
+  .registration-member {
+    padding: 15px 12px;
+  }
+
+  .member-heading {
+    align-items: flex-start;
+  }
+
+  .member-heading h3 {
+    font-size: 13px;
+  }
+
+  .leader-stamp {
+    font-size: 7px;
+    padding: 5px;
+  }
+
+  .registration-field input,
+  .registration-field select {
+    font-size: 11px;
+  }
+
+  .registration-declaration {
+    padding: 15px;
+  }
+
+  .registration-submit {
+    width: 100%;
+    padding: 0 12px;
+    font-size: 9px;
+    letter-spacing: 0.8px;
+  }
+
+  .registration-footer {
+    flex-direction: column;
+    text-align: center;
+    font-size: 7px;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+.registration-page button:focus-visible,
+.registration-page input:focus-visible,
+.registration-page select:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .registration-page *,
+  .registration-page *::before,
+  .registration-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+
+
+
+
+
+/* =========================================================
+   ETE 007 — WEATHERED INTELLIGENCE DOSSIER REDESIGN
+   Append this block at the END of RegistrationPage.css
+========================================================= */
+
+/* THE ROOM — OLD INTELLIGENCE OFFICE */
+
+.registration-page {
+  background: #211d17;
+  color: #282117;
+  padding-left: 5%;
+  padding-right: 5%;
+}
+
+.registration-background {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(119, 91, 54, 0.18), transparent 55%),
+    radial-gradient(ellipse at 5% 10%, rgba(0, 0, 0, 0.45), transparent 45%),
+    radial-gradient(ellipse at 95% 90%, rgba(0, 0, 0, 0.5), transparent 45%),
+    repeating-linear-gradient(
+      93deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    #29231b;
+}
+
+/* THE PHYSICAL FILE — LAYERED PAPER */
+
+.registration-document {
+  isolation: isolate;
+  overflow: visible;
+  transform: rotate(-0.18deg);
+
+  background-color: #d9c9a8;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 8% 12%, rgba(91, 58, 25, 0.28), transparent 23%),
+    radial-gradient(ellipse at 94% 18%, rgba(106, 69, 32, 0.21), transparent 21%),
+    radial-gradient(ellipse at 12% 88%, rgba(105, 72, 36, 0.24), transparent 25%),
+    radial-gradient(ellipse at 88% 92%, rgba(91, 58, 25, 0.27), transparent 22%),
+    radial-gradient(ellipse at 50% 48%, #e9dfc8 0%, #dfd0af 65%, #c9b58f 100%);
+
+  background-blend-mode: multiply, multiply, multiply, multiply, multiply, normal;
+
+  border: 1px solid #766345;
+
+  box-shadow:
+    0 2px 0 #b9a782,
+    0 5px 0 #a18d69,
+    0 8px 0 #796748,
+    0 18px 25px rgba(0, 0, 0, 0.32),
+    0 35px 65px rgba(0, 0, 0, 0.4),
+    inset 0 0 45px rgba(95, 63, 29, 0.18),
+    inset 0 0 7px rgba(64, 45, 23, 0.24);
+}
+
+/* AGED PAPER BORDER */
+
+.registration-document::before {
+  z-index: 0;
+  inset: 11px;
+
+  border: 1px solid rgba(72, 54, 31, 0.48);
+
+  background:
+    linear-gradient(90deg, rgba(92, 64, 34, 0.12), transparent 5%, transparent 95%, rgba(92, 64, 34, 0.12)),
+    linear-gradient(180deg, rgba(92, 64, 34, 0.1), transparent 5%, transparent 95%, rgba(92, 64, 34, 0.12));
+
+  box-shadow:
+    inset 0 0 25px rgba(87, 58, 28, 0.12);
+
+  pointer-events: none;
+}
+
+/* FADED CLASSIFIED WATERMARK */
+
+.registration-document::after {
+  z-index: 0;
+
+  content: 'PROPERTY OF INTELLIGENCE DIVISION';
+
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: clamp(17px, 3vw, 36px);
+  letter-spacing: 5px;
+  font-weight: 900;
+
+  color: rgba(105, 53, 37, 0.075);
+
+  transform: translate(-50%, -50%) rotate(-38deg);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* KEEP DOCUMENT CONTENT ABOVE TEXTURE */
+
+.registration-document > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* TOP FILE IDENTIFICATION */
+
+.document-topline {
+  border-bottom: 2px solid rgba(48, 37, 24, 0.55);
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  color: #51432f;
+}
+
+.document-topline span:first-child::before {
+  content: '● ';
+  color: #8e3329;
+}
+
+/* DOCUMENT TITLE — STAMPED TYPE */
+
+.registration-title-area h1 {
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  color: #251d14;
+
+  text-shadow:
+    0.7px 0.4px rgba(34, 24, 14, 0.45),
+    -0.3px 0 rgba(34, 24, 14, 0.25);
+}
+
+.registration-title-area p {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  color: #51432f;
+  font-size: 11px;
+}
+
+/* DISTRESSED RED CLASSIFICATION STAMP */
+
+.confidential-stamp {
+  border: 4px double #92382e;
+  color: #92382e;
+
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+
+  text-shadow:
+    1px 0 rgba(146, 56, 46, 0.25),
+    -1px 0 rgba(146, 56, 46, 0.2);
+
+  box-shadow:
+    inset 0 0 4px rgba(146, 56, 46, 0.18),
+    0 0 1px rgba(146, 56, 46, 0.3);
+
+  opacity: 0.78;
+}
+
+/* SECTION DIVIDERS — OLD FILE MARKINGS */
+
+.document-divider {
+  height: 2px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(56, 43, 27, 0.65) 0px,
+      rgba(56, 43, 27, 0.65) 4px,
+      rgba(56, 43, 27, 0.25) 4px,
+      rgba(56, 43, 27, 0.25) 6px
+    );
+}
+
+.document-divider::after {
+  content: '✦';
+  color: #963c32;
+  font-size: 13px;
+}
+
+/* DOSSIER SECTION HEADINGS */
+
+.registration-section-heading h2 {
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #302419;
+}
+
+.document-label {
+  color: #85362c;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+/* OLD DOCUMENT FILE BOXES */
+
+.registration-member {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(85, 63, 34, 0.025) 0px,
+      rgba(85, 63, 34, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    rgba(111, 84, 49, 0.055);
+
+  border: 1px solid rgba(70, 51, 29, 0.62);
+
+  box-shadow:
+    0 2px 5px rgba(65, 45, 24, 0.1),
+    inset 0 0 15px rgba(94, 67, 37, 0.08);
+}
+
+.member-heading {
+  border-bottom: 1px dashed rgba(65, 48, 29, 0.7);
+}
+
+.member-heading h3 {
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+/* HANDLING MARKS — SUBTLE FILE WEAR */
+
+.registration-member:nth-of-type(odd) {
+  background-image:
+    radial-gradient(ellipse at 96% 7%, rgba(111, 76, 39, 0.09), transparent 20%),
+    linear-gradient(120deg, rgba(255, 255, 255, 0.1), transparent);
+}
+
+/* WRITING LINES — TYPEWRITTEN ENTRY AREAS */
+
+.registration-field label {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  color: #493b29;
+  letter-spacing: 1.7px;
+}
+
+.registration-field input,
+.registration-field select {
+  border: none;
+  border-bottom: 1px dashed rgba(60, 44, 26, 0.78);
+  border-radius: 0;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+
+  color: #302419;
+
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 12px;
+}
+
+.registration-field input::placeholder {
+  color: rgba(73, 57, 35, 0.58);
+  font-style: italic;
+}
+
+.registration-field input:focus,
+.registration-field select:focus {
+  border-bottom: 2px solid #8f392f;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* TEAM LEADER RUBBER STAMP */
+
+.leader-stamp {
+  border: 3px double #8f392f;
+  color: #8f392f;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  transform: rotate(-7deg);
+  opacity: 0.85;
+}
+
+/* DECLARATION — FINAL SIGNED RECORD */
+
+.registration-declaration {
+  border: 1px solid rgba(64, 46, 27, 0.7);
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(90, 64, 36, 0.025) 0px,
+      rgba(90, 64, 36, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    rgba(116, 87, 48, 0.06);
+}
+
+/* SUBMISSION — OFFICIAL FILE ACTION */
+
+.registration-submit {
+  border: 2px solid #251d14;
+  background: #30261b;
+  color: #e6d8b9;
+
+  box-shadow:
+    0 3px 0 #8d7755,
+    0 6px 12px rgba(36, 26, 15, 0.22);
+
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  letter-spacing: 1.5px;
+}
+
+.registration-submit:hover {
+  background: #85362c;
+  border-color: #672820;
+  color: #f3e7ce;
+}
+
+/* FOOTER — FILE ARCHIVE IDENTIFICATION */
+
+.registration-footer {
+  border-top: 2px solid rgba(54, 42, 27, 0.55);
+  color: #5a4932;
+  letter-spacing: 1.2px;
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+
+@media (max-width: 768px) {
+  .registration-document {
+    transform: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .registration-document {
+    transform: none;
+  }
+
+  .registration-document::after {
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+}
+
+
+/* Smooth scrolling for the registration page */
+html {
+  scroll-behavior: smooth;
+}
+
+.registration-page {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Avoid abrupt scrolling when navigating to form sections */
+.registration-page * {
+  scroll-margin-top: 24px;
+}
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   ETE 007 — FULL-SCREEN INTELLIGENCE DOSSIER
+========================================================= */
+
+/* Use the available viewport width */
+.registration-page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-left: clamp(14px, 2.2vw, 36px);
+  padding-right: clamp(14px, 2.2vw, 36px);
+  overflow-x: clip;
+}
+
+/* Remove the old 1050px restriction */
+.registration-container {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+}
+
+/* Expand the dossier across the available screen */
+.registration-document {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 100px);
+  min-height: calc(100svh - 100px);
+  margin: 12px auto 28px;
+  padding: clamp(28px, 3.2vw, 52px)
+           clamp(24px, 4.2vw, 68px)
+           30px;
+
+  /* Keep the document edges straight */
+  transform: none;
+  box-sizing: border-box;
+}
+
+/* Keep the top navigation aligned with the dossier */
+.registration-topbar {
+  width: 100%;
+  min-height: 76px;
+}
+
+/* Smooth anchor and programmatic scrolling */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+.registration-page {
+  scroll-behavior: smooth;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .registration-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .registration-document {
+    min-height: auto;
+    padding: 28px 24px;
+    margin-top: 10px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .registration-page {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .registration-document {
+    min-height: auto;
+    padding: 22px 17px 18px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   PERFORMANCE + SCROLLING FIX
+========================================================= */
+
+/* Preserve normal browser scrolling */
+.registration-page {
+  overflow-x: clip;
+  overflow-y: visible;
+  scroll-behavior: auto;
+}
+
+/* Remove expensive SVG turbulence texture.
+   Preserve the aged parchment appearance using gradients. */
+.registration-document {
+  background-image:
+    radial-gradient(
+      ellipse at 8% 12%,
+      rgba(91, 58, 25, 0.28),
+      transparent 23%
+    ),
+    radial-gradient(
+      ellipse at 94% 18%,
+      rgba(106, 69, 32, 0.21),
+      transparent 21%
+    ),
+    radial-gradient(
+      ellipse at 12% 88%,
+      rgba(105, 72, 36, 0.24),
+      transparent 25%
+    ),
+    radial-gradient(
+      ellipse at 88% 92%,
+      rgba(91, 58, 25, 0.27),
+      transparent 22%
+    ),
+    radial-gradient(
+      ellipse at 50% 48%,
+      #e9dfc8 0%,
+      #dfd0af 65%,
+      #c9b58f 100%
+    );
+
+  background-blend-mode: multiply, multiply, multiply, multiply, normal;
+
+  transform: none;
+}
+
+/* Keep ordinary scrolling responsive */
+html {
+  scroll-behavior: auto;
+}

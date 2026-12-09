@@ -1,0 +1,668 @@
+.ete-book-carousel {
+  --ete-book-gold: #c5a45d;
+  --ete-book-gold-light: #e3bd78;
+  --ete-book-muted: #92949a;
+  --ete-book-background: #0b0d10;
+
+  position: relative;
+  width: 100%;
+  min-height: 620px;
+  padding: 38px 0 28px;
+  color: #e8e8e8;
+  overflow: hidden;
+  isolation: isolate;
+
+  /* Use the parent Tracks section background */
+  background: transparent;
+}
+
+/* Top archive labels */
+
+.ete-bookshelf-label {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 7%;
+  color: var(--ete-book-muted);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.ete-bookshelf-label span:first-child {
+  color: var(--ete-book-gold);
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  letter-spacing: 3px;
+}
+
+/* Main 3D scene */
+
+.ete-book-scene {
+  position: relative;
+  width: 100%;
+  height: 425px;
+  margin-top: 12px;
+  overflow: hidden;
+  perspective: 1900px;
+  perspective-origin: 50% 45%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ete-book-scene.is-dragging {
+  cursor: grabbing;
+}
+
+.ete-book-track {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.ete-book-wrapper {
+  position: absolute;
+  bottom: 0;
+  transform-style: preserve-3d;
+  transform-origin: left bottom;
+  cursor: pointer;
+  outline: none;
+  will-change: transform;
+}
+
+.ete-book-wrapper:focus-visible {
+  outline: 2px solid var(--ete-book-gold);
+  outline-offset: 8px;
+}
+
+.ete-book {
+  position: relative;
+  width: 220px;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+}
+
+/* Shared faces */
+
+.ete-book-face {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Opening cover hinge */
+
+.ete-book-hinge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.ete-book-front {
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 5px 0 14px rgba(255, 255, 255, 0.08),
+    inset -7px 0 14px rgba(0, 0, 0, 0.22);
+}
+
+
+.ete-book-cover-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+
+/* Custom cover artwork */
+
+.ete-book-cover-art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 22px 19px;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.ete-book-cover-art::before {
+  position: absolute;
+  z-index: -1;
+  inset: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  content: '';
+}
+
+.ete-book-cover-art::after {
+  position: absolute;
+  z-index: -1;
+  top: 20%;
+  right: -42%;
+  width: 210px;
+  height: 210px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 18px rgba(255, 255, 255, 0.025),
+    0 0 0 38px rgba(255, 255, 255, 0.02),
+    0 0 0 58px rgba(255, 255, 255, 0.015);
+  content: '';
+}
+
+.ete-book-cover-edition {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  opacity: 0.75;
+}
+
+.ete-book-cover-symbol {
+  align-self: flex-end;
+  margin-top: auto;
+  margin-bottom: 12px;
+  font-family: 'Cinzel', serif;
+  font-size: 60px;
+  font-weight: 400;
+  line-height: 1;
+  opacity: 0.19;
+}
+
+.ete-book-cover-title {
+  max-width: 100%;
+  font-family: 'Cinzel', serif;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.ete-book-cover-rule {
+  width: 44px;
+  height: 2px;
+  margin: 15px 0 10px;
+}
+
+.ete-book-cover-subtitle {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  line-height: 1.6;
+  letter-spacing: 1.3px;
+  opacity: 0.8;
+}
+
+.ete-book-cover-footer {
+  align-self: flex-end;
+  margin-top: 20px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  opacity: 0.7;
+}
+
+/* Inside cover */
+
+.ete-book-inside {
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 100%;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.2),
+      transparent 12%,
+      transparent 90%,
+      rgba(0, 0, 0, 0.12)
+    ),
+    #d6cdbd;
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+/* Reading page visible behind the cover */
+
+.ete-book-page {
+  top: 2px;
+  left: 2px;
+  width: 216px;
+  height: calc(100% - 4px);
+  border-radius: 1px 3px 3px 1px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.06),
+      transparent 12%
+    ),
+    #eee9df;
+  color: #27231d;
+  box-shadow: inset -5px 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.ete-book-page-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 25px 16px;
+  text-align: center;
+}
+
+.ete-book-page-content > span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1.4px;
+  color: #777064;
+}
+
+.ete-book-page-content h3 {
+  margin-top: 30px;
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ete-book-page-content > div {
+  width: 30px;
+  height: 1px;
+  margin: 20px 0;
+  background: #a18a60;
+}
+
+.ete-book-page-content p {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  color: #777064;
+}
+
+/* Back cover */
+
+.ete-book-back {
+  top: 0;
+  left: 0;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Spine */
+
+.ete-book-spine {
+  top: 0;
+  height: 100%;
+  transform: rotateY(-90deg);
+  border-right: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow:
+    inset 5px 0 10px rgba(255, 255, 255, 0.12),
+    inset -5px 0 10px rgba(0, 0, 0, 0.25);
+}
+
+.ete-book-spine span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ete-book-spine small {
+  position: absolute;
+  bottom: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  opacity: 0.8;
+}
+
+/* Pages on the book edges */
+
+.ete-book-pages {
+  background-color: #e8e3d9;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.07) 2px,
+    rgba(0, 0, 0, 0.07) 3px
+  );
+}
+
+.ete-book-pages-right {
+  top: 0;
+  height: 100%;
+  transform: rotateY(90deg);
+}
+
+.ete-book-pages-top {
+  left: 0;
+  width: 220px;
+  transform: rotateX(90deg);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.07) 2px,
+    rgba(0, 0, 0, 0.07) 3px
+  );
+}
+
+.ete-book-pages-bottom {
+  left: 0;
+  width: 220px;
+  transform: rotateX(-90deg);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.07) 2px,
+    rgba(0, 0, 0, 0.07) 3px
+  );
+  box-shadow: 0 0 15px 5px rgba(0, 0, 0, 0.22);
+}
+
+/* Shelf lighting */
+
+.ete-book-scene::before {
+  position: absolute;
+  right: 8%;
+  bottom: 27px;
+  left: 8%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(197, 164, 93, 0.2),
+    rgba(197, 164, 93, 0.75),
+    rgba(197, 164, 93, 0.2),
+    transparent
+  );
+  box-shadow:
+    0 8px 20px rgba(197, 164, 93, 0.1),
+    0 15px 30px rgba(0, 0, 0, 0.5);
+  content: '';
+  pointer-events: none;
+}
+
+.ete-book-scene::after {
+  position: absolute;
+  right: 8%;
+  bottom: 0;
+  left: 8%;
+  height: 28px;
+  background: linear-gradient(
+    180deg,
+    rgba(197, 164, 93, 0.045),
+    rgba(0, 0, 0, 0.32)
+  );
+  border-bottom: 1px solid rgba(197, 164, 93, 0.12);
+  content: '';
+  pointer-events: none;
+}
+
+/* Selected track information */
+
+.ete-book-caption {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  width: min(100% - 14%, 1000px);
+  margin: 12px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(197, 164, 93, 0.2);
+}
+
+.ete-book-caption-label {
+  color: var(--ete-book-gold);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.ete-book-caption h3 {
+  margin-top: 9px;
+  color: #eee6d8;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ete-book-caption p {
+  max-width: 570px;
+  margin-top: 7px;
+  color: #9b9ca1;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.ete-book-caption-number {
+  flex-shrink: 0;
+  color: var(--ete-book-gold);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* Navigation instructions and progress */
+
+.ete-book-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: min(100% - 14%, 1000px);
+  margin: 27px auto 0;
+  color: #777b83;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.ete-book-progress {
+  position: relative;
+  width: 110px;
+  height: 2px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ete-book-progress-fill {
+  width: 0;
+  height: 100%;
+  background: var(--ete-book-gold);
+  will-change: width;
+}
+
+/* Close button */
+
+.ete-book-close {
+  position: absolute;
+  z-index: 300;
+  top: 28px;
+  right: 7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid rgba(197, 164, 93, 0.45);
+  border-radius: 2px;
+  background: rgba(11, 13, 16, 0.9);
+  color: var(--ete-book-gold-light);
+  cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.ete-book-close:hover {
+  border-color: var(--ete-book-gold);
+  background: rgba(197, 164, 93, 0.1);
+}
+
+/* Medium screens */
+
+@media (max-width: 900px) {
+  .ete-book-carousel {
+    min-height: 590px;
+  }
+
+  .ete-book-scene {
+    height: 400px;
+    perspective: 1500px;
+  }
+
+  .ete-book-controls {
+    gap: 12px;
+  }
+
+  .ete-book-caption {
+    width: 86%;
+  }
+}
+
+/* Tablets and phones */
+
+@media (max-width: 600px) {
+  .ete-book-carousel {
+    min-height: 550px;
+    padding-top: 25px;
+  }
+
+  .ete-bookshelf-label {
+    padding: 0 6%;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .ete-bookshelf-label span:first-child {
+    font-size: 13px;
+  }
+
+  .ete-book-scene {
+    height: 340px;
+    margin-top: 12px;
+    perspective: 1200px;
+  }
+
+  .ete-book-track {
+    bottom: 27px;
+  }
+
+  .ete-book {
+    transform-origin: left center;
+  }
+
+  .ete-book-caption {
+    width: 88%;
+    margin-top: 5px;
+    padding-top: 17px;
+    gap: 12px;
+  }
+
+  .ete-book-caption h3 {
+    font-size: 16px;
+  }
+
+  .ete-book-caption p {
+    font-size: 15px;
+  }
+
+  .ete-book-caption-number {
+    font-size: 9px;
+  }
+
+  .ete-book-controls {
+    width: 88%;
+    margin-top: 22px;
+    gap: 10px;
+    font-size: 7px;
+    letter-spacing: 0.7px;
+  }
+
+  .ete-book-progress {
+    width: 55px;
+  }
+
+  .ete-book-close {
+    top: 15px;
+    right: 6%;
+    min-height: 35px;
+    padding: 0 10px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ete-book-scene {
+    height: 310px;
+  }
+
+  .ete-book-controls {
+    gap: 7px;
+    font-size: 6px;
+  }
+
+  .ete-book-progress {
+    width: 40px;
+  }
+
+  .ete-book-caption h3 {
+    font-size: 14px;
+  }
+}
+
+/* Reduced motion preference */
+
+@media (prefers-reduced-motion: reduce) {
+  .ete-book-close {
+    transition: none;
+  }
+
+  .ete-book-carousel *,
+  .ete-book-carousel *::before,
+  .ete-book-carousel *::after {
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,325 @@
+
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import AboutSection from './components/about/AboutSection'
+import TimelineSection from './components/timeline/TimelineSection'
+import TracksSection from './components/tracks/TracksSection'
+import RegistrationPage from './components/registration/RegistrationPage'
+import {
+  Crosshair,
+  Menu,
+  X,
+  ChevronRight,
+  Radar,
+} from 'lucide-react'
+import './App.css'
+
+const navigation = [
+  'ABOUT',
+  'TIMELINE',
+  'TRACKS',
+  'SPONSORS',
+  'GALLERY',
+  'FAQ',
+  'CONTACT',
+]
+
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [introVisible, setIntroVisible] = useState(true)
+  const [showRegistration, setShowRegistration] = useState(false)
+
+  const scrollToSection = (section: string) => {
+    document.getElementById(section.toLowerCase())?.scrollIntoView({
+      behavior: 'smooth',
+    })
+    setMenuOpen(false)
+  }
+
+  const skipIntro = () => {
+    setIntroVisible(false)
+  }
+
+  const openRegistration = () => {
+    setShowRegistration(true)
+    setMenuOpen(false)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
+  const closeRegistration = () => {
+    setShowRegistration(false)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
+  if (showRegistration) {
+    return <RegistrationPage onBack={closeRegistration} />
+  }
+
+  return (
+  <>
+    <div className="orientation-gate" role="status" aria-live="polite">
+      <div className="orientation-gate-content">
+        <div className="orientation-icon">
+          <span>↻</span>
+        </div>
+
+        <span className="orientation-label">
+          ETE 007 — OPERATION: INNOVATION
+        </span>
+
+        <h1>ROTATE YOUR DEVICE</h1>
+
+        <p>
+          This mission is optimised for landscape orientation.
+          Turn your device sideways to access the operation.
+        </p>
+
+        <div className="orientation-divider" />
+
+        <span className="orientation-status">
+          AWAITING LANDSCAPE ORIENTATION...
+        </span>
+      </div>
+    </div>
+
+    <main className="ete-site">
+
+      {/* CINEMATIC HERO */}
+      <section className="hero" id="home">
+        <video
+          className="hero-background"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        >
+          <source src="/videos/landing-background.mp4" type="video/mp4" />
+        </video>
+
+        <div className="hero-overlay" />
+        <div className="hero-grain" />
+
+        {/* NAVIGATION */}
+        <header className="navbar">
+          <a className="brand" href="#home" aria-label="ETE 007 Home">
+            <div className="brand-logo">
+              ETE<span>007</span>
+            </div>
+
+            <div className="brand-divider" />
+
+            <div className="brand-description">
+              <strong>Ease The Error</strong>
+              <span>7th Edition</span>
+            </div>
+          </a>
+
+          <nav className="desktop-nav">
+            {navigation.map((item) => (
+              <button
+                key={item}
+                onClick={() => scrollToSection(item)}
+                className="nav-link"
+              >
+                {item}
+              </button>
+            ))}
+          </nav>
+
+          <button
+            className="register-button"
+            onClick={openRegistration}
+          >
+            <span>REGISTER NOW</span>
+            <Crosshair size={17} />
+          </button>
+
+          <button
+            className="mobile-menu-button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation"
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+        </header>
+
+        {/* MOBILE NAVIGATION */}
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.nav
+              className="mobile-nav"
+              initial={{ opacity: 0, y: -15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+            >
+              {navigation.map((item, index) => (
+                <motion.button
+                  key={item}
+                  initial={{ opacity: 0, x: -15 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.04 }}
+                  onClick={() => scrollToSection(item)}
+                >
+                  {item}
+                  <ChevronRight size={15} />
+                </motion.button>
+              ))}
+
+              <button
+                className="mobile-register"
+                onClick={openRegistration}
+              >
+                REGISTER NOW
+              </button>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+
+        {/* RADAR */}
+        <div className="radar-indicator">
+          <Radar size={35} strokeWidth={0.8} />
+          <span className="radar-dot" />
+        </div>
+
+        {/* HERO CONTENT */}
+        <div className="hero-content">
+          <motion.div
+            className="hero-eyebrow"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <span>EASE THE ERROR</span>
+            <i />
+            <span>7TH EDITION</span>
+          </motion.div>
+
+          <motion.h1
+            className="hero-title"
+            initial={{ opacity: 0, y: 35 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.2 }}
+          >
+            <span className="ete-letters">ETE</span>
+
+            <span className="ete-number">
+              <img
+                src="/images/007-logo.png"
+                alt="007 pistol logo"
+                className="007-logo"
+              />
+            </span>
+          </motion.h1>
+
+          <motion.h2
+            className="hero-operation"
+            initial={{ opacity: 0, x: -25 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1, delay: 0.45 }}
+          >
+            OPERATION: INNOVATION
+          </motion.h2>
+
+          <motion.p
+            className="hero-tagline"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.7 }}
+          >
+            YOUR MISSION. YOUR INTELLIGENCE. YOUR INNOVATION.
+          </motion.p>
+
+          <motion.div
+            className="hero-buttons"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.9 }}
+          >
+            <button
+              className="mission-button"
+              onClick={openRegistration}
+            >
+              <Crosshair size={18} />
+              ACCEPT THE MISSION
+            </button>
+
+            <button
+              className="explore-button"
+              onClick={() => scrollToSection('ABOUT')}
+            >
+              EXPLORE THE OPERATION
+              <ChevronRight size={17} />
+            </button>
+          </motion.div>
+        </div>
+
+        {/* RIGHT SIDE INDICATORS */}
+        <div className="side-indicators">
+          <span />
+          <span className="active" />
+          <span />
+          <span />
+        </div>
+
+        {/* SKIP INTRO */}
+        <AnimatePresence>
+          {introVisible && (
+            <motion.button
+              className="skip-intro"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ delay: 2 }}
+              onClick={skipIntro}
+            >
+              SKIP INTRO <ChevronRight size={13} />
+            </motion.button>
+          )}
+        </AnimatePresence>
+
+        {/* SCROLL INDICATOR */}
+        <div className="scroll-indicator">
+          <span>SCROLL TO EXPLORE</span>
+          <i />
+        </div>
+      </section>
+
+      {/* ABOUT — INTELLIGENCE HEADQUARTERS */}
+      <AboutSection />
+
+      {/* REMAINING WEBSITE SECTIONS */}
+      {navigation.slice(1).map((item, index) => {
+        if (item === 'TIMELINE') {
+          return <TimelineSection key={item} />
+        }
+
+        if (item === 'TRACKS') {
+          return <TracksSection key={item} />
+        }
+
+        return (
+          <section
+            className="placeholder-section"
+            id={item.toLowerCase()}
+            key={item}
+          >
+            <span>
+              {String(index + 2).padStart(2, '0')} / CLASSIFIED SECTION
+            </span>
+
+            <h2>{item}</h2>
+
+            <p>Intelligence information is being prepared.</p>
+          </section>
+        )
+      })}
+
+        </main>
+  </>
+)
+}
+
+export default App

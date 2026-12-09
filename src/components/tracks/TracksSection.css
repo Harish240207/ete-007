@@ -1,0 +1,319 @@
+
+.ete-tracks-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 56.25vw;
+  display: flex;
+  align-items: center;
+  padding: clamp(42px, 4vw, 64px) 0;
+  
+  background-color: #0b0d10;
+  background-image:
+    radial-gradient(
+      ellipse at 50% 38%,
+      rgba(197, 164, 93, 0.11) 0%,
+      rgba(120, 75, 35, 0.045) 32%,
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse at 12% 78%,
+      rgba(91, 49, 27, 0.12),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 88% 18%,
+      rgba(94, 65, 36, 0.08),
+      transparent 38%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.006) 0px,
+      rgba(255, 255, 255, 0.006) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(
+      180deg,
+      #0a0c0f 0%,
+      #100d0a 48%,
+      #0b0d10 100%
+    );
+
+  color: #eee7da;
+}
+
+.ete-tracks-section::before,
+.ete-tracks-section::after {
+  position: absolute;
+  left: 50%;
+  width: min(86%, 1100px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(197, 164, 93, 0.25),
+    transparent
+  );
+  content: '';
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ete-tracks-section::before {
+  top: 0;
+}
+
+.ete-tracks-section::after {
+  bottom: 0;
+}
+
+.ete-tracks-container {
+  position: relative;
+  z-index: 1;
+  width: min(1440px, 92%);
+  margin: 0 auto;
+}
+
+.ete-tracks-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.ete-tracks-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-bottom: 12px;
+  color: #c5a45d;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+}
+
+.ete-tracks-eyebrow span {
+  width: 27px;
+  height: 1px;
+  background: rgba(197, 164, 93, 0.7);
+}
+
+.ete-tracks-header h2 {
+  margin: 0;
+  color: #eee7da;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(30px, 3.3vw, 46px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.035em;
+}
+
+.ete-tracks-header h2 em {
+  color: #c5a45d;
+  font-weight: 400;
+}
+
+.ete-tracks-intro {
+  max-width: 570px;
+  margin: 10px auto 0;
+  color: #aaa59a;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.35;
+}
+
+.ete-tracks-instruction {
+  margin: 13px 0 0;
+  color: #777b82;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.ete-tracks-bookshelf {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 12px auto 0;
+}
+
+.ete-tracks-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 12px;
+  color: #a9a49a;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+
+.ete-tracks-footer-divider {
+  color: #c5a45d;
+}
+
+.ete-tracks-disclaimer {
+  max-width: 650px;
+  margin: 10px auto 0;
+  color: #686d75;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  line-height: 1.6;
+  letter-spacing: 0.035em;
+  text-align: center;
+}
+
+/* Wide desktop: keep the section close to a 16:9 composition */
+@media (min-width: 1100px) {
+  .ete-tracks-section {
+    min-height: 56.25vw;
+    max-height: 1000px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .ete-tracks-section {
+    min-height: auto;
+    padding: 70px 0 55px;
+  }
+
+  .ete-tracks-container {
+    width: 94%;
+  }
+
+  .ete-tracks-bookshelf {
+    margin-top: 22px;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .ete-tracks-section {
+    padding: 58px 0 42px;
+  }
+
+  .ete-tracks-container {
+    width: 92%;
+  }
+
+  .ete-tracks-intro {
+    max-width: 360px;
+    font-size: 18px;
+  }
+
+  .ete-tracks-instruction {
+    max-width: 280px;
+    margin: 18px auto 0;
+    line-height: 1.8;
+  }
+
+  .ete-tracks-bookshelf {
+    margin-top: 16px;
+  }
+
+  .ete-tracks-footer {
+    gap: 9px;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .ete-tracks-disclaimer {
+    max-width: 340px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ete-tracks-section *,
+  .ete-tracks-section *::before,
+  .ete-tracks-section *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+
+
+
+
+/* =========================================================
+   ETE 007 — COMPACT DESKTOP VIEWPORT
+   Keeps the complete Tracks section within one screen.
+   ========================================================= */
+
+@media (min-width: 1100px) and (max-height: 850px) {
+  .ete-tracks-section {
+    min-height: 100vh;
+    min-height: 100svh;
+    max-height: none;
+    box-sizing: border-box;
+    padding: clamp(18px, 2.5vh, 26px) 0;
+  }
+
+  .ete-tracks-header h2 {
+    font-size: clamp(30px, 2.8vw, 40px);
+  }
+
+  .ete-tracks-eyebrow {
+    margin-bottom: 7px;
+  }
+
+  .ete-tracks-intro {
+    margin-top: 7px;
+    font-size: 18px;
+  }
+
+  .ete-tracks-instruction {
+    margin-top: 8px;
+    font-size: 8px;
+  }
+
+  .ete-tracks-bookshelf {
+    margin-top: 4px;
+  }
+
+  .ete-book-carousel {
+    min-height: 0;
+    padding: 18px 0 12px;
+  }
+
+  .ete-bookshelf-label {
+    font-size: 9px;
+  }
+
+  .ete-book-scene {
+    height: clamp(370px, 52svh, 400px);
+    margin-top: 5px;
+  }
+
+  .ete-book-caption {
+    margin-top: 7px;
+    padding-top: 12px;
+  }
+
+  .ete-book-caption h3 {
+    margin-top: 5px;
+    font-size: 19px;
+  }
+
+  .ete-book-caption p {
+    margin-top: 3px;
+    font-size: 15px;
+  }
+
+  .ete-book-controls {
+    margin-top: 15px;
+    gap: 15px;
+  }
+
+  .ete-tracks-footer {
+    margin-top: 8px;
+  }
+
+  .ete-tracks-disclaimer {
+    margin-top: 5px;
+  }
+}

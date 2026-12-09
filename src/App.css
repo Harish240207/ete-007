@@ -1,0 +1,1285 @@
+
+/* =========================================
+   ETE 007 — OPERATION: INNOVATION
+   Main Website Stylesheet
+========================================= */
+
+/* GOOGLE FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+
+/* =========================================
+   GLOBAL VARIABLES
+========================================= */
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #e8e8e8;
+  background: #0b0d10;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --gold: #c5a45d;
+  --gold-light: #e3bd78;
+  --platinum: #b8bec8;
+  --black: #0b0d10;
+  --red: #a52e32;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+.ete-site {
+  width: 100%;
+  overflow: hidden;
+  background: var(--black);
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 650px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #1a0c06;
+}
+
+/* Background image */
+
+/* Cinematic video background */
+.hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center center;
+
+  transform: none;
+  animation: none;
+  pointer-events: none;
+}
+
+/* Cinematic overlay */
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 7, 5, 0.96) 0%,
+      rgba(10, 7, 5, 0.87) 28%,
+      rgba(10, 7, 5, 0.46) 51%,
+      rgba(10, 7, 5, 0.04) 78%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 7, 7, 0.58) 0%,
+      transparent 18%,
+      transparent 75%,
+      rgba(5, 5, 5, 0.55) 100%
+    );
+}
+
+/* Film grain */
+
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.13;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navbar {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 78px;
+  padding: 0 4.2%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  background: rgba(10, 8, 7, 0.83);
+  border-bottom: 1px solid rgba(197, 164, 93, 0.35);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+  color: #eee;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 33px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -2px;
+  color: #e8e0d1;
+  white-space: nowrap;
+}
+
+.brand-logo span {
+  color: var(--gold);
+  font-size: 25px;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 35px;
+  background: rgba(197, 164, 93, 0.65);
+}
+
+.brand-description {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.brand-description strong {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.brand-description span {
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(15px, 2.2vw, 34px);
+}
+
+.nav-link {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: #ded8cf;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--gold-light);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.register-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 12px 19px;
+
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  background: rgba(25, 16, 9, 0.55);
+
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+
+  transition: all 0.3s;
+}
+
+.register-button:hover {
+  background: var(--gold);
+  color: #17110a;
+  box-shadow: 0 0 25px rgba(197, 164, 93, 0.2);
+}
+
+.mobile-menu-button,
+.mobile-nav {
+  display: none;
+}
+
+
+/* =========================================
+   RADAR INDICATOR
+========================================= */
+
+.radar-indicator {
+  position: absolute;
+  top: 105px;
+  right: 4%;
+  color: rgba(226, 188, 119, 0.8);
+}
+
+.radar-indicator svg {
+  animation: radar-rotate 12s linear infinite;
+}
+
+.radar-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 0 12px var(--gold);
+}
+
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.hero-content {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 5.3%;
+  width: min(660px, 57%);
+  transform: translateY(-42%);
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  color: #e5d5b6;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+
+.hero-eyebrow i {
+  width: 65px;
+  height: 1px;
+  background: var(--gold);
+}
+
+
+/* =========================================
+   ETE 007 MAIN TITLE
+========================================= */
+
+.hero-title {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(82px, 10.2vw, 145px);
+  line-height: 1;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -7px;
+  white-space: nowrap;
+
+  color: #eee8df;
+  text-shadow: 0 5px 35px rgba(0, 0, 0, 0.3);
+}
+
+.ete-letters {
+  display: inline-block;
+  color: #eee8df;
+  flex-shrink: 0;
+}
+
+/* Original 007 logo image */
+
+.ete-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.bond-logo {
+  display: block;
+
+  width: clamp(190px, 25vw, 360px);
+  height: auto;
+
+  object-fit: contain;
+  object-position: center;
+
+  filter:
+    brightness(0)
+    saturate(100%)
+    invert(75%)
+    sepia(35%)
+    saturate(650%)
+    hue-rotate(5deg)
+    brightness(100%);
+
+  transition: filter 0.3s ease;
+}
+
+
+/* =========================================
+   OPERATION TITLE
+========================================= */
+
+.hero-operation {
+  margin-top: 13px;
+
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(27px, 3.5vw, 48px);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 5px;
+  line-height: 1.1;
+
+  color: #d0a05b;
+  white-space: nowrap;
+}
+
+.hero-tagline {
+  margin-top: 21px;
+
+  color: #e4ded5;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   HERO BUTTONS
+========================================= */
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 32px;
+}
+
+.mission-button,
+.explore-button {
+  min-height: 49px;
+  padding: 0 23px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+
+  transition: all 0.3s ease;
+}
+
+.mission-button {
+  color: #21170b;
+  background: linear-gradient(110deg, #bd8d46, #e6bd76);
+  border: 1px solid #e0b46d;
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+
+.mission-button:hover {
+  background: #f1d08e;
+  box-shadow: 0 0 25px rgba(218, 165, 83, 0.35);
+  transform: translateY(-2px);
+}
+
+.explore-button {
+  color: #eee4d5;
+  border: 1px solid rgba(213, 174, 112, 0.8);
+  background: rgba(12, 9, 7, 0.55);
+}
+
+.explore-button:hover {
+  background: rgba(197, 164, 93, 0.18);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   SIDE INDICATORS
+========================================= */
+
+.side-indicators {
+  position: absolute;
+  right: 2.3%;
+  top: 46%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.side-indicators span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(240, 224, 197, 0.4);
+}
+
+.side-indicators .active {
+  background: var(--gold-light);
+  box-shadow: 0 0 9px var(--gold);
+}
+
+
+/* =========================================
+   TRANSMISSION BAR
+========================================= */
+
+.transmission-bar {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  min-height: 79px;
+  padding: 10px 4.3%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: rgba(8, 7, 7, 0.85);
+  border-top: 1px solid rgba(197, 164, 93, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.transmission-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.transmission-icon {
+  color: var(--gold);
+}
+
+.transmission-text {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.transmission-text > span {
+  color: #d9bd8a;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.waveform {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.waveform i {
+  width: 2px;
+  border-radius: 3px;
+  background: var(--gold);
+  animation: waveform 0.9s ease-in-out infinite alternate;
+}
+
+.classified-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 17px;
+
+  border: 1px solid rgba(165, 46, 50, 0.75);
+  color: #d7a0a0;
+  background: rgba(80, 13, 16, 0.2);
+
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.classified-slashes {
+  color: #c5393d;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   SKIP INTRO AND SCROLL INDICATOR
+========================================= */
+
+.skip-intro {
+  position: absolute;
+  z-index: 8;
+  right: 4.5%;
+  bottom: 105px;
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  border: none;
+  background: transparent;
+  color: rgba(240, 223, 195, 0.7);
+
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.skip-intro:hover {
+  color: var(--gold-light);
+}
+
+.scroll-indicator {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 93px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+
+  transform: translateX(-50%);
+  color: rgba(236, 222, 201, 0.7);
+
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.scroll-indicator i {
+  width: 1px;
+  height: 20px;
+  background: var(--gold);
+  animation: scroll-line 1.5s ease-in-out infinite;
+}
+
+
+/* =========================================
+   TEMPORARY SECTION TARGETS
+========================================= */
+
+.placeholder-section {
+  min-height: 420px;
+  padding: 110px 8%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(197, 164, 93, 0.08),
+      transparent 55%
+    ),
+    #0b0d10;
+
+  border-bottom: 1px solid rgba(197, 164, 93, 0.2);
+}
+
+.placeholder-section span {
+  color: var(--gold);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.placeholder-section h2 {
+  margin-top: 20px;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(27px, 5vw, 52px);
+  font-weight: 500;
+  color: #e8e0d1;
+}
+
+.placeholder-section p {
+  margin-top: 15px;
+  color: #96918a;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes radar-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes waveform {
+  from {
+    transform: scaleY(0.4);
+    opacity: 0.6;
+  }
+
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scroll-line {
+  0%, 100% {
+    transform: scaleY(0.5);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1100px) {
+  .desktop-nav {
+    gap: 13px;
+  }
+
+  .nav-link {
+    font-size: 9px;
+  }
+
+  .brand-description,
+  .brand-divider {
+    display: none;
+  }
+
+  .navbar {
+    padding: 0 3%;
+  }
+
+  .register-button {
+    padding: 11px 13px;
+  }
+
+  .hero-content {
+    width: 65%;
+  }
+
+  .hero-title {
+    gap: 15px;
+    font-size: clamp(75px, 9vw, 110px);
+  }
+
+  .bond-logo {
+    width: clamp(180px, 24vw, 270px);
+  }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 760px) {
+
+  .hero {
+    min-height: 620px;
+  }
+
+  .hero-background {
+    background-size: 100% 100%;
+    background-position: center center;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(10, 7, 5, 0.92),
+        rgba(10, 7, 5, 0.58) 65%,
+        rgba(10, 7, 5, 0.22)
+      ),
+      linear-gradient(
+        180deg,
+        rgba(8, 7, 7, 0.45),
+        transparent 45%,
+        rgba(5, 5, 5, 0.65)
+      );
+  }
+
+  .navbar {
+    height: 68px;
+    padding: 0 5%;
+  }
+
+  .brand-logo {
+    font-size: 29px;
+  }
+
+  .brand-logo span {
+    font-size: 21px;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .register-button {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+    padding: 9px;
+  }
+
+  .mobile-nav {
+    display: flex;
+    position: absolute;
+    z-index: 30;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    padding: 20px 6%;
+    gap: 20px;
+
+    background: rgba(10, 8, 7, 0.97);
+    border-bottom: 1px solid var(--gold);
+  }
+
+  .hero-content {
+    top: 48%;
+    left: 6%;
+    width: 88%;
+    transform: translateY(-35%);
+  }
+
+  .hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+    gap: 8px;
+  }
+
+  .hero-eyebrow i {
+    width: 35px;
+  }
+
+  .hero-title {
+    gap: 10px;
+    font-size: clamp(62px, 14vw, 95px);
+    letter-spacing: -4px;
+  }
+
+  .bond-logo {
+    width: clamp(145px, 34vw, 220px);
+  }
+
+  .hero-operation {
+    font-size: clamp(22px, 5vw, 34px);
+    letter-spacing: 3px;
+    white-space: normal;
+  }
+
+  .hero-tagline {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .hero-buttons {
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .mission-button,
+  .explore-button {
+    min-height: 45px;
+    padding: 0 13px;
+    font-size: 9px;
+  }
+
+  .radar-indicator {
+    top: 85px;
+    right: 6%;
+  }
+
+  .side-indicators {
+    display: none;
+  }
+
+  .transmission-bar {
+    min-height: 68px;
+    padding: 8px 5%;
+  }
+
+  .transmission-icon svg {
+    width: 30px;
+  }
+
+  .classified-status {
+    padding: 8px 10px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .skip-intro {
+    bottom: 83px;
+    right: 5%;
+  }
+
+  .scroll-indicator {
+    bottom: 82px;
+    left: 50%;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .hero-title {
+    gap: 7px;
+    font-size: 55px;
+    letter-spacing: -3px;
+  }
+
+  .bond-logo {
+    width: 135px;
+  }
+
+  .hero-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .hero-operation {
+    font-size: 21px;
+    letter-spacing: 2px;
+  }
+
+  .hero-tagline {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .mission-button,
+  .explore-button {
+    padding: 0 9px;
+    font-size: 8px;
+  }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+
+
+/* ===== ETE 007 LOGO SIZE FIX ===== */
+
+.hero-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: clamp(8px, 1.5vw, 20px);
+
+  width: 100%;
+  max-width: 100%;
+
+  font-size: clamp(65px, 8.5vw, 120px);
+  line-height: 1;
+  letter-spacing: -5px;
+
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.ete-letters {
+  flex-shrink: 0;
+}
+
+/* Gun / 007 emblem */
+.ete-gun {
+  position: absolute;
+  width: clamp(100px, 20vw, 230px);
+  max-width: 30%;
+  right: 0;
+  top: 0;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Laptop screens */
+@media (max-width: 1100px) {
+  .hero-title {
+    font-size: clamp(60px, 8vw, 95px);
+    letter-spacing: -3px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 760px) {
+  .hero-content {
+    width: 88%;
+  }
+
+  .hero-title {
+    font-size: clamp(55px, 11vw, 80px);
+    gap: 8px;
+    letter-spacing: -3px;
+  }
+
+  .ete-gun {
+    width: 22%;
+    right: 0;
+    top: 0;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: clamp(45px, 11vw, 60px);
+    letter-spacing: -2px;
+  }
+
+  .ete-gun {
+    width: 20%;
+    right: 0;
+  }
+}
+
+
+
+/* =========================================
+   ETE 007 — LOGO SIZE AND ALIGNMENT FIX
+========================================= */
+
+.hero-content {
+  width: min(660px, 57%);
+  max-width: 90%;
+}
+
+.hero-title {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+
+  width: 100%;
+  max-width: 100%;
+
+  font-size: clamp(65px, 8vw, 115px);
+  line-height: 1;
+  letter-spacing: -4px;
+
+  white-space: nowrap;
+}
+
+/* ETE letters */
+.ete-letters {
+  flex-shrink: 0;
+}
+
+/* 007 logo container */
+.ete-number {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* Actual 007 pistol image */
+.ete-number img {
+  width: clamp(145px, 21vw, 250px);
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* Large laptops */
+@media (max-width: 1100px) {
+  .hero-content {
+    width: 68%;
+  }
+
+  .hero-title {
+    font-size: clamp(60px, 8vw, 90px);
+  }
+
+  .ete-number img {
+    width: clamp(105px, 17vw, 160px);
+  }
+}
+
+/* Tablets and mobile */
+@media (max-width: 760px) {
+  .hero-content {
+    width: 88%;
+    max-width: 88%;
+  }
+
+  .hero-title {
+    font-size: clamp(48px, 10vw, 75px);
+    gap: 8px;
+    letter-spacing: -3px;
+  }
+
+  .ete-number img {
+    width: clamp(95px, 20vw, 145px);
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: clamp(42px, 10vw, 55px);
+    gap: 5px;
+    letter-spacing: -2px;
+  }
+
+  .ete-number img {
+    width: clamp(85px, 19vw, 105px);
+  }
+}
+
+.ete-number img {
+  width: clamp(120px, 18vw, 210px);
+}
+
+
+
+
+
+
+
+
+/* =========================================
+   ETE 007 — MOBILE LANDSCAPE ORIENTATION GATE
+   ========================================= */
+
+/* Hidden by default */
+.orientation-gate {
+  display: none;
+}
+
+/* Show the gate only on mobile portrait devices */
+@media screen and (max-width: 900px) and (orientation: portrait) and (pointer: coarse) {
+  .orientation-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding:
+      max(24px, env(safe-area-inset-top))
+      max(24px, env(safe-area-inset-right))
+      max(24px, env(safe-area-inset-bottom))
+      max(24px, env(safe-area-inset-left));
+    background:
+      radial-gradient(
+        circle at center,
+        rgba(35, 29, 20, 0.55),
+        transparent 65%
+      ),
+      #0B0D10;
+    color: #E8E8E8;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .orientation-gate-content {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .orientation-icon {
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+    border: 1px solid rgba(197, 164, 93, 0.55);
+    border-radius: 50%;
+    color: #C5A45D;
+    font-size: 42px;
+  }
+
+  .orientation-icon span {
+    display: block;
+    animation: orientationRotate 2.5s ease-in-out infinite;
+  }
+
+  .orientation-label {
+    margin-bottom: 16px;
+    color: #C5A45D;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .orientation-gate h1 {
+    margin: 0 0 16px;
+    color: #E8E8E8;
+    font-family: "Cinzel", serif;
+    font-size: clamp(25px, 7vw, 36px);
+    font-weight: 500;
+    letter-spacing: 2px;
+  }
+
+  .orientation-gate p {
+    max-width: 330px;
+    margin: 0;
+    color: #B8BEC8;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .orientation-divider {
+    width: 70px;
+    height: 1px;
+    margin: 30px 0 22px;
+    background: #C5A45D;
+    opacity: 0.65;
+  }
+
+  .orientation-status {
+    color: #8F2929;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  /* Hide the main website while the phone is in portrait */
+  .ete-site {
+    display: none !important;
+  }
+}
+
+@keyframes orientationRotate {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(90deg);
+  }
+}
