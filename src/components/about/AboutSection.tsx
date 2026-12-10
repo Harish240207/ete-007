@@ -92,8 +92,8 @@ const editions: Edition[] = [
 ]
 
 /*
- * These values control the decorative edition bars.
- * They are visual styling values, not participation or performance data.
+ * Decorative edition bar values.
+ * These are visual styling values, not participation statistics.
  */
 const editionBars = [
   { label: '1.0', first: 30, second: 24 },
@@ -132,6 +132,7 @@ export default function AboutSection() {
   return (
     <section className="about-command" id="about">
       <div className="about-command-inner">
+
         {/* SECTION HEADER */}
         <header className="about-topbar">
           <div className="about-heading-lockup">
@@ -156,94 +157,124 @@ export default function AboutSection() {
         </header>
 
         <div className="about-dashboard">
-          {/* LEFT: FODSE DOSSIER */}
+
+          {/* A / 01 — ORGANISATION DOSSIER */}
           <aside className="about-panel about-profile-panel">
+
             <div className="panel-heading">
               <span className="panel-index">A / 01</span>
               <h3>ORGANISATION DOSSIER</h3>
             </div>
 
-            <div className="fodse-identity">
-              <div
-                className="fodse-emblem"
-                aria-label="FODSE organisation emblem"
-              >
-                <span className="emblem-corner corner-tl" />
-                <span className="emblem-corner corner-tr" />
+            {/* NEW RESPONSIVE PROFILE WRAPPER */}
+            <div className="profile-overview">
 
-                <img
-                  src="/images/fodse-logo.png"
-                  alt="FODSE logo"
-                  className="fodse-logo-image"
-                  draggable={false}
-                />
+              {/* FODSE IDENTITY */}
+              <div className="profile-identity-block">
 
-                <strong>FODSE</strong>
+                <div className="fodse-identity">
+                  <div
+                    className="fodse-emblem"
+                    aria-label="FODSE organisation emblem"
+                  >
+                    <span className="emblem-corner corner-tl" />
+                    <span className="emblem-corner corner-tr" />
 
-                <span className="emblem-caption">SVCE · EST. 2020</span>
+                    <img
+                      src="/images/fodse-logo.png"
+                      alt="FODSE logo"
+                      className="fodse-logo-image"
+                      draggable={false}
+                    />
 
-                <span className="emblem-corner corner-bl" />
-                <span className="emblem-corner corner-br" />
+                    <strong>FODSE</strong>
+
+                    <span className="emblem-caption">
+                      SVCE · EST. 2020
+                    </span>
+
+                    <span className="emblem-corner corner-bl" />
+                    <span className="emblem-corner corner-br" />
+                  </div>
+
+                  <div className="fodse-facts">
+                    <p>
+                      <b aria-hidden="true">»</b>
+                      FORUM OF DATA SCIENCE ENTHUSIASTS
+                    </p>
+
+                    <p>
+                      <b aria-hidden="true">»</b>
+                      ESTABLISHED: DEC 06, 2020
+                    </p>
+
+                    <p>
+                      <b aria-hidden="true">»</b>
+                      MEMBERS: <strong>40+</strong>
+                    </p>
+
+                    <p>
+                      <b aria-hidden="true">»</b>
+                      FOCUS: DS, ANALYTICS, ML, AI, STATISTICS
+                    </p>
+                  </div>
+                </div>
+
               </div>
 
-              <div className="fodse-facts">
-                <p>
-                  <b aria-hidden="true">»</b> FORUM OF DATA SCIENCE ENTHUSIASTS
-                </p>
-                <p>
-                  <b aria-hidden="true">»</b> ESTABLISHED: DEC 06, 2020
-                </p>
-                <p>
-                  <b aria-hidden="true">»</b> MEMBERS: <strong>40+</strong>
-                </p>
-                <p>
-                  <b aria-hidden="true">»</b> FOCUS: DS, ANALYTICS, ML, AI, STATISTICS
-                </p>
+              {/* IMPACT METRICS + EDITION HIGHLIGHTS */}
+              <div className="profile-impact-block">
+
+                <div className="panel-subheading">
+                  <BarChart3 size={14} aria-hidden="true" />
+                  IMPACT METRICS
+                </div>
+
+                <div className="profile-stat-grid">
+                  <div>
+                    <strong>50+</strong>
+                    <span>EVENTS</span>
+                  </div>
+
+                  <div>
+                    <strong>40+</strong>
+                    <span>MEMBERS</span>
+                  </div>
+
+                  <div>
+                    <strong>5</strong>
+                    <span>CORE AREAS</span>
+                  </div>
+                </div>
+
+                <div className="panel-subheading participation-heading">
+                  <Activity size={14} aria-hidden="true" />
+                  EDITION HIGHLIGHTS
+                </div>
+
+                <div className="highlight-list">
+
+                  <div className="highlight-row">
+                    <strong>210+</strong>
+                    <span>PARTICIPANTS · ETE 5.0</span>
+                  </div>
+
+                  <div className="highlight-row">
+                    <strong>150+</strong>
+                    <span>PARTICIPANTS · ETE 6.0</span>
+                  </div>
+
+                  <div className="highlight-row">
+                    <strong>100K+</strong>
+                    <span>UNSTOP IMPRESSIONS · ETE 5.0</span>
+                  </div>
+
+                </div>
+
               </div>
             </div>
 
-            <div className="panel-subheading">
-              <BarChart3 size={14} aria-hidden="true" />
-              IMPACT METRICS
-            </div>
-
-            <div className="profile-stat-grid">
-              <div>
-                <strong>50+</strong>
-                <span>EVENTS</span>
-              </div>
-              <div>
-                <strong>40+</strong>
-                <span>MEMBERS</span>
-              </div>
-              <div>
-                <strong>5</strong>
-                <span>CORE AREAS</span>
-              </div>
-            </div>
-
-            <div className="panel-subheading participation-heading">
-              <Activity size={14} aria-hidden="true" />
-              EDITION HIGHLIGHTS
-            </div>
-
-            <div className="highlight-list">
-              <div className="highlight-row">
-                <strong>210+</strong>
-                <span>PARTICIPANTS · ETE 5.0</span>
-              </div>
-
-              <div className="highlight-row">
-                <strong>150+</strong>
-                <span>PARTICIPANTS · ETE 6.0</span>
-              </div>
-
-              <div className="highlight-row">
-                <strong>100K+</strong>
-                <span>UNSTOP IMPRESSIONS · ETE 5.0</span>
-              </div>
-            </div>
-
+            {/* OUR MISSION — FULL WIDTH BELOW PROFILE */}
             <div className="mission-note">
               <div className="panel-subheading">
                 <Crosshair size={14} aria-hidden="true" />
@@ -264,10 +295,12 @@ export default function AboutSection() {
                 </p>
               </div>
             </div>
+
           </aside>
 
-          {/* CENTRE: GLOBE AND EDITION INDEX */}
+          {/* B / 02 — GLOBAL INTELLIGENCE MAP */}
           <div className="about-panel about-globe-panel">
+
             <div className="globe-panel-top">
               <div>
                 <span className="panel-index">B / 02</span>
@@ -341,16 +374,19 @@ export default function AboutSection() {
                   <i aria-hidden="true" />
                   SERIES
                 </span>
+
                 <span>
                   <i aria-hidden="true" />
                   EDITION
                 </span>
               </div>
             </div>
+
           </div>
 
-          {/* RIGHT: ETE ARCHIVE */}
+          {/* C / 03 — HACKATHON SERIES */}
           <aside className="about-panel about-archive-panel">
+
             <div className="panel-heading archive-heading">
               <span className="panel-index">C / 03</span>
               <h3>
@@ -370,7 +406,9 @@ export default function AboutSection() {
                   <button
                     type="button"
                     key={edition.id}
-                    className={`edition-card ${isSelected ? 'active' : ''}`}
+                    className={`edition-card ${
+                      isSelected ? 'active' : ''
+                    }`}
                     onClick={() => setSelectedEdition(edition.id)}
                     aria-expanded={isSelected}
                     aria-controls="edition-detail-panel"
@@ -418,11 +456,13 @@ export default function AboutSection() {
                 {selected.stat && <small>{selected.stat}</small>}
               </motion.div>
             </AnimatePresence>
+
           </aside>
         </div>
 
-        {/* BOTTOM METRICS STRIP */}
+        {/* OPERATIONAL RECORDS */}
         <footer className="about-metrics-strip">
+
           <div className="metrics-strip-title">
             <Award size={17} aria-hidden="true" />
             <span>
@@ -432,10 +472,30 @@ export default function AboutSection() {
             </span>
           </div>
 
-          <Metric value="40+" label="ACTIVE MEMBERS" icon={Users} />
-          <Metric value="50+" label="EVENTS CONDUCTED" icon={CalendarDays} />
-          <Metric value="100K+" label="ETE 5.0 IMPRESSIONS" icon={BarChart3} />
-          <Metric value="31" label="ETE 6.0 TEAMS" icon={Waypoints} />
+          <Metric
+            value="40+"
+            label="ACTIVE MEMBERS"
+            icon={Users}
+          />
+
+          <Metric
+            value="50+"
+            label="EVENTS CONDUCTED"
+            icon={CalendarDays}
+          />
+
+          <Metric
+            value="100K+"
+            label="ETE 5.0 IMPRESSIONS"
+            icon={BarChart3}
+          />
+
+          <Metric
+            value="31"
+            label="ETE 6.0 TEAMS"
+            icon={Waypoints}
+          />
+
           <Metric
             value="150+"
             label="ETE 6.0 PARTICIPANTS"
@@ -446,12 +506,14 @@ export default function AboutSection() {
             <Globe2 size={18} aria-hidden="true" />
             <span>FODSE / SVCE</span>
           </div>
+
         </footer>
 
         <div className="about-bottomline">
           <span>FODSE — FORUM OF DATA SCIENCE ENTHUSIASTS</span>
           <span>CLASSIFIED // ETE 007</span>
         </div>
+
       </div>
     </section>
   )

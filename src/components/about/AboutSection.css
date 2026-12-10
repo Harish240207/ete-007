@@ -1850,3 +1850,349 @@
 .about-command .earth-static-image {
   object-fit: contain;
 }
+
+
+
+
+
+
+
+/* =========================================================
+   ETE 007 — MOBILE ABOUT LAYOUT
+   Desktop layout remains unchanged.
+   ========================================================= */
+
+/*
+ * Keep the new TSX wrappers invisible to the desktop layout.
+ * This preserves the original desktop arrangement.
+ */
+
+.about-command .profile-overview,
+.about-command .profile-identity-block,
+.about-command .profile-impact-block {
+  display: contents;
+}
+
+/* =========================================================
+   MOBILE LAYOUT — 720px AND BELOW
+   Required order:
+   1. Organisation Dossier
+   2. Global Intelligence Map
+   3. Hackathon Series
+   4. Operational Records
+   ========================================================= */
+
+@media (max-width: 720px) {
+
+  /* Main section order */
+
+  .about-command .about-profile-panel {
+    order: 1 !important;
+  }
+
+  .about-command .about-globe-panel {
+    order: 2 !important;
+  }
+
+  .about-command .about-archive-panel {
+    order: 3 !important;
+  }
+
+  /* Organisation dossier layout */
+
+  .about-command .profile-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+    gap: 12px;
+    align-items: start;
+    padding-top: 12px;
+  }
+
+  .about-command .profile-identity-block,
+  .about-command .profile-impact-block {
+    display: block;
+    min-width: 0;
+  }
+
+  /* FODSE identity */
+
+  .about-command .profile-identity-block .fodse-identity {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 0 0 12px;
+  }
+
+  .about-command .fodse-emblem {
+    width: 100%;
+    max-width: 110px;
+    min-height: 100px;
+    margin: 0 auto;
+  }
+
+  .about-command .fodse-facts {
+    gap: 7px;
+  }
+
+  .about-command .fodse-facts p {
+    font-size: 8px;
+    line-height: 1.55;
+  }
+
+  /* Impact metrics */
+
+  .about-command .profile-impact-block {
+    padding-left: 10px;
+    border-left: 1px solid var(--about-line);
+  }
+
+  .about-command .profile-impact-block > .panel-subheading:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .about-command .profile-stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 5px 0 12px;
+  }
+
+  .about-command .profile-stat-grid strong {
+    font-size: clamp(18px, 4vw, 25px);
+  }
+
+  .about-command .profile-stat-grid span {
+    font-size: 7px;
+  }
+
+  /* Edition highlights */
+
+  .about-command .highlight-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 4px 0 0;
+  }
+
+  .about-command .highlight-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .about-command .highlight-row strong {
+    flex: 0 0 48px;
+    width: 48px;
+    min-width: 48px;
+    padding: 6px 3px;
+    font-size: 11px;
+  }
+
+  .about-command .highlight-row span {
+    min-width: 0;
+    font-size: 7px;
+    line-height: 1.4;
+  }
+
+  /* Our mission — full width */
+
+  .about-command .mission-note {
+    margin-top: 2px;
+  }
+
+  .about-command .mission-note-content {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding-top: 5px;
+  }
+
+  .about-command .mission-rings {
+    transform: scale(0.68);
+    transform-origin: left center;
+  }
+
+  .about-command .mission-note-content p {
+    font-size: 8px;
+    line-height: 1.6;
+  }
+
+  /* Global intelligence map stays second */
+
+  .about-command .about-globe-panel {
+    order: 2 !important;
+  }
+
+  /* Archive: seven vertically stacked editions */
+
+  .about-command .edition-list {
+    display: flex !important;
+    flex-direction: column;
+    grid-template-columns: none;
+    gap: 7px;
+  }
+
+  .about-command .edition-card {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .about-command .edition-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .about-command .edition-card-top strong {
+    font-size: 9px;
+  }
+
+  .about-command .edition-card-top small {
+    flex-shrink: 0;
+  }
+
+  .about-command .edition-summary {
+    font-size: 8px;
+    line-height: 1.5;
+  }
+
+  .about-command .edition-card-action {
+    align-self: flex-end;
+    font-size: 7px;
+  }
+
+  .about-command .edition-detail {
+    margin-top: 10px;
+  }
+
+  /* Operational records */
+
+  .about-command .about-metrics-strip {
+    order: 4;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* =========================================================
+   NARROW MOBILE DEVICES
+   ========================================================= */
+
+@media (max-width: 520px) {
+
+  /*
+   * On narrow phones, stack identity and impact information
+   * to prevent cramped text and horizontal overflow.
+   */
+
+  .about-command .profile-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .about-command .profile-identity-block .fodse-identity {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+  }
+
+  .about-command .fodse-emblem {
+    width: 82px;
+    min-height: 96px;
+  }
+
+  .about-command .fodse-logo-image {
+    width: 38px;
+    height: 38px;
+  }
+
+  .about-command .fodse-facts {
+    gap: 6px;
+  }
+
+  .about-command .fodse-facts p {
+    font-size: 7px;
+  }
+
+  .about-command .profile-impact-block {
+    padding: 10px 0 0;
+    border-left: none;
+    border-top: 1px solid var(--about-line);
+  }
+
+  .about-command .profile-impact-block > .panel-subheading:first-child {
+    padding-top: 3px;
+  }
+
+  .about-command .profile-stat-grid strong {
+    font-size: 23px;
+  }
+
+  .about-command .highlight-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .about-command .highlight-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .about-command .highlight-row strong {
+    width: 100%;
+    min-width: 0;
+    flex: none;
+    font-size: 12px;
+  }
+
+  .about-command .highlight-row span {
+    font-size: 6px;
+  }
+
+}
+
+/* =========================================================
+   EXTRA SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+  .about-command .profile-overview {
+    gap: 9px;
+  }
+
+  .about-command .profile-identity-block .fodse-identity {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .about-command .fodse-emblem {
+    width: 72px;
+    min-height: 90px;
+  }
+
+  .about-command .fodse-facts p {
+    font-size: 6px;
+  }
+
+  .about-command .profile-stat-grid strong {
+    font-size: 20px;
+  }
+
+  .about-command .highlight-row span {
+    font-size: 5.5px;
+  }
+
+}
