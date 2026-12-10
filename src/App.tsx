@@ -100,6 +100,135 @@ function App() {
   return (
     <main className="ete-site">
 
+      {/* MOBILE HERO POSITIONING */}
+      <style>{`
+        @media (max-width: 768px) {
+          .hero .hero-content.hero-content-repositioned {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            margin: 0;
+            padding: 0;
+            display: block;
+            transform: none;
+            z-index: 5;
+            pointer-events: none;
+          }
+
+          .hero .hero-copy {
+            position: absolute;
+            top: clamp(165px, 18vh, 220px);
+            left: clamp(22px, 5vw, 40px);
+            width: min(88%, 560px);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            pointer-events: none;
+          }
+
+          .hero .hero-eyebrow,
+          .hero .hero-title,
+          .hero .hero-operation,
+          .hero .hero-tagline {
+            text-align: left;
+            margin-left: 0;
+            margin-right: 0;
+          }
+
+          .hero .hero-eyebrow {
+            font-size: clamp(9px, 2.4vw, 12px);
+            letter-spacing: 0.2em;
+          }
+
+          .hero .hero-title {
+            font-size: clamp(52px, 13vw, 78px);
+            line-height: 0.95;
+            margin-top: 14px;
+            margin-bottom: 12px;
+          }
+
+          .hero .hero-operation {
+            font-size: clamp(19px, 5vw, 29px);
+            line-height: 1.2;
+            margin-top: 8px;
+          }
+
+          .hero .hero-tagline {
+            font-size: clamp(9px, 2.4vw, 12px);
+            line-height: 1.7;
+            letter-spacing: 0.12em;
+            max-width: 360px;
+            margin-top: 13px;
+          }
+
+          .hero .hero-buttons {
+            position: absolute;
+            left: clamp(22px, 5vw, 40px);
+            bottom: clamp(125px, 22vh, 205px);
+            width: min(88%, 520px);
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: 12px;
+            margin: 0;
+            pointer-events: auto;
+          }
+
+          .hero .hero-buttons button {
+            flex: 1 1 175px;
+            min-width: 0;
+            justify-content: center;
+            font-size: clamp(10px, 2.5vw, 13px);
+            padding: 15px 12px;
+          }
+
+          .hero .hero-buttons button svg {
+            flex-shrink: 0;
+          }
+
+          .hero .scroll-indicator {
+            z-index: 6;
+          }
+
+          .hero .skip-intro {
+            z-index: 7;
+          }
+        }
+
+        @media (max-width: 380px) {
+          .hero .hero-copy {
+            top: 155px;
+            width: 90%;
+          }
+
+          .hero .hero-title {
+            font-size: 49px;
+          }
+
+          .hero .hero-operation {
+            font-size: 18px;
+          }
+
+          .hero .hero-tagline {
+            font-size: 9px;
+          }
+
+          .hero .hero-buttons {
+            bottom: 120px;
+          }
+
+          .hero .hero-buttons button {
+            flex-basis: 100%;
+            padding: 13px 10px;
+          }
+        }
+      `}</style>
+
       {/* CINEMATIC HERO */}
       <section className="hero" id="home">
 
@@ -208,53 +337,60 @@ function App() {
         </div>
 
         {/* HERO CONTENT */}
-        <div className="hero-content">
-          <motion.div
-            className="hero-eyebrow"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span>EASE THE ERROR</span>
-            <i />
-            <span>7TH EDITION</span>
-          </motion.div>
+        <div className="hero-content hero-content-repositioned">
 
-          <motion.h1
-            className="hero-title"
-            initial={{ opacity: 0, y: 35 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
-          >
-            <span className="ete-letters">ETE</span>
+          {/* UPPER-LEFT TEXT GROUP */}
+          <div className="hero-copy">
 
-            <span className="ete-number">
-              <img
-                src="/images/007-logo.png"
-                alt="007 pistol logo"
-                className="007-logo"
-              />
-            </span>
-          </motion.h1>
+            <motion.div
+              className="hero-eyebrow"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <span>EASE THE ERROR</span>
+              <i />
+              <span>7TH EDITION</span>
+            </motion.div>
 
-          <motion.h2
-            className="hero-operation"
-            initial={{ opacity: 0, x: -25 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, delay: 0.45 }}
-          >
-            OPERATION: INNOVATION
-          </motion.h2>
+            <motion.h1
+              className="hero-title"
+              initial={{ opacity: 0, y: 35 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.2 }}
+            >
+              <span className="ete-letters">ETE</span>
 
-          <motion.p
-            className="hero-tagline"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.7 }}
-          >
-            YOUR MISSION. YOUR INTELLIGENCE. YOUR INNOVATION.
-          </motion.p>
+              <span className="ete-number">
+                <img
+                  src="/images/007-logo.png"
+                  alt="007 pistol logo"
+                  className="007-logo"
+                />
+              </span>
+            </motion.h1>
 
+            <motion.h2
+              className="hero-operation"
+              initial={{ opacity: 0, x: -25 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1, delay: 0.45 }}
+            >
+              OPERATION: INNOVATION
+            </motion.h2>
+
+            <motion.p
+              className="hero-tagline"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1, delay: 0.7 }}
+            >
+              YOUR MISSION. YOUR INTELLIGENCE. YOUR INNOVATION.
+            </motion.p>
+
+          </div>
+
+          {/* LOWER-LEFT ACTION BUTTONS */}
           <motion.div
             className="hero-buttons"
             initial={{ opacity: 0, y: 20 }}
@@ -277,6 +413,7 @@ function App() {
               <ChevronRight size={17} />
             </button>
           </motion.div>
+
         </div>
 
         {/* RIGHT SIDE INDICATORS */}

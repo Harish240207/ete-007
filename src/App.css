@@ -7,14 +7,12 @@
 /* GOOGLE FONTS */
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
-
 /* =========================================
    GLOBAL VARIABLES
 ========================================= */
 
 :root {
   font-family: 'Inter', sans-serif;
-
   color: #e8e8e8;
   background: #0b0d10;
 
@@ -84,7 +82,6 @@ video {
   background: var(--black);
 }
 
-
 /* =========================================
    HERO SECTION
 ========================================= */
@@ -94,21 +91,17 @@ video {
   width: 100%;
   height: 100vh;
   height: 100svh;
-
   min-height: 650px;
-
   overflow: hidden;
   isolation: isolate;
-
   background: #100b07;
 }
 
-/* 9:16 CINEMATIC VIDEO BACKGROUND */
+/* BACKGROUND VIDEO */
 
 .hero-background {
   position: absolute;
   inset: 0;
-
   z-index: -3;
 
   width: 100%;
@@ -126,7 +119,6 @@ video {
   position: absolute;
   inset: 0;
   z-index: -2;
-
   pointer-events: none;
 
   background:
@@ -152,13 +144,11 @@ video {
   position: absolute;
   inset: 0;
   z-index: -1;
-
   pointer-events: none;
   opacity: 0.09;
 
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
 }
-
 
 /* =========================================
    NAVIGATION
@@ -167,13 +157,11 @@ video {
 .navbar {
   position: absolute;
   z-index: 20;
-
   top: 0;
   left: 0;
 
   width: 100%;
   height: 78px;
-
   padding: 0 4.2%;
 
   display: flex;
@@ -182,7 +170,6 @@ video {
   gap: 25px;
 
   background: rgba(10, 8, 7, 0.83);
-
   border-bottom: 1px solid rgba(197, 164, 93, 0.35);
 
   backdrop-filter: blur(12px);
@@ -193,7 +180,6 @@ video {
   display: flex;
   align-items: center;
   gap: 15px;
-
   flex-shrink: 0;
 
   color: #eee;
@@ -206,7 +192,6 @@ video {
   font-weight: 700;
   font-style: italic;
   letter-spacing: -2px;
-
   color: #e8e0d1;
   white-space: nowrap;
 }
@@ -226,7 +211,6 @@ video {
   display: flex;
   flex-direction: column;
   gap: 4px;
-
   font-size: 11px;
 }
 
@@ -249,16 +233,13 @@ video {
 
 .nav-link {
   position: relative;
-
   border: none;
   background: transparent;
-
   color: #ded8cf;
 
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 1px;
-
   white-space: nowrap;
 
   transition: color 0.3s ease;
@@ -266,14 +247,12 @@ video {
 
 .nav-link::after {
   content: '';
-
   position: absolute;
   left: 0;
   bottom: -7px;
 
   width: 0;
   height: 1px;
-
   background: var(--gold);
 
   transition: width 0.3s ease;
@@ -296,7 +275,6 @@ video {
   gap: 13px;
 
   padding: 12px 19px;
-
   border: 1px solid var(--gold);
 
   color: var(--gold-light);
@@ -305,7 +283,6 @@ video {
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 1px;
-
   white-space: nowrap;
 
   transition: all 0.3s ease;
@@ -314,17 +291,13 @@ video {
 .register-button:hover {
   background: var(--gold);
   color: #17110a;
-
   box-shadow: 0 0 25px rgba(197, 164, 93, 0.2);
 }
-
-/* MOBILE MENU BUTTON */
 
 .mobile-menu-button,
 .mobile-nav {
   display: none;
 }
-
 
 /* =========================================
    RADAR INDICATOR
@@ -332,10 +305,8 @@ video {
 
 .radar-indicator {
   position: absolute;
-
   top: 105px;
   right: 4%;
-
   color: rgba(226, 188, 119, 0.8);
   pointer-events: none;
 }
@@ -346,36 +317,39 @@ video {
 
 .radar-dot {
   position: absolute;
-
   top: 50%;
   left: 50%;
 
   width: 5px;
   height: 5px;
-
   border-radius: 50%;
 
   background: var(--gold-light);
   box-shadow: 0 0 12px var(--gold);
 }
 
-
 /* =========================================
-   HERO CONTENT
+   HERO CONTENT — UPPER LEFT
 ========================================= */
 
 .hero-content {
   position: absolute;
   z-index: 3;
 
-  top: 50%;
+  top: 15%;
   left: 5.3%;
 
-  width: min(660px, 57%);
+  width: min(650px, 48%);
   max-width: 90%;
 
-  transform: translateY(-42%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  transform: none;
 }
+
+/* EYEBROW */
 
 .hero-eyebrow {
   display: flex;
@@ -385,7 +359,6 @@ video {
   margin-bottom: 10px;
 
   color: #e5d5b6;
-
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 4px;
@@ -394,11 +367,9 @@ video {
 .hero-eyebrow i {
   width: 65px;
   height: 1px;
-
   background: var(--gold);
   flex-shrink: 0;
 }
-
 
 /* =========================================
    ETE 007 MAIN TITLE
@@ -409,7 +380,6 @@ video {
   align-items: center;
   justify-content: flex-start;
   flex-wrap: nowrap;
-
   gap: 12px;
 
   width: 100%;
@@ -417,27 +387,23 @@ video {
 
   font-family: var(--font-display);
   font-size: clamp(65px, 8vw, 115px);
-
   line-height: 1;
   font-weight: 700;
   font-style: italic;
   letter-spacing: -4px;
-
   white-space: nowrap;
 
   color: #eee8df;
-
   text-shadow: 0 5px 35px rgba(0, 0, 0, 0.3);
 }
 
 .ete-letters {
   display: inline-block;
   flex-shrink: 0;
-
   color: #eee8df;
 }
 
-/* 007 LOGO CONTAINER */
+/* 007 LOGO */
 
 .ete-number {
   display: flex;
@@ -446,11 +412,10 @@ video {
 
   flex: 0 1 auto;
   min-width: 0;
-
   line-height: 0;
 }
 
-/* APPROVED 007 LOGO SIZE — PRESERVED */
+/* APPROVED LOGO SIZE — PRESERVED */
 
 .ete-number img {
   width: clamp(145px, 21vw, 250px);
@@ -459,7 +424,6 @@ video {
   object-fit: contain;
   object-position: left center;
 }
-
 
 /* =========================================
    OPERATION TITLE
@@ -470,14 +434,12 @@ video {
 
   font-family: var(--font-display);
   font-size: clamp(27px, 3.5vw, 48px);
-
   font-weight: 600;
   font-style: italic;
   letter-spacing: 5px;
   line-height: 1.1;
 
   color: #d0a05b;
-
   white-space: nowrap;
 }
 
@@ -485,24 +447,27 @@ video {
   margin-top: 21px;
 
   color: #e4ded5;
-
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 3px;
   line-height: 1.8;
 }
 
-
 /* =========================================
-   HERO BUTTONS
+   HERO BUTTONS — LOWER LEFT
 ========================================= */
 
 .hero-buttons {
+  position: absolute;
+  z-index: 4;
+
+  left: 5.3%;
+  bottom: 10%;
+
   display: flex;
   flex-wrap: wrap;
   gap: 13px;
-
-  margin-top: 32px;
+  margin-top: 0;
 }
 
 .mission-button,
@@ -544,28 +509,21 @@ video {
 
 .mission-button:hover {
   background: #f1d08e;
-
   box-shadow: 0 0 25px rgba(218, 165, 83, 0.35);
-
   transform: translateY(-2px);
 }
 
 .explore-button {
   color: #eee4d5;
-
   border: 1px solid rgba(213, 174, 112, 0.8);
-
   background: rgba(12, 9, 7, 0.55);
 }
 
 .explore-button:hover {
   background: rgba(197, 164, 93, 0.18);
-
   border-color: var(--gold-light);
-
   transform: translateY(-2px);
 }
-
 
 /* =========================================
    SIDE INDICATORS
@@ -573,7 +531,6 @@ video {
 
 .side-indicators {
   position: absolute;
-
   right: 2.3%;
   top: 46%;
 
@@ -585,9 +542,7 @@ video {
 .side-indicators span {
   width: 5px;
   height: 5px;
-
   border-radius: 50%;
-
   background: rgba(240, 224, 197, 0.4);
 }
 
@@ -596,7 +551,6 @@ video {
   box-shadow: 0 0 9px var(--gold);
 }
 
-
 /* =========================================
    SKIP INTRO AND SCROLL INDICATOR
 ========================================= */
@@ -604,7 +558,6 @@ video {
 .skip-intro {
   position: absolute;
   z-index: 8;
-
   right: 4.5%;
   bottom: 30px;
 
@@ -614,7 +567,6 @@ video {
 
   border: none;
   background: transparent;
-
   color: rgba(240, 223, 195, 0.7);
 
   font-family: var(--font-mono);
@@ -629,7 +581,6 @@ video {
 .scroll-indicator {
   position: absolute;
   z-index: 4;
-
   left: 50%;
   bottom: 25px;
 
@@ -639,7 +590,6 @@ video {
   gap: 7px;
 
   transform: translateX(-50%);
-
   color: rgba(236, 222, 201, 0.7);
 
   font-family: var(--font-mono);
@@ -650,12 +600,9 @@ video {
 .scroll-indicator i {
   width: 1px;
   height: 20px;
-
   background: var(--gold);
-
   animation: scroll-line 1.5s ease-in-out infinite;
 }
-
 
 /* =========================================
    TEMPORARY SECTION TARGETS
@@ -685,7 +632,6 @@ video {
 
 .placeholder-section span {
   color: var(--gold);
-
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 3px;
@@ -697,19 +643,15 @@ video {
   font-family: var(--font-heading);
   font-size: clamp(27px, 5vw, 52px);
   font-weight: 500;
-
   color: #e8e0d1;
 }
 
 .placeholder-section p {
   margin-top: 15px;
-
   color: #96918a;
-
   font-size: 13px;
   letter-spacing: 0.5px;
 }
-
 
 /* =========================================
    ANIMATIONS
@@ -732,7 +674,6 @@ video {
     opacity: 1;
   }
 }
-
 
 /* =========================================
    LARGE LAPTOPS
@@ -762,7 +703,8 @@ video {
   }
 
   .hero-content {
-    width: 68%;
+    top: 16%;
+    width: 50%;
   }
 
   .hero-title {
@@ -773,7 +715,6 @@ video {
     font-size: clamp(27px, 3.3vw, 40px);
   }
 }
-
 
 /* =========================================
    TABLETS
@@ -800,7 +741,8 @@ video {
   }
 
   .hero-content {
-    width: 72%;
+    top: 17%;
+    width: 55%;
   }
 
   .hero-title {
@@ -811,8 +753,22 @@ video {
   .ete-number img {
     width: clamp(120px, 18vw, 180px);
   }
-}
 
+  .hero-operation {
+    font-size: clamp(25px, 3.5vw, 34px);
+    letter-spacing: 3px;
+  }
+
+  .hero-tagline {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .hero-buttons {
+    left: 5.3%;
+    bottom: 9%;
+  }
+}
 
 /* =========================================
    MOBILE RESPONSIVENESS
@@ -820,11 +776,9 @@ video {
 
 @media (max-width: 760px) {
   .hero {
-    min-height: 620px;
     min-height: max(620px, 100svh);
   }
 
-  /* Portrait video positioning */
   .hero-background {
     object-fit: cover;
     object-position: center center;
@@ -861,10 +815,7 @@ video {
     font-size: 21px;
   }
 
-  .desktop-nav {
-    display: none;
-  }
-
+  .desktop-nav,
   .register-button {
     display: none;
   }
@@ -873,12 +824,10 @@ video {
     display: flex;
     align-items: center;
     justify-content: center;
-
     padding: 9px;
 
     background: rgba(10, 8, 7, 0.7);
     color: var(--gold-light);
-
     border: 1px solid var(--gold);
   }
 
@@ -886,21 +835,17 @@ video {
 
   .mobile-nav {
     display: flex;
-
     position: absolute;
     z-index: 30;
-
     top: 68px;
     left: 0;
 
     width: 100%;
-
     flex-direction: column;
     padding: 20px 6%;
     gap: 17px;
 
     background: rgba(10, 8, 7, 0.97);
-
     border-bottom: 1px solid var(--gold);
 
     backdrop-filter: blur(14px);
@@ -918,14 +863,12 @@ video {
 
     color: #ded8cf;
     background: transparent;
-
     border: none;
     border-bottom: 1px solid rgba(197, 164, 93, 0.15);
 
     font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 1.5px;
-
     text-align: left;
   }
 
@@ -935,26 +878,24 @@ video {
 
   .mobile-nav .mobile-register {
     justify-content: center;
-
     margin-top: 5px;
     padding: 14px;
 
     color: #21170b;
     background: var(--gold-light);
-
     border: 1px solid var(--gold);
   }
 
-  /* HERO CONTENT */
+  /* UPPER-LEFT HERO CONTENT */
 
   .hero-content {
-    top: 48%;
+    top: 14%;
     left: 6%;
 
-    width: 88%;
-    max-width: 88%;
+    width: 86%;
+    max-width: 86%;
 
-    transform: translateY(-35%);
+    transform: none;
   }
 
   .hero-eyebrow {
@@ -966,8 +907,6 @@ video {
   .hero-eyebrow i {
     width: 35px;
   }
-
-  /* MAIN TITLE */
 
   .hero-title {
     font-size: clamp(48px, 10vw, 75px);
@@ -986,16 +925,20 @@ video {
   }
 
   .hero-tagline {
+    max-width: 95%;
     font-size: 8px;
     letter-spacing: 1.5px;
     line-height: 1.9;
   }
 
-  /* BUTTONS */
+  /* LOWER-LEFT BUTTONS */
 
   .hero-buttons {
+    left: 6%;
+    bottom: 11%;
+
     gap: 10px;
-    margin-top: 25px;
+    max-width: 88%;
   }
 
   .mission-button,
@@ -1031,7 +974,6 @@ video {
   }
 }
 
-
 /* =========================================
    SMALL MOBILE
 ========================================= */
@@ -1042,6 +984,7 @@ video {
   }
 
   .hero-content {
+    top: 14%;
     left: 5%;
     width: 90%;
     max-width: 90%;
@@ -1073,7 +1016,10 @@ video {
   }
 
   .hero-buttons {
+    left: 5%;
+    bottom: 12%;
     gap: 8px;
+    max-width: 90%;
   }
 
   .mission-button,
@@ -1098,12 +1044,15 @@ video {
   }
 }
 
-
 /* =========================================
    VERY SMALL MOBILE
 ========================================= */
 
 @media (max-width: 360px) {
+  .hero-content {
+    top: 13%;
+  }
+
   .hero-title {
     font-size: 40px;
     gap: 4px;
@@ -1120,6 +1069,7 @@ video {
   .hero-buttons {
     flex-direction: column;
     align-items: flex-start;
+    bottom: 10%;
   }
 
   .mission-button,
@@ -1127,7 +1077,6 @@ video {
     width: fit-content;
   }
 }
-
 
 /* =========================================
    ACCESSIBILITY
