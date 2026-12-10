@@ -5,7 +5,9 @@
 ========================================= */
 
 /* GOOGLE FONTS */
+
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
 
 /* =========================================
    GLOBAL VARIABLES
@@ -82,6 +84,7 @@ video {
   background: var(--black);
 }
 
+
 /* =========================================
    HERO SECTION
 ========================================= */
@@ -97,6 +100,7 @@ video {
   background: #100b07;
 }
 
+
 /* BACKGROUND VIDEO */
 
 .hero-background {
@@ -109,6 +113,7 @@ video {
   object-position: center center;
   pointer-events: none;
 }
+
 
 /* CINEMATIC OVERLAY */
 
@@ -135,6 +140,7 @@ video {
     );
 }
 
+
 /* FILM GRAIN */
 
 .hero-grain {
@@ -146,6 +152,7 @@ video {
 
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
 }
+
 
 /* =========================================
    NAVIGATION
@@ -263,6 +270,7 @@ video {
   width: 100%;
 }
 
+
 /* REGISTER BUTTON */
 
 .register-button {
@@ -296,6 +304,7 @@ video {
   display: none;
 }
 
+
 /* =========================================
    RADAR INDICATOR
 ========================================= */
@@ -325,6 +334,7 @@ video {
   box-shadow: 0 0 12px var(--gold);
 }
 
+
 /* =========================================
    HERO CONTENT — DESKTOP
    Upper-left identity + bottom-left buttons
@@ -348,19 +358,23 @@ video {
   align-items: flex-start;
 
   transform: none;
+  min-width: 0;
 }
+
 
 /* UPPER-LEFT TEXT GROUP */
 
 .hero-copy {
   position: relative;
   width: 100%;
+  min-width: 0;
 
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
 }
+
 
 /* EYEBROW */
 
@@ -383,6 +397,7 @@ video {
   background: var(--gold);
   flex-shrink: 0;
 }
+
 
 /* =========================================
    ETE 007 MAIN TITLE
@@ -416,6 +431,7 @@ video {
   color: #eee8df;
 }
 
+
 /* 007 LOGO */
 
 .ete-number {
@@ -437,6 +453,7 @@ video {
   object-fit: contain;
   object-position: left center;
 }
+
 
 /* =========================================
    OPERATION TITLE
@@ -465,6 +482,7 @@ video {
   letter-spacing: 3px;
   line-height: 1.8;
 }
+
 
 /* =========================================
    HERO BUTTONS — DESKTOP BOTTOM LEFT
@@ -541,6 +559,7 @@ video {
   transform: translateY(-2px);
 }
 
+
 /* =========================================
    SIDE INDICATORS
 ========================================= */
@@ -566,6 +585,7 @@ video {
   background: var(--gold-light);
   box-shadow: 0 0 9px var(--gold);
 }
+
 
 /* =========================================
    SKIP INTRO AND SCROLL INDICATOR
@@ -620,6 +640,7 @@ video {
   animation: scroll-line 1.5s ease-in-out infinite;
 }
 
+
 /* =========================================
    TEMPORARY SECTION TARGETS
 ========================================= */
@@ -669,6 +690,7 @@ video {
   letter-spacing: 0.5px;
 }
 
+
 /* =========================================
    ANIMATIONS
 ========================================= */
@@ -680,7 +702,8 @@ video {
 }
 
 @keyframes scroll-line {
-  0%, 100% {
+  0%,
+  100% {
     transform: scaleY(0.5);
     opacity: 0.4;
   }
@@ -690,6 +713,7 @@ video {
     opacity: 1;
   }
 }
+
 
 /* =========================================
    LARGE LAPTOPS
@@ -731,6 +755,7 @@ video {
     font-size: clamp(27px, 3.3vw, 40px);
   }
 }
+
 
 /* =========================================
    TABLETS
@@ -781,6 +806,7 @@ video {
   }
 }
 
+
 /* =========================================
    MOBILE RESPONSIVENESS
 ========================================= */
@@ -810,6 +836,7 @@ video {
         rgba(5, 5, 5, 0.65)
       );
   }
+
 
   /* NAVBAR */
 
@@ -841,6 +868,7 @@ video {
     color: var(--gold-light);
     border: 1px solid var(--gold);
   }
+
 
   /* MOBILE NAVIGATION */
 
@@ -897,6 +925,7 @@ video {
     border: 1px solid var(--gold);
   }
 
+
   /* MOBILE HERO CONTENT */
 
   .hero-content {
@@ -945,11 +974,14 @@ video {
     line-height: 1.9;
   }
 
-  /*
-    CRITICAL MOBILE CTA FIX
 
-    Override any inline positioning supplied by App.tsx.
-    Keep both CTA buttons inside the visible viewport.
+  /*
+     CRITICAL MOBILE CTA FIX
+
+     Override inline positioning supplied by App.tsx.
+     Keep both CTA buttons inside the visible viewport.
+     Avoid transform-based centering because Framer Motion
+     may also animate the transform property.
   */
 
   .hero-buttons {
@@ -1003,6 +1035,7 @@ video {
     transform: none;
   }
 
+
   /* OTHER INDICATORS */
 
   .radar-indicator {
@@ -1028,6 +1061,7 @@ video {
     bottom: 18px;
   }
 }
+
 
 /* =========================================
    SMALL MOBILE
@@ -1065,9 +1099,10 @@ video {
     letter-spacing: 1px;
   }
 
+
   /*
-    Keep CTA positioning consistent.
-    Do not use percentage-based bottom margins.
+     Keep CTA positioning consistent.
+     Do not use percentage-based bottom margins.
   */
 
   .hero-buttons {
@@ -1101,6 +1136,7 @@ video {
     bottom: 18px;
   }
 }
+
 
 /* =========================================
    VERY SMALL MOBILE
@@ -1136,6 +1172,7 @@ video {
     width: 100% !important;
   }
 }
+
 
 /* =========================================
    ACCESSIBILITY

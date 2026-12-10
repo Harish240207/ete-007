@@ -112,8 +112,24 @@ function App() {
   return (
     <main className="ete-site">
 
-      {/* MOBILE HERO POSITIONING */}
+      {/* HERO POSITIONING AND RESPONSIVE BUTTON SIZING */}
       <style>{`
+        /* =========================================
+           DESKTOP HERO TEXT — LEFT SIDE MIDDLE
+        ========================================= */
+
+        @media (min-width: 769px) {
+          .hero .hero-copy {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+          }
+        }
+
+        /* =========================================
+           MOBILE HERO POSITIONING
+        ========================================= */
+
         @media (max-width: 768px) {
 
           .hero .hero-content.hero-content-repositioned {
@@ -131,7 +147,8 @@ function App() {
             box-sizing: border-box;
           }
 
-          /* HERO TEXT — TOP LEFT */
+          /* HERO TEXT — PRESERVE EXISTING POSITION */
+
           .hero .hero-copy {
             position: absolute;
             top: clamp(125px, 14vh, 175px);
@@ -180,19 +197,18 @@ function App() {
             margin-top: 10px;
           }
 
-          /*
-            ACTION BUTTONS
-            Compact, vertically stacked and horizontally centred.
-            Uses auto margins instead of transform so Framer Motion
-            animations cannot interfere with horizontal positioning.
-          */
+          /* =========================================
+             MOBILE BUTTONS — SMALLER AND COMPACT
+             Position and alignment are preserved.
+          ========================================= */
+
           .hero .hero-buttons {
             position: absolute;
             left: 0;
             right: 0;
             bottom: clamp(110px, 15vh, 150px);
 
-            width: min(82vw, 340px);
+            width: min(68vw, 280px);
             max-width: calc(100vw - 36px);
             min-width: 0;
 
@@ -201,7 +217,7 @@ function App() {
             flex-wrap: nowrap;
             align-items: stretch;
             justify-content: center;
-            gap: 9px;
+            gap: 6px;
 
             margin: 0 auto;
             padding: 0;
@@ -217,18 +233,18 @@ function App() {
             width: 100%;
             min-width: 0;
             max-width: 100%;
-            min-height: 41px;
+            min-height: 34px;
 
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 9px;
+            gap: 6px;
 
-            padding: 9px 12px;
+            padding: 6px 9px;
 
-            font-size: clamp(8px, 2.3vw, 10px);
-            line-height: 1.3;
-            letter-spacing: 0.1em;
+            font-size: clamp(7px, 1.9vw, 8.5px);
+            line-height: 1.2;
+            letter-spacing: 0.08em;
 
             white-space: nowrap;
             box-sizing: border-box;
@@ -237,8 +253,8 @@ function App() {
 
           .hero .hero-buttons button svg {
             flex-shrink: 0;
-            width: 14px;
-            height: 14px;
+            width: 11px;
+            height: 11px;
           }
 
           .hero .scroll-indicator {
@@ -250,7 +266,10 @@ function App() {
           }
         }
 
-        /* EXTRA SMALL PHONES */
+        /* =========================================
+           EXTRA SMALL PHONES
+        ========================================= */
+
         @media (max-width: 380px) {
 
           .hero .hero-copy {
@@ -272,22 +291,24 @@ function App() {
             max-width: 280px;
           }
 
+          /* Smaller buttons for narrow screens */
+
           .hero .hero-buttons {
-            width: min(86vw, 310px);
+            width: min(72vw, 260px);
             max-width: calc(100vw - 32px);
             bottom: 105px;
-            gap: 8px;
+            gap: 5px;
           }
 
           .hero .hero-buttons button {
-            min-height: 39px;
-            padding: 8px 10px;
-            font-size: 8.5px;
+            min-height: 32px;
+            padding: 5px 8px;
+            font-size: 7.5px;
           }
 
           .hero .hero-buttons button svg {
-            width: 13px;
-            height: 13px;
+            width: 10px;
+            height: 10px;
           }
         }
       `}</style>
