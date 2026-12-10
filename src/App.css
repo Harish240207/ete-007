@@ -329,24 +329,42 @@ video {
 }
 
 /* =========================================
-   HERO CONTENT — UPPER LEFT
+   HERO CONTENT — DESKTOP LAYOUT
+   Upper-left identity + bottom-left buttons
 ========================================= */
 
 .hero-content {
   position: absolute;
   z-index: 3;
 
-  top: 15%;
+  /* Start below the navigation and extend to
+     the bottom of the hero section. */
+  top: 78px;
+  right: auto;
+  bottom: 0;
   left: 5.3%;
 
   width: min(650px, 48%);
   max-width: 90%;
+  height: calc(100% - 78px);
 
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 
   transform: none;
+}
+
+/* UPPER-LEFT TEXT GROUP */
+
+.hero-copy {
+  position: relative;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
 }
 
 /* EYEBROW */
@@ -415,7 +433,7 @@ video {
   line-height: 0;
 }
 
-/* APPROVED LOGO SIZE — PRESERVED */
+/* APPROVED LOGO SIZE — DO NOT CHANGE */
 
 .ete-number img {
   width: clamp(145px, 21vw, 250px);
@@ -454,20 +472,25 @@ video {
 }
 
 /* =========================================
-   HERO BUTTONS — LOWER LEFT
+   HERO BUTTONS — BOTTOM LEFT
 ========================================= */
 
 .hero-buttons {
-  position: absolute;
+  position: relative;
   z-index: 4;
 
-  left: 5.3%;
-  bottom: 10%;
+  /* Push the buttons to the bottom of the
+     full-height hero-content container. */
+  margin-top: auto;
+  margin-bottom: 10%;
+  padding-top: 30px;
 
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 13px;
-  margin-top: 0;
+
+  width: 100%;
 }
 
 .mission-button,
@@ -703,7 +726,7 @@ video {
   }
 
   .hero-content {
-    top: 16%;
+    left: 5.3%;
     width: 50%;
   }
 
@@ -741,17 +764,13 @@ video {
   }
 
   .hero-content {
-    top: 17%;
+    left: 5.3%;
     width: 55%;
   }
 
   .hero-title {
     font-size: clamp(55px, 8vw, 78px);
     gap: 9px;
-  }
-
-  .ete-number img {
-    width: clamp(120px, 18vw, 180px);
   }
 
   .hero-operation {
@@ -765,8 +784,7 @@ video {
   }
 
   .hero-buttons {
-    left: 5.3%;
-    bottom: 9%;
+    margin-bottom: 11%;
   }
 }
 
@@ -886,16 +904,24 @@ video {
     border: 1px solid var(--gold);
   }
 
-  /* UPPER-LEFT HERO CONTENT */
+  /* HERO CONTENT
+     App.tsx provides the dedicated mobile
+     positioning rules for this breakpoint. */
 
   .hero-content {
-    top: 14%;
+    top: 68px;
     left: 6%;
+    bottom: 0;
 
     width: 86%;
     max-width: 86%;
+    height: calc(100% - 68px);
 
     transform: none;
+  }
+
+  .hero-copy {
+    width: 100%;
   }
 
   .hero-eyebrow {
@@ -914,10 +940,6 @@ video {
     letter-spacing: -3px;
   }
 
-  .ete-number img {
-    width: clamp(95px, 20vw, 145px);
-  }
-
   .hero-operation {
     font-size: clamp(22px, 5vw, 34px);
     letter-spacing: 3px;
@@ -931,14 +953,9 @@ video {
     line-height: 1.9;
   }
 
-  /* LOWER-LEFT BUTTONS */
-
   .hero-buttons {
-    left: 6%;
-    bottom: 11%;
-
+    margin-bottom: 11%;
     gap: 10px;
-    max-width: 88%;
   }
 
   .mission-button,
@@ -984,7 +1001,6 @@ video {
   }
 
   .hero-content {
-    top: 14%;
     left: 5%;
     width: 90%;
     max-width: 90%;
@@ -994,10 +1010,6 @@ video {
     font-size: clamp(42px, 10vw, 55px);
     gap: 5px;
     letter-spacing: -2px;
-  }
-
-  .ete-number img {
-    width: clamp(85px, 19vw, 105px);
   }
 
   .hero-eyebrow {
@@ -1016,10 +1028,8 @@ video {
   }
 
   .hero-buttons {
-    left: 5%;
-    bottom: 12%;
+    margin-bottom: 12%;
     gap: 8px;
-    max-width: 90%;
   }
 
   .mission-button,
@@ -1048,18 +1058,15 @@ video {
    VERY SMALL MOBILE
 ========================================= */
 
-@media (max-width: 360px) {
+@media (max-width: 380px) {
   .hero-content {
-    top: 13%;
+    left: 5%;
+    width: 90%;
   }
 
   .hero-title {
     font-size: 40px;
     gap: 4px;
-  }
-
-  .ete-number img {
-    width: 82px;
   }
 
   .hero-operation {
@@ -1069,7 +1076,7 @@ video {
   .hero-buttons {
     flex-direction: column;
     align-items: flex-start;
-    bottom: 10%;
+    margin-bottom: 12%;
   }
 
   .mission-button,

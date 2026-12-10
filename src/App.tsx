@@ -99,7 +99,6 @@ function App() {
 
   return (
     <main className="ete-site">
-
       {/* MOBILE HERO POSITIONING */}
       <style>{`
         @media (max-width: 768px) {
@@ -117,11 +116,12 @@ function App() {
             pointer-events: none;
           }
 
+          /* HERO TEXT — HIGHER AND MORE LEFT */
           .hero .hero-copy {
             position: absolute;
-            top: clamp(165px, 18vh, 220px);
+            top: clamp(125px, 14vh, 175px);
             left: clamp(22px, 5vw, 40px);
-            width: min(88%, 560px);
+            width: min(86%, 520px);
             display: flex;
             flex-direction: column;
             align-items: flex-start;
@@ -139,56 +139,62 @@ function App() {
           }
 
           .hero .hero-eyebrow {
-            font-size: clamp(9px, 2.4vw, 12px);
-            letter-spacing: 0.2em;
+            font-size: clamp(8px, 2.1vw, 11px);
+            letter-spacing: 0.18em;
           }
 
           .hero .hero-title {
-            font-size: clamp(52px, 13vw, 78px);
+            font-size: clamp(44px, 11vw, 68px);
             line-height: 0.95;
-            margin-top: 14px;
-            margin-bottom: 12px;
+            margin-top: 11px;
+            margin-bottom: 9px;
           }
 
           .hero .hero-operation {
-            font-size: clamp(19px, 5vw, 29px);
+            font-size: clamp(17px, 4.3vw, 25px);
             line-height: 1.2;
-            margin-top: 8px;
+            margin-top: 6px;
           }
 
           .hero .hero-tagline {
-            font-size: clamp(9px, 2.4vw, 12px);
-            line-height: 1.7;
-            letter-spacing: 0.12em;
-            max-width: 360px;
-            margin-top: 13px;
+            font-size: clamp(8px, 2.1vw, 10.5px);
+            line-height: 1.6;
+            letter-spacing: 0.1em;
+            max-width: 340px;
+            margin-top: 10px;
           }
 
+          /* BUTTONS — SMALLER AND CENTRED NEAR THE BOTTOM */
           .hero .hero-buttons {
             position: absolute;
-            left: clamp(22px, 5vw, 40px);
-            bottom: clamp(125px, 22vh, 205px);
-            width: min(88%, 520px);
+            left: 50%;
+            bottom: clamp(105px, 16vh, 155px);
+            transform: translateX(-50%);
+            width: min(78%, 420px);
             display: flex;
-            flex-direction: row;
-            flex-wrap: wrap;
-            align-items: stretch;
-            justify-content: flex-start;
-            gap: 12px;
+            flex-direction: column;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
             margin: 0;
             pointer-events: auto;
           }
 
           .hero .hero-buttons button {
-            flex: 1 1 175px;
+            flex: none;
+            width: 100%;
             min-width: 0;
+            min-height: 46px;
             justify-content: center;
-            font-size: clamp(10px, 2.5vw, 13px);
-            padding: 15px 12px;
+            font-size: clamp(9px, 2.2vw, 12px);
+            padding: 11px 14px;
           }
 
           .hero .hero-buttons button svg {
             flex-shrink: 0;
+            width: 15px;
+            height: 15px;
           }
 
           .hero .scroll-indicator {
@@ -200,31 +206,37 @@ function App() {
           }
         }
 
+        /* EXTRA SMALL PHONES */
         @media (max-width: 380px) {
           .hero .hero-copy {
-            top: 155px;
-            width: 90%;
+            top: 125px;
+            left: 20px;
+            width: 88%;
           }
 
           .hero .hero-title {
-            font-size: 49px;
+            font-size: 43px;
           }
 
           .hero .hero-operation {
-            font-size: 18px;
+            font-size: 17px;
           }
 
           .hero .hero-tagline {
-            font-size: 9px;
+            font-size: 8px;
+            max-width: 300px;
           }
 
           .hero .hero-buttons {
-            bottom: 120px;
+            width: 86%;
+            bottom: 105px;
+            gap: 8px;
           }
 
           .hero .hero-buttons button {
-            flex-basis: 100%;
-            padding: 13px 10px;
+            min-height: 43px;
+            padding: 10px 11px;
+            font-size: 9px;
           }
         }
       `}</style>
@@ -390,7 +402,7 @@ function App() {
 
           </div>
 
-          {/* LOWER-LEFT ACTION BUTTONS */}
+          {/* CENTRED LOWER ACTION BUTTONS */}
           <motion.div
             className="hero-buttons"
             initial={{ opacity: 0, y: 20 }}
