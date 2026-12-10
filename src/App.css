@@ -984,6 +984,8 @@ video {
      may also animate the transform property.
   */
 
+    /* COMPACT MOBILE CTA BUTTONS */
+
   .hero-buttons {
     position: absolute !important;
 
@@ -1002,10 +1004,10 @@ video {
     display: flex !important;
     flex-direction: column !important;
     flex-wrap: nowrap !important;
-    align-items: stretch !important;
+    align-items: center !important;
     justify-content: center !important;
 
-    gap: 12px !important;
+    gap: 8px !important;
 
     transform: none !important;
   }
@@ -1014,25 +1016,28 @@ video {
   .explore-button {
     position: relative !important;
 
-    width: 100% !important;
-    max-width: 100% !important;
+    width: 72% !important;
+    max-width: 245px !important;
     min-width: 0 !important;
 
-    min-height: 49px;
-    height: auto;
+    min-height: 0 !important;
+    height: 36px !important;
 
-    padding: 12px 14px !important;
+    padding: 7px 12px !important;
 
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
 
-    gap: 9px;
-    font-size: 9px;
-    line-height: 1.4;
-    white-space: normal;
+    gap: 7px !important;
 
-    transform: none;
+    font-size: 8px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+
+    transform: none !important;
   }
 
 
