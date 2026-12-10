@@ -1,10 +1,6 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import AboutSection from './components/about/AboutSection'
-import TimelineSection from './components/timeline/TimelineSection'
-import TracksSection from './components/tracks/TracksSection'
-import RegistrationPage from './components/registration/RegistrationPage'
 import {
   Crosshair,
   Menu,
@@ -12,6 +8,12 @@ import {
   ChevronRight,
   Radar,
 } from 'lucide-react'
+
+import AboutSection from './components/about/AboutSection'
+import TimelineSection from './components/timeline/TimelineSection'
+import TracksSection from './components/tracks/TracksSection'
+import RegistrationPage from './components/registration/RegistrationPage'
+
 import './App.css'
 
 const navigation = [
@@ -29,7 +31,7 @@ function App() {
   const [introVisible, setIntroVisible] = useState(true)
   const [showRegistration, setShowRegistration] = useState(false)
 
-  // Detect whether the mobile or desktop video should be used.
+  // Detect whether the mobile or desktop background video is required.
   const [isMobileViewport, setIsMobileViewport] = useState(
     () => window.matchMedia('(max-width: 768px)').matches
   )
@@ -63,11 +65,12 @@ function App() {
 
     if (playPromise !== undefined) {
       playPromise.catch(() => {
-        // Autoplay may be restricted by the browser.
+        // Background video playback may be restricted by the browser.
       })
     }
   }, [isMobileViewport])
 
+  // Navigate to a website section.
   const scrollToSection = (section: string) => {
     document.getElementById(section.toLowerCase())?.scrollIntoView({
       behavior: 'smooth',
@@ -76,21 +79,30 @@ function App() {
     setMenuOpen(false)
   }
 
+  // Hide the introductory skip button.
   const skipIntro = () => {
     setIntroVisible(false)
   }
 
+  // Open the registration interface.
   const openRegistration = () => {
     setShowRegistration(true)
     setMenuOpen(false)
 
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    window.scrollTo({
+      top: 0,
+      behavior: 'instant',
+    })
   }
 
+  // Return from registration to the main website.
   const closeRegistration = () => {
     setShowRegistration(false)
 
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    window.scrollTo({
+      top: 0,
+      behavior: 'instant',
+    })
   }
 
   if (showRegistration) {
@@ -171,13 +183,14 @@ function App() {
           /*
             ACTION BUTTONS
             Compact, vertically stacked and horizontally centred.
+            Uses auto margins instead of transform so Framer Motion
+            animations cannot interfere with horizontal positioning.
           */
           .hero .hero-buttons {
             position: absolute;
-            left: 50%;
-            right: auto;
+            left: 0;
+            right: 0;
             bottom: clamp(110px, 15vh, 150px);
-            transform: translateX(-50%);
 
             width: min(82vw, 340px);
             max-width: calc(100vw - 36px);
@@ -190,7 +203,7 @@ function App() {
             justify-content: center;
             gap: 9px;
 
-            margin: 0;
+            margin: 0 auto;
             padding: 0;
 
             box-sizing: border-box;
@@ -305,7 +318,12 @@ function App() {
 
         {/* NAVIGATION */}
         <header className="navbar">
-          <a className="brand" href="#home" aria-label="ETE 007 Home">
+
+          <a
+            className="brand"
+            href="#home"
+            aria-label="ETE 007 Home"
+          >
             <div className="brand-logo">
               ETE<span>007</span>
             </div>
@@ -318,7 +336,7 @@ function App() {
             </div>
           </a>
 
-          <nav className="desktop-nav">
+          <nav className="desktop-nav" aria-label="Main navigation">
             {navigation.map((item) => (
               <button
                 key={item}
@@ -340,19 +358,23 @@ function App() {
 
           <button
             className="mobile-menu-button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle navigation"
+            onClick={() => setMenuOpen((previous) => !previous)}
+            aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
             aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
             {menuOpen ? <X /> : <Menu />}
           </button>
+
         </header>
 
         {/* MOBILE NAVIGATION */}
         <AnimatePresence>
           {menuOpen && (
             <motion.nav
+              id="mobile-navigation"
               className="mobile-nav"
+              aria-label="Mobile navigation"
               initial={{ opacity: 0, y: -15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
@@ -414,7 +436,7 @@ function App() {
               <span className="ete-number">
                 <img
                   src="/images/007-logo.png"
-                  alt="007 pistol logo"
+                  alt="007 logo"
                   className="007-logo"
                 />
               </span>
@@ -440,7 +462,7 @@ function App() {
 
           </div>
 
-          {/* CENTRED LOWER ACTION BUTTONS */}
+          {/* HERO ACTION BUTTONS */}
           <motion.div
             className="hero-buttons"
             initial={{ opacity: 0, y: 20 }}
