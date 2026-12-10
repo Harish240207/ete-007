@@ -337,8 +337,7 @@ video {
   position: absolute;
   z-index: 3;
 
-  /* Start below the navigation and extend to
-     the bottom of the hero section. */
+  /* Full available height below the navbar */
   top: 78px;
   right: auto;
   bottom: 0;
@@ -479,10 +478,9 @@ video {
   position: relative;
   z-index: 4;
 
-  /* Push the buttons to the bottom of the
-     full-height hero-content container. */
+  /* Push buttons to the bottom of hero-content */
   margin-top: auto;
-  margin-bottom: 10%;
+  margin-bottom: clamp(38px, 6vh, 72px);
   padding-top: 30px;
 
   display: flex;
@@ -784,7 +782,7 @@ video {
   }
 
   .hero-buttons {
-    margin-bottom: 11%;
+    margin-bottom: clamp(38px, 6vh, 65px);
   }
 }
 
@@ -905,8 +903,7 @@ video {
   }
 
   /* HERO CONTENT
-     App.tsx provides the dedicated mobile
-     positioning rules for this breakpoint. */
+     App.tsx provides dedicated mobile positioning rules. */
 
   .hero-content {
     top: 68px;

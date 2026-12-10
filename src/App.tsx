@@ -99,9 +99,11 @@ function App() {
 
   return (
     <main className="ete-site">
+
       {/* MOBILE HERO POSITIONING */}
       <style>{`
         @media (max-width: 768px) {
+
           .hero .hero-content.hero-content-repositioned {
             position: absolute;
             inset: 0;
@@ -114,9 +116,10 @@ function App() {
             transform: none;
             z-index: 5;
             pointer-events: none;
+            box-sizing: border-box;
           }
 
-          /* HERO TEXT — HIGHER AND MORE LEFT */
+          /* HERO TEXT — TOP LEFT */
           .hero .hero-copy {
             position: absolute;
             top: clamp(125px, 14vh, 175px);
@@ -127,6 +130,7 @@ function App() {
             align-items: flex-start;
             text-align: left;
             pointer-events: none;
+            box-sizing: border-box;
           }
 
           .hero .hero-eyebrow,
@@ -164,37 +168,64 @@ function App() {
             margin-top: 10px;
           }
 
-          /* BUTTONS — SMALLER AND CENTRED NEAR THE BOTTOM */
+          /*
+            ACTION BUTTONS
+            Compact, vertically stacked and horizontally centred.
+          */
           .hero .hero-buttons {
             position: absolute;
             left: 50%;
-            bottom: clamp(105px, 16vh, 155px);
+            right: auto;
+            bottom: clamp(110px, 15vh, 150px);
             transform: translateX(-50%);
-            width: min(78%, 420px);
+
+            width: min(82vw, 340px);
+            max-width: calc(100vw - 36px);
+            min-width: 0;
+
             display: flex;
             flex-direction: column;
             flex-wrap: nowrap;
-            align-items: center;
+            align-items: stretch;
             justify-content: center;
             gap: 9px;
+
             margin: 0;
+            padding: 0;
+
+            box-sizing: border-box;
             pointer-events: auto;
           }
 
           .hero .hero-buttons button {
-            flex: none;
+            position: relative;
+            flex: 0 1 auto;
+
             width: 100%;
             min-width: 0;
-            min-height: 46px;
+            max-width: 100%;
+            min-height: 41px;
+
+            display: flex;
+            align-items: center;
             justify-content: center;
-            font-size: clamp(9px, 2.2vw, 12px);
-            padding: 11px 14px;
+            gap: 9px;
+
+            padding: 9px 12px;
+
+            font-size: clamp(8px, 2.3vw, 10px);
+            line-height: 1.3;
+            letter-spacing: 0.1em;
+
+            white-space: nowrap;
+            box-sizing: border-box;
+            overflow: hidden;
           }
 
           .hero .hero-buttons button svg {
             flex-shrink: 0;
-            width: 15px;
-            height: 15px;
+            width: 14px;
+            height: 14px;
           }
 
           .hero .scroll-indicator {
@@ -208,10 +239,11 @@ function App() {
 
         /* EXTRA SMALL PHONES */
         @media (max-width: 380px) {
+
           .hero .hero-copy {
             top: 125px;
             left: 20px;
-            width: 88%;
+            width: calc(100% - 40px);
           }
 
           .hero .hero-title {
@@ -224,19 +256,25 @@ function App() {
 
           .hero .hero-tagline {
             font-size: 8px;
-            max-width: 300px;
+            max-width: 280px;
           }
 
           .hero .hero-buttons {
-            width: 86%;
+            width: min(86vw, 310px);
+            max-width: calc(100vw - 32px);
             bottom: 105px;
             gap: 8px;
           }
 
           .hero .hero-buttons button {
-            min-height: 43px;
-            padding: 10px 11px;
-            font-size: 9px;
+            min-height: 39px;
+            padding: 8px 10px;
+            font-size: 8.5px;
+          }
+
+          .hero .hero-buttons button svg {
+            width: 13px;
+            height: 13px;
           }
         }
       `}</style>
@@ -351,7 +389,7 @@ function App() {
         {/* HERO CONTENT */}
         <div className="hero-content hero-content-repositioned">
 
-          {/* UPPER-LEFT TEXT GROUP */}
+          {/* HERO TEXT */}
           <div className="hero-copy">
 
             <motion.div
