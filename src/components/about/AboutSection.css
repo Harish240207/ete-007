@@ -1772,23 +1772,18 @@
   }
 }
 
-/* Tablet and mobile */
+/* Tablet and mobile — required reading order */
 @media (max-width: 720px) {
-  /* Desired mobile reading order:
-     1. Earth visualization
-     2. FODSE profile
-     3. ETE edition archive
-  */
-  .about-command .about-globe-panel {
-    order: 1;
+  .about-command .about-profile-panel {
+    order: 1 !important;
   }
 
-  .about-command .about-profile-panel {
-    order: 2;
+  .about-command .about-globe-panel {
+    order: 2 !important;
   }
 
   .about-command .about-archive-panel {
-    order: 3;
+    order: 3 !important;
   }
 
   /* Two-column archive layout on smaller screens */
