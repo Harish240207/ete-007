@@ -14,8 +14,10 @@
 
 :root {
   font-family: 'Inter', sans-serif;
+
   color: #e8e8e8;
   background: #0b0d10;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -26,6 +28,11 @@
   --platinum: #b8bec8;
   --black: #0b0d10;
   --red: #a52e32;
+
+  --font-heading: 'Cinzel', serif;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
 }
 
 * {
@@ -36,6 +43,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -59,9 +67,20 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
+button:disabled {
+  cursor: not-allowed;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
 .ete-site {
   width: 100%;
-  overflow: hidden;
+  min-height: 100vh;
+  overflow: clip;
   background: var(--black);
 }
 
@@ -73,19 +92,23 @@ a:focus-visible {
 .hero {
   position: relative;
   width: 100%;
+  height: 100vh;
   height: 100svh;
+
   min-height: 650px;
+
   overflow: hidden;
   isolation: isolate;
-  background: #1a0c06;
+
+  background: #100b07;
 }
 
-/* Background image */
+/* 9:16 CINEMATIC VIDEO BACKGROUND */
 
-/* Cinematic video background */
 .hero-background {
   position: absolute;
   inset: 0;
+
   z-index: -3;
 
   width: 100%;
@@ -94,17 +117,17 @@ a:focus-visible {
   object-fit: cover;
   object-position: center center;
 
-  transform: none;
-  animation: none;
   pointer-events: none;
 }
 
-/* Cinematic overlay */
+/* CINEMATIC OVERLAY */
 
 .hero-overlay {
   position: absolute;
   inset: 0;
   z-index: -2;
+
+  pointer-events: none;
 
   background:
     linear-gradient(
@@ -123,14 +146,15 @@ a:focus-visible {
     );
 }
 
-/* Film grain */
+/* FILM GRAIN */
 
 .hero-grain {
   position: absolute;
   inset: 0;
   z-index: -1;
+
   pointer-events: none;
-  opacity: 0.13;
+  opacity: 0.09;
 
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
 }
@@ -143,37 +167,46 @@ a:focus-visible {
 .navbar {
   position: absolute;
   z-index: 20;
+
   top: 0;
   left: 0;
+
   width: 100%;
   height: 78px;
+
   padding: 0 4.2%;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
+  gap: 25px;
 
   background: rgba(10, 8, 7, 0.83);
+
   border-bottom: 1px solid rgba(197, 164, 93, 0.35);
+
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 15px;
-  text-decoration: none;
-  color: #eee;
+
   flex-shrink: 0;
+
+  color: #eee;
+  text-decoration: none;
 }
 
 .brand-logo {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-display);
   font-size: 33px;
   font-weight: 700;
   font-style: italic;
   letter-spacing: -2px;
+
   color: #e8e0d1;
   white-space: nowrap;
 }
@@ -193,6 +226,7 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 4px;
+
   font-size: 11px;
 }
 
@@ -210,29 +244,39 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(15px, 2.2vw, 34px);
+  gap: clamp(12px, 1.8vw, 28px);
 }
 
 .nav-link {
   position: relative;
+
   border: none;
   background: transparent;
+
   color: #ded8cf;
-  font-family: 'IBM Plex Mono', monospace;
+
+  font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 1px;
-  transition: color 0.3s;
+
+  white-space: nowrap;
+
+  transition: color 0.3s ease;
 }
 
 .nav-link::after {
   content: '';
+
   position: absolute;
   left: 0;
   bottom: -7px;
+
   width: 0;
   height: 1px;
+
   background: var(--gold);
-  transition: width 0.3s;
+
+  transition: width 0.3s ease;
 }
 
 .nav-link:hover {
@@ -243,30 +287,38 @@ a:focus-visible {
   width: 100%;
 }
 
+/* REGISTER BUTTON */
+
 .register-button {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 13px;
+
   padding: 12px 19px;
 
   border: 1px solid var(--gold);
+
   color: var(--gold-light);
   background: rgba(25, 16, 9, 0.55);
 
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 1px;
+
   white-space: nowrap;
 
-  transition: all 0.3s;
+  transition: all 0.3s ease;
 }
 
 .register-button:hover {
   background: var(--gold);
   color: #17110a;
+
   box-shadow: 0 0 25px rgba(197, 164, 93, 0.2);
 }
+
+/* MOBILE MENU BUTTON */
 
 .mobile-menu-button,
 .mobile-nav {
@@ -280,9 +332,12 @@ a:focus-visible {
 
 .radar-indicator {
   position: absolute;
+
   top: 105px;
   right: 4%;
+
   color: rgba(226, 188, 119, 0.8);
+  pointer-events: none;
 }
 
 .radar-indicator svg {
@@ -291,11 +346,15 @@ a:focus-visible {
 
 .radar-dot {
   position: absolute;
+
   top: 50%;
   left: 50%;
+
   width: 5px;
   height: 5px;
+
   border-radius: 50%;
+
   background: var(--gold-light);
   box-shadow: 0 0 12px var(--gold);
 }
@@ -308,9 +367,13 @@ a:focus-visible {
 .hero-content {
   position: absolute;
   z-index: 3;
+
   top: 50%;
   left: 5.3%;
+
   width: min(660px, 57%);
+  max-width: 90%;
+
   transform: translateY(-42%);
 }
 
@@ -319,17 +382,21 @@ a:focus-visible {
   align-items: center;
   gap: 13px;
 
+  margin-bottom: 10px;
+
   color: #e5d5b6;
-  font-family: 'IBM Plex Mono', monospace;
+
+  font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 4px;
-  margin-bottom: 10px;
 }
 
 .hero-eyebrow i {
   width: 65px;
   height: 1px;
+
   background: var(--gold);
+  flex-shrink: 0;
 }
 
 
@@ -340,55 +407,57 @@ a:focus-visible {
 .hero-title {
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
 
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(82px, 10.2vw, 145px);
+  gap: 12px;
+
+  width: 100%;
+  max-width: 100%;
+
+  font-family: var(--font-display);
+  font-size: clamp(65px, 8vw, 115px);
+
   line-height: 1;
   font-weight: 700;
   font-style: italic;
-  letter-spacing: -7px;
+  letter-spacing: -4px;
+
   white-space: nowrap;
 
   color: #eee8df;
+
   text-shadow: 0 5px 35px rgba(0, 0, 0, 0.3);
 }
 
 .ete-letters {
   display: inline-block;
-  color: #eee8df;
   flex-shrink: 0;
+
+  color: #eee8df;
 }
 
-/* Original 007 logo image */
+/* 007 LOGO CONTAINER */
 
 .ete-number {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  justify-content: flex-start;
+
+  flex: 0 1 auto;
+  min-width: 0;
+
   line-height: 0;
 }
 
-.bond-logo {
-  display: block;
+/* APPROVED 007 LOGO SIZE — PRESERVED */
 
-  width: clamp(190px, 25vw, 360px);
+.ete-number img {
+  width: clamp(145px, 21vw, 250px);
+  max-width: 100%;
   height: auto;
-
   object-fit: contain;
-  object-position: center;
-
-  filter:
-    brightness(0)
-    saturate(100%)
-    invert(75%)
-    sepia(35%)
-    saturate(650%)
-    hue-rotate(5deg)
-    brightness(100%);
-
-  transition: filter 0.3s ease;
+  object-position: left center;
 }
 
 
@@ -399,14 +468,16 @@ a:focus-visible {
 .hero-operation {
   margin-top: 13px;
 
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-display);
   font-size: clamp(27px, 3.5vw, 48px);
+
   font-weight: 600;
   font-style: italic;
   letter-spacing: 5px;
   line-height: 1.1;
 
   color: #d0a05b;
+
   white-space: nowrap;
 }
 
@@ -414,7 +485,8 @@ a:focus-visible {
   margin-top: 21px;
 
   color: #e4ded5;
-  font-family: 'IBM Plex Mono', monospace;
+
+  font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 3px;
   line-height: 1.8;
@@ -429,6 +501,7 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 13px;
+
   margin-top: 32px;
 }
 
@@ -442,7 +515,7 @@ a:focus-visible {
   justify-content: center;
   gap: 13px;
 
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.7px;
@@ -452,26 +525,44 @@ a:focus-visible {
 
 .mission-button {
   color: #21170b;
-  background: linear-gradient(110deg, #bd8d46, #e6bd76);
+
+  background: linear-gradient(
+    110deg,
+    #bd8d46,
+    #e6bd76
+  );
+
   border: 1px solid #e0b46d;
-  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+
+  clip-path: polygon(
+    8% 0,
+    100% 0,
+    92% 100%,
+    0 100%
+  );
 }
 
 .mission-button:hover {
   background: #f1d08e;
+
   box-shadow: 0 0 25px rgba(218, 165, 83, 0.35);
+
   transform: translateY(-2px);
 }
 
 .explore-button {
   color: #eee4d5;
+
   border: 1px solid rgba(213, 174, 112, 0.8);
+
   background: rgba(12, 9, 7, 0.55);
 }
 
 .explore-button:hover {
   background: rgba(197, 164, 93, 0.18);
+
   border-color: var(--gold-light);
+
   transform: translateY(-2px);
 }
 
@@ -482,6 +573,7 @@ a:focus-visible {
 
 .side-indicators {
   position: absolute;
+
   right: 2.3%;
   top: 46%;
 
@@ -493,7 +585,9 @@ a:focus-visible {
 .side-indicators span {
   width: 5px;
   height: 5px;
+
   border-radius: 50%;
+
   background: rgba(240, 224, 197, 0.4);
 }
 
@@ -504,95 +598,15 @@ a:focus-visible {
 
 
 /* =========================================
-   TRANSMISSION BAR
-========================================= */
-
-.transmission-bar {
-  position: absolute;
-  z-index: 5;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  min-height: 79px;
-  padding: 10px 4.3%;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  background: rgba(8, 7, 7, 0.85);
-  border-top: 1px solid rgba(197, 164, 93, 0.45);
-  backdrop-filter: blur(8px);
-}
-
-.transmission-info {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.transmission-icon {
-  color: var(--gold);
-}
-
-.transmission-text {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.transmission-text > span {
-  color: #d9bd8a;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-}
-
-.waveform {
-  height: 20px;
-  display: flex;
-  align-items: center;
-  gap: 3px;
-}
-
-.waveform i {
-  width: 2px;
-  border-radius: 3px;
-  background: var(--gold);
-  animation: waveform 0.9s ease-in-out infinite alternate;
-}
-
-.classified-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 17px;
-
-  border: 1px solid rgba(165, 46, 50, 0.75);
-  color: #d7a0a0;
-  background: rgba(80, 13, 16, 0.2);
-
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-.classified-slashes {
-  color: #c5393d;
-  font-size: 17px;
-  font-weight: 700;
-}
-
-
-/* =========================================
    SKIP INTRO AND SCROLL INDICATOR
 ========================================= */
 
 .skip-intro {
   position: absolute;
   z-index: 8;
+
   right: 4.5%;
-  bottom: 105px;
+  bottom: 30px;
 
   display: flex;
   align-items: center;
@@ -600,9 +614,10 @@ a:focus-visible {
 
   border: none;
   background: transparent;
+
   color: rgba(240, 223, 195, 0.7);
 
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 1px;
 }
@@ -614,8 +629,9 @@ a:focus-visible {
 .scroll-indicator {
   position: absolute;
   z-index: 4;
+
   left: 50%;
-  bottom: 93px;
+  bottom: 25px;
 
   display: flex;
   flex-direction: column;
@@ -623,9 +639,10 @@ a:focus-visible {
   gap: 7px;
 
   transform: translateX(-50%);
+
   color: rgba(236, 222, 201, 0.7);
 
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: 2px;
 }
@@ -633,7 +650,9 @@ a:focus-visible {
 .scroll-indicator i {
   width: 1px;
   height: 20px;
+
   background: var(--gold);
+
   animation: scroll-line 1.5s ease-in-out infinite;
 }
 
@@ -650,6 +669,7 @@ a:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
   text-align: center;
 
   background:
@@ -665,22 +685,27 @@ a:focus-visible {
 
 .placeholder-section span {
   color: var(--gold);
-  font-family: 'IBM Plex Mono', monospace;
+
+  font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 3px;
 }
 
 .placeholder-section h2 {
   margin-top: 20px;
-  font-family: 'Cinzel', serif;
+
+  font-family: var(--font-heading);
   font-size: clamp(27px, 5vw, 52px);
   font-weight: 500;
+
   color: #e8e0d1;
 }
 
 .placeholder-section p {
   margin-top: 15px;
+
   color: #96918a;
+
   font-size: 13px;
   letter-spacing: 0.5px;
 }
@@ -693,18 +718,6 @@ a:focus-visible {
 @keyframes radar-rotate {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes waveform {
-  from {
-    transform: scaleY(0.4);
-    opacity: 0.6;
-  }
-
-  to {
-    transform: scaleY(1);
-    opacity: 1;
   }
 }
 
@@ -722,12 +735,17 @@ a:focus-visible {
 
 
 /* =========================================
-   TABLET RESPONSIVENESS
+   LARGE LAPTOPS
 ========================================= */
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
+  .navbar {
+    padding: 0 3%;
+    gap: 15px;
+  }
+
   .desktop-nav {
-    gap: 13px;
+    gap: 12px;
   }
 
   .nav-link {
@@ -739,25 +757,59 @@ a:focus-visible {
     display: none;
   }
 
-  .navbar {
-    padding: 0 3%;
-  }
-
   .register-button {
     padding: 11px 13px;
   }
 
   .hero-content {
-    width: 65%;
+    width: 68%;
   }
 
   .hero-title {
-    gap: 15px;
-    font-size: clamp(75px, 9vw, 110px);
+    font-size: clamp(60px, 8vw, 90px);
   }
 
-  .bond-logo {
-    width: clamp(180px, 24vw, 270px);
+  .hero-operation {
+    font-size: clamp(27px, 3.3vw, 40px);
+  }
+}
+
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+  .desktop-nav {
+    gap: 9px;
+  }
+
+  .nav-link {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-logo {
+    font-size: 29px;
+  }
+
+  .register-button {
+    gap: 7px;
+    padding: 10px;
+    font-size: 9px;
+  }
+
+  .hero-content {
+    width: 72%;
+  }
+
+  .hero-title {
+    font-size: clamp(55px, 8vw, 78px);
+    gap: 9px;
+  }
+
+  .ete-number img {
+    width: clamp(120px, 18vw, 180px);
   }
 }
 
@@ -767,14 +819,15 @@ a:focus-visible {
 ========================================= */
 
 @media (max-width: 760px) {
-
   .hero {
     min-height: 620px;
+    min-height: max(620px, 100svh);
   }
 
+  /* Portrait video positioning */
   .hero-background {
-    background-size: 100% 100%;
-    background-position: center center;
+    object-fit: cover;
+    object-position: center center;
   }
 
   .hero-overlay {
@@ -792,6 +845,8 @@ a:focus-visible {
         rgba(5, 5, 5, 0.65)
       );
   }
+
+  /* NAVBAR */
 
   .navbar {
     height: 68px;
@@ -818,31 +873,87 @@ a:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: transparent;
-    color: var(--gold-light);
-    border: 1px solid var(--gold);
+
     padding: 9px;
+
+    background: rgba(10, 8, 7, 0.7);
+    color: var(--gold-light);
+
+    border: 1px solid var(--gold);
   }
+
+  /* MOBILE NAVIGATION */
 
   .mobile-nav {
     display: flex;
+
     position: absolute;
     z-index: 30;
+
     top: 68px;
     left: 0;
+
     width: 100%;
+
     flex-direction: column;
     padding: 20px 6%;
-    gap: 20px;
+    gap: 17px;
 
     background: rgba(10, 8, 7, 0.97);
+
     border-bottom: 1px solid var(--gold);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
+
+  .mobile-nav > button {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 0;
+
+    color: #ded8cf;
+    background: transparent;
+
+    border: none;
+    border-bottom: 1px solid rgba(197, 164, 93, 0.15);
+
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+
+    text-align: left;
+  }
+
+  .mobile-nav > button:hover {
+    color: var(--gold-light);
+  }
+
+  .mobile-nav .mobile-register {
+    justify-content: center;
+
+    margin-top: 5px;
+    padding: 14px;
+
+    color: #21170b;
+    background: var(--gold-light);
+
+    border: 1px solid var(--gold);
+  }
+
+  /* HERO CONTENT */
 
   .hero-content {
     top: 48%;
     left: 6%;
+
     width: 88%;
+    max-width: 88%;
+
     transform: translateY(-35%);
   }
 
@@ -856,14 +967,16 @@ a:focus-visible {
     width: 35px;
   }
 
+  /* MAIN TITLE */
+
   .hero-title {
-    gap: 10px;
-    font-size: clamp(62px, 14vw, 95px);
-    letter-spacing: -4px;
+    font-size: clamp(48px, 10vw, 75px);
+    gap: 8px;
+    letter-spacing: -3px;
   }
 
-  .bond-logo {
-    width: clamp(145px, 34vw, 220px);
+  .ete-number img {
+    width: clamp(95px, 20vw, 145px);
   }
 
   .hero-operation {
@@ -875,7 +988,10 @@ a:focus-visible {
   .hero-tagline {
     font-size: 8px;
     letter-spacing: 1.5px;
+    line-height: 1.9;
   }
+
+  /* BUTTONS */
 
   .hero-buttons {
     gap: 10px;
@@ -889,40 +1005,30 @@ a:focus-visible {
     font-size: 9px;
   }
 
+  /* OTHER INDICATORS */
+
   .radar-indicator {
     top: 85px;
     right: 6%;
+  }
+
+  .radar-indicator svg {
+    width: 29px;
+    height: 29px;
   }
 
   .side-indicators {
     display: none;
   }
 
-  .transmission-bar {
-    min-height: 68px;
-    padding: 8px 5%;
-  }
-
-  .transmission-icon svg {
-    width: 30px;
-  }
-
-  .classified-status {
-    padding: 8px 10px;
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
-
   .skip-intro {
-    bottom: 83px;
+    bottom: 20px;
     right: 5%;
   }
 
   .scroll-indicator {
-    bottom: 82px;
-    left: 50%;
+    bottom: 18px;
   }
-
 }
 
 
@@ -930,16 +1036,25 @@ a:focus-visible {
    SMALL MOBILE
 ========================================= */
 
-@media (max-width: 380px) {
-
-  .hero-title {
-    gap: 7px;
-    font-size: 55px;
-    letter-spacing: -3px;
+@media (max-width: 480px) {
+  .hero {
+    min-height: max(600px, 100svh);
   }
 
-  .bond-logo {
-    width: 135px;
+  .hero-content {
+    left: 5%;
+    width: 90%;
+    max-width: 90%;
+  }
+
+  .hero-title {
+    font-size: clamp(42px, 10vw, 55px);
+    gap: 5px;
+    letter-spacing: -2px;
+  }
+
+  .ete-number img {
+    width: clamp(85px, 19vw, 105px);
   }
 
   .hero-eyebrow {
@@ -957,12 +1072,60 @@ a:focus-visible {
     letter-spacing: 1px;
   }
 
-  .mission-button,
-  .explore-button {
-    padding: 0 9px;
-    font-size: 8px;
+  .hero-buttons {
+    gap: 8px;
   }
 
+  .mission-button,
+  .explore-button {
+    min-height: 43px;
+    padding: 0 9px;
+    font-size: 8px;
+    gap: 7px;
+  }
+
+  .radar-indicator {
+    top: 82px;
+  }
+
+  .scroll-indicator {
+    left: 50%;
+    bottom: 15px;
+  }
+
+  .skip-intro {
+    bottom: 18px;
+  }
+}
+
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .hero-title {
+    font-size: 40px;
+    gap: 4px;
+  }
+
+  .ete-number img {
+    width: 82px;
+  }
+
+  .hero-operation {
+    font-size: 19px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mission-button,
+  .explore-button {
+    width: fit-content;
+  }
 }
 
 
@@ -980,190 +1143,3 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
-
-
-
-
-
-/* ===== ETE 007 LOGO SIZE FIX ===== */
-
-.hero-title {
-  display: flex;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: clamp(8px, 1.5vw, 20px);
-
-  width: 100%;
-  max-width: 100%;
-
-  font-size: clamp(65px, 8.5vw, 120px);
-  line-height: 1;
-  letter-spacing: -5px;
-
-  white-space: nowrap;
-  overflow: visible;
-}
-
-.ete-letters {
-  flex-shrink: 0;
-}
-
-/* Gun / 007 emblem */
-.ete-gun {
-  position: absolute;
-  width: clamp(100px, 20vw, 230px);
-  max-width: 30%;
-  right: 0;
-  top: 0;
-  height: auto;
-  object-fit: contain;
-}
-
-/* Laptop screens */
-@media (max-width: 1100px) {
-  .hero-title {
-    font-size: clamp(60px, 8vw, 95px);
-    letter-spacing: -3px;
-  }
-}
-
-/* Tablets */
-@media (max-width: 760px) {
-  .hero-content {
-    width: 88%;
-  }
-
-  .hero-title {
-    font-size: clamp(55px, 11vw, 80px);
-    gap: 8px;
-    letter-spacing: -3px;
-  }
-
-  .ete-gun {
-    width: 22%;
-    right: 0;
-    top: 0;
-  }
-}
-
-/* Small mobile screens */
-@media (max-width: 480px) {
-  .hero-title {
-    font-size: clamp(45px, 11vw, 60px);
-    letter-spacing: -2px;
-  }
-
-  .ete-gun {
-    width: 20%;
-    right: 0;
-  }
-}
-
-
-
-/* =========================================
-   ETE 007 — LOGO SIZE AND ALIGNMENT FIX
-========================================= */
-
-.hero-content {
-  width: min(660px, 57%);
-  max-width: 90%;
-}
-
-.hero-title {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
-
-  width: 100%;
-  max-width: 100%;
-
-  font-size: clamp(65px, 8vw, 115px);
-  line-height: 1;
-  letter-spacing: -4px;
-
-  white-space: nowrap;
-}
-
-/* ETE letters */
-.ete-letters {
-  flex-shrink: 0;
-}
-
-/* 007 logo container */
-.ete-number {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-
-  flex: 0 1 auto;
-  min-width: 0;
-}
-
-/* Actual 007 pistol image */
-.ete-number img {
-  width: clamp(145px, 21vw, 250px);
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
-  object-position: left center;
-}
-
-/* Large laptops */
-@media (max-width: 1100px) {
-  .hero-content {
-    width: 68%;
-  }
-
-  .hero-title {
-    font-size: clamp(60px, 8vw, 90px);
-  }
-
-  .ete-number img {
-    width: clamp(105px, 17vw, 160px);
-  }
-}
-
-/* Tablets and mobile */
-@media (max-width: 760px) {
-  .hero-content {
-    width: 88%;
-    max-width: 88%;
-  }
-
-  .hero-title {
-    font-size: clamp(48px, 10vw, 75px);
-    gap: 8px;
-    letter-spacing: -3px;
-  }
-
-  .ete-number img {
-    width: clamp(95px, 20vw, 145px);
-  }
-}
-
-/* Small mobile screens */
-@media (max-width: 480px) {
-  .hero-title {
-    font-size: clamp(42px, 10vw, 55px);
-    gap: 5px;
-    letter-spacing: -2px;
-  }
-
-  .ete-number img {
-    width: clamp(85px, 19vw, 105px);
-  }
-}
-
-.ete-number img {
-  width: clamp(120px, 18vw, 210px);
-}
-
-
-
-
-
-
-
-

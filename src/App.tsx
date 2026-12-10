@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import AboutSection from './components/about/AboutSection'
 import TimelineSection from './components/timeline/TimelineSection'
@@ -29,10 +29,50 @@ function App() {
   const [introVisible, setIntroVisible] = useState(true)
   const [showRegistration, setShowRegistration] = useState(false)
 
+  // Detect whether the mobile or desktop video should be used.
+  const [isMobileViewport, setIsMobileViewport] = useState(
+    () => window.matchMedia('(max-width: 768px)').matches
+  )
+
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  // Listen for viewport changes.
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 768px)')
+
+    const handleViewportChange = (event: MediaQueryListEvent) => {
+      setIsMobileViewport(event.matches)
+    }
+
+    mediaQuery.addEventListener('change', handleViewportChange)
+
+    return () => {
+      mediaQuery.removeEventListener('change', handleViewportChange)
+    }
+  }, [])
+
+  // Load and play the appropriate background video.
+  useEffect(() => {
+    const video = videoRef.current
+
+    if (!video) return
+
+    video.load()
+
+    const playPromise = video.play()
+
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Autoplay may be restricted by the browser.
+      })
+    }
+  }, [isMobileViewport])
+
   const scrollToSection = (section: string) => {
     document.getElementById(section.toLowerCase())?.scrollIntoView({
       behavior: 'smooth',
     })
+
     setMenuOpen(false)
   }
 
@@ -43,11 +83,13 @@ function App() {
   const openRegistration = () => {
     setShowRegistration(true)
     setMenuOpen(false)
+
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
   const closeRegistration = () => {
     setShowRegistration(false)
+
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
@@ -56,24 +98,28 @@ function App() {
   }
 
   return (
-  <>
-    <main className="ete-site"></main>
-
     <main className="ete-site">
 
       {/* CINEMATIC HERO */}
       <section className="hero" id="home">
+
+        {/* RESPONSIVE BACKGROUND VIDEO */}
         <video
+          ref={videoRef}
+          key={isMobileViewport ? 'mobile-video' : 'desktop-video'}
           className="hero-background"
+          src={
+            isMobileViewport
+              ? '/videos/landing-background-mobile.mp4'
+              : '/videos/landing-background.mp4'
+          }
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
           aria-hidden="true"
-        >
-          <source src="/videos/landing-background.mp4" type="video/mp4" />
-        </video>
+        />
 
         <div className="hero-overlay" />
         <div className="hero-grain" />
@@ -262,6 +308,7 @@ function App() {
           <span>SCROLL TO EXPLORE</span>
           <i />
         </div>
+
       </section>
 
       {/* ABOUT — INTELLIGENCE HEADQUARTERS */}
@@ -294,9 +341,8 @@ function App() {
         )
       })}
 
-        </main>
-  </>
-)
+    </main>
+  )
 }
 
 export default App
