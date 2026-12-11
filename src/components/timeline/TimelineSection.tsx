@@ -86,7 +86,9 @@ const DESKTOP_INTRO_IMAGE = '/images/Timeline/start_frame.png'
 const DESKTOP_FRAME_INTERVAL = 20
 const MOBILE_FRAME_INTERVAL = 20
 
-const PRELOAD_AHEAD = 10
+// Separate preload limits: desktop remains unchanged.
+const DESKTOP_PRELOAD_AHEAD = 10
+const MOBILE_PRELOAD_AHEAD = 30
 
 type CachedFrame = {
   image: HTMLImageElement
@@ -173,7 +175,11 @@ function preloadUpcomingFrames(
   direction: number,
   isMobile: boolean
 ) {
-  for (let i = 1; i <= PRELOAD_AHEAD; i++) {
+  const preloadAhead = isMobile
+    ? MOBILE_PRELOAD_AHEAD
+    : DESKTOP_PRELOAD_AHEAD
+
+  for (let i = 1; i <= preloadAhead; i++) {
     const frame = currentFrame + direction * i
 
     const withinTarget =
@@ -290,7 +296,13 @@ export default function TimelineSection() {
       ? targetFrame
       : nextFrame
 
+    const frameInterval = isMobile
+      ? MOBILE_FRAME_INTERVAL
+      : DESKTOP_FRAME_INTERVAL
+
     const timer = window.setTimeout(async () => {
+      // Mobile waits for the actual image to load AND decode.
+      // Desktop retains its original loading behaviour.
       const loaded = await preloadFrame(frameToLoad, isMobile)
 
       if (cancelled) return
@@ -305,7 +317,7 @@ export default function TimelineSection() {
       if (reachedTarget) {
         setIsPlaying(false)
       }
-    }, isMobile ? MOBILE_FRAME_INTERVAL : DESKTOP_FRAME_INTERVAL)
+    }, frameInterval)
 
     return () => {
       cancelled = true
