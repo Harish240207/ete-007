@@ -84,7 +84,10 @@ const mobilePhases = [
 const DESKTOP_INTRO_IMAGE = '/images/Timeline/start_frame.png'
 
 const DESKTOP_FRAME_INTERVAL = 20
-const MOBILE_FRAME_INTERVAL = 1000 / 60
+
+// Mobile animation speed: 180 frames per second.
+// On a 60Hz display, approximately 3 frames advance per refresh.
+const MOBILE_FRAME_RATE = 180
 
 const DESKTOP_PRELOAD_AHEAD = 10
 const MOBILE_PRELOAD_AHEAD = 40
@@ -165,7 +168,7 @@ function preloadFrame(
 }
 
 // --------------------------------------------------
-// MOBILE: PRELOAD COMPLETE TRANSITION
+// PRELOAD COMPLETE TRANSITION
 // --------------------------------------------------
 
 async function preloadFrameRange(
@@ -193,7 +196,7 @@ async function preloadFrameRange(
 }
 
 // --------------------------------------------------
-// PRELOAD UPCOMING FRAMES IN BACKGROUND
+// PRELOAD UPCOMING FRAMES
 // --------------------------------------------------
 
 function preloadUpcomingFrames(
@@ -304,61 +307,80 @@ export default function TimelineSection() {
   ])
 
   // --------------------------------------------------
-  // FRAME-BY-FRAME ANIMATION
+  // MOBILE ANIMATION
+  // IMPORTANT: currentFrame IS NOT A DEPENDENCY HERE.
+  // This prevents the animation from restarting on
+  // every frame update.
   // --------------------------------------------------
 
   useEffect(() => {
-    if (!isPlaying) return
+    if (!isPlaying || !isMobile) return
 
     let cancelled = false
+    let animationId = 0
+    let startTimestamp: number | null = null
+    let lastDisplayedFrame = currentFrame
 
-    // MOBILE: REQUEST ANIMATION FRAME PLAYBACK
-    if (isMobile) {
-      let frameCursor = currentFrame
-      let lastTimestamp = 0
-      let animationId = 0
+    const startFrame = currentFrame
+    const totalFrames = Math.abs(targetFrame - startFrame)
 
-      const animate = (timestamp: number) => {
-        if (cancelled) return
+    const animate = (timestamp: number) => {
+      if (cancelled) return
 
-        if (!lastTimestamp) {
-          lastTimestamp = timestamp
-        }
+      if (startTimestamp === null) {
+        startTimestamp = timestamp
+      }
 
-        if (timestamp - lastTimestamp >= MOBILE_FRAME_INTERVAL) {
-          lastTimestamp = timestamp
+      const elapsed = timestamp - startTimestamp
 
-          const nextFrame = frameCursor + direction
+      // Advance multiple frames per screen refresh.
+      const framesElapsed = Math.floor(
+        (elapsed * MOBILE_FRAME_RATE) / 1000
+      )
 
-          const reachedTarget =
-            direction > 0
-              ? nextFrame >= targetFrame
-              : nextFrame <= targetFrame
+      const framesToAdvance = Math.min(
+        framesElapsed,
+        totalFrames
+      )
 
-          frameCursor = reachedTarget
-            ? targetFrame
-            : nextFrame
+      const nextFrame =
+        startFrame + direction * framesToAdvance
 
-          setCurrentFrame(frameCursor)
+      if (nextFrame !== lastDisplayedFrame) {
+        lastDisplayedFrame = nextFrame
+        setCurrentFrame(nextFrame)
+      }
 
-          if (reachedTarget) {
-            setIsPlaying(false)
-            return
-          }
-        }
-
-        animationId = window.requestAnimationFrame(animate)
+      if (framesToAdvance >= totalFrames) {
+        setCurrentFrame(targetFrame)
+        setIsPlaying(false)
+        return
       }
 
       animationId = window.requestAnimationFrame(animate)
-
-      return () => {
-        cancelled = true
-        window.cancelAnimationFrame(animationId)
-      }
     }
 
-    // DESKTOP: ORIGINAL ANIMATION LOGIC
+    animationId = window.requestAnimationFrame(animate)
+
+    return () => {
+      cancelled = true
+      window.cancelAnimationFrame(animationId)
+    }
+  }, [
+    isPlaying,
+    isMobile,
+  ])
+
+  // --------------------------------------------------
+  // DESKTOP ANIMATION
+  // ORIGINAL DESKTOP LOGIC PRESERVED
+  // --------------------------------------------------
+
+  useEffect(() => {
+    if (!isPlaying || isMobile) return
+
+    let cancelled = false
+
     const nextFrame = currentFrame + direction
 
     const reachedTarget =
@@ -422,8 +444,8 @@ export default function TimelineSection() {
         ? endFrame
         : startFrame + nextDirection
 
-    // MOBILE: PRELOAD ENTIRE TRANSITION
-    // DESKTOP: LOAD ONLY FIRST FRAME AS BEFORE
+    // Mobile: preload complete transition.
+    // Desktop: load only the first frame.
     const loaded = isMobile
       ? await preloadFrameRange(startFrame, endFrame, true)
       : await preloadFrame(firstFrame, false)
@@ -447,14 +469,14 @@ export default function TimelineSection() {
       return
     }
 
-    // MOBILE: START FROM EXISTING MILESTONE
+    // Mobile: begin from the existing milestone.
     if (isMobile) {
       setCurrentFrame(startFrame)
       setIsPlaying(true)
       return
     }
 
-    // DESKTOP: ORIGINAL START POSITION
+    // Desktop: original starting position.
     setCurrentFrame(firstFrame)
     setIsPlaying(firstFrame !== endFrame)
   }
@@ -466,7 +488,6 @@ export default function TimelineSection() {
   const goToNext = async () => {
     if (isBusy) return
 
-    // Opening -> Phase 01: instant transition.
     if (isIntro) {
       const firstFrame = phases[0].frame
 
@@ -505,7 +526,6 @@ export default function TimelineSection() {
   const goToPrevious = async () => {
     if (isBusy || isIntro) return
 
-    // Phase 01 -> Opening: instant transition.
     if (activePhase === 0) {
       const openingFrame = isMobile ? 299 : 1
 
@@ -548,7 +568,6 @@ export default function TimelineSection() {
 
       <div className="timeline-slide">
         <img
-          key={displayedImage}
           src={displayedImage}
           alt={
             isIntro
