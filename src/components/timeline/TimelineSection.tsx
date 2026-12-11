@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import './TimelineSection.css'
 
-const phases = [
+const desktopPhases = [
   {
     number: '01',
     frame: 1,
@@ -37,25 +37,71 @@ const phases = [
     frame: 140,
     label: 'PHASE 05',
     title: 'MISSION COMPLETE',
-    description: 'The hackathon concludes, followed by the awards ceremony.',
+    description:
+      'The hackathon concludes, followed by the awards ceremony.',
   },
 ]
 
-const INTRO_IMAGE = '/images/Timeline/start_frame.png'
-const FRAME_INTERVAL = 45
+const mobilePhases = [
+  {
+    number: '01',
+    frame: 60,
+    label: 'PHASE 01',
+    title: 'REGISTRATIONS OPEN',
+    description: 'Registrations and Round 1 submissions open.',
+  },
+  {
+    number: '02',
+    frame: 110,
+    label: 'PHASE 02',
+    title: 'ROUND 1 CONCLUDES',
+    description: 'Conclusion of Round 1 submissions.',
+  },
+  {
+    number: '03',
+    frame: 160,
+    label: 'PHASE 03',
+    title: 'FINALISTS ANNOUNCED',
+    description: 'Shortlisted finalists are announced.',
+  },
+  {
+    number: '04',
+    frame: 204,
+    label: 'PHASE 04',
+    title: 'THE HACKATHON BEGINS',
+    description: 'Commencement of the 24-hour hackathon.',
+  },
+  {
+    number: '05',
+    frame: 249,
+    label: 'PHASE 05',
+    title: 'MISSION COMPLETE',
+    description:
+      'The hackathon concludes, followed by the awards ceremony.',
+  },
+]
 
-function getFramePath(frame: number) {
-  return `/images/Timeline/ezgif-frame-${String(frame).padStart(3, '0')}.png`
-}
+const DESKTOP_INTRO_IMAGE = '/images/Timeline/start_frame.png'
 
-// Keep decoded images in memory for smoother playback.
+const DESKTOP_FRAME_INTERVAL = 45
+const MOBILE_FRAME_INTERVAL = 35
+
 const frameCache = new Map<
-  number,
+  string,
   { image: HTMLImageElement; promise: Promise<void> }
 >()
 
-function preloadFrame(frame: number): Promise<void> {
-  const cached = frameCache.get(frame)
+function getFramePath(frame: number, isMobile: boolean) {
+  const filename = `ezgif-frame-${String(frame).padStart(3, '0')}.png`
+
+  return isMobile
+    ? `/images/timeline/mobile/${filename}`
+    : `/images/Timeline/${filename}`
+}
+
+function preloadFrame(frame: number, isMobile: boolean): Promise<void> {
+  const path = getFramePath(frame, isMobile)
+  const cached = frameCache.get(path)
 
   if (cached) return cached.promise
 
@@ -64,11 +110,9 @@ function preloadFrame(frame: number): Promise<void> {
   const promise = new Promise<void>((resolve) => {
     const finish = async () => {
       try {
-        if (image.decode) {
-          await image.decode()
-        }
+        if (image.decode) await image.decode()
       } catch {
-        // Ignore decode errors and allow playback to continue.
+        // Continue if decoding fails.
       }
 
       resolve()
@@ -76,51 +120,85 @@ function preloadFrame(frame: number): Promise<void> {
 
     image.onload = () => void finish()
     image.onerror = () => resolve()
-    image.src = getFramePath(frame)
+    image.src = path
 
     if (image.complete && image.naturalWidth > 0) {
       void finish()
     }
   })
 
-  frameCache.set(frame, { image, promise })
+  frameCache.set(path, { image, promise })
 
   return promise
 }
 
-// Preload every frame between two phases before playback.
-async function preloadRange(start: number, end: number) {
+async function preloadRange(
+  start: number,
+  end: number,
+  isMobile: boolean
+) {
   const lower = Math.min(start, end)
   const upper = Math.max(start, end)
 
-  const loadingTasks: Promise<void>[] = []
-
-  for (let frame = lower; frame <= upper; frame++) {
-    loadingTasks.push(preloadFrame(frame))
-  }
-
-  await Promise.all(loadingTasks)
+  await Promise.all(
+    Array.from(
+      { length: upper - lower + 1 },
+      (_, index) => preloadFrame(lower + index, isMobile)
+    )
+  )
 }
 
 export default function TimelineSection() {
+  const [isMobile, setIsMobile] = useState(false)
   const [currentFrame, setCurrentFrame] = useState(1)
   const [activePhase, setActivePhase] = useState(-1)
-  const [targetFrame, setTargetFrame] = useState(1)
   const [isPlaying, setIsPlaying] = useState(false)
   const [isPreparing, setIsPreparing] = useState(false)
+  const [targetFrame, setTargetFrame] = useState(1)
   const [direction, setDirection] = useState(1)
 
+  const phases = isMobile ? mobilePhases : desktopPhases
   const isIntro = activePhase === -1
   const currentPhase = phases[Math.max(0, activePhase)]
   const isBusy = isPlaying || isPreparing
 
-  // Advance through the preloaded frames.
+  // Detect screen size and update the displayed frame.
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 768px)')
+
+    const update = () => {
+      const mobile = media.matches
+      setIsMobile(mobile)
+
+      setCurrentFrame(
+        activePhase === -1
+          ? mobile ? 299 : 1
+          : (mobile ? mobilePhases : desktopPhases)[activePhase].frame
+      )
+
+      setTargetFrame(
+        activePhase === -1
+          ? mobile ? 299 : 1
+          : (mobile ? mobilePhases : desktopPhases)[activePhase].frame
+      )
+
+      setIsPlaying(false)
+      setIsPreparing(false)
+    }
+
+    update()
+    media.addEventListener('change', update)
+
+    return () => media.removeEventListener('change', update)
+  }, [activePhase])
+
+  // Animate one frame at a time until the target is reached.
   useEffect(() => {
     if (!isPlaying) return
 
     const timer = window.setTimeout(() => {
-      setCurrentFrame((current) => {
-        const next = current + direction
+      setCurrentFrame((frame) => {
+        const next = frame + direction
 
         if (
           (direction > 0 && next >= targetFrame) ||
@@ -132,85 +210,95 @@ export default function TimelineSection() {
 
         return next
       })
-    }, FRAME_INTERVAL)
+    }, isMobile ? MOBILE_FRAME_INTERVAL : DESKTOP_FRAME_INTERVAL)
 
     return () => window.clearTimeout(timer)
-  }, [currentFrame, targetFrame, direction, isPlaying])
+  }, [currentFrame, targetFrame, direction, isPlaying, isMobile])
 
-  const playTransition = async (
-    startFrame: number,
-    endFrame: number,
+  // Navigate between milestones.
+  const transitionTo = async (
     nextPhase: number,
-    playbackDirection: number
+    startFrame: number,
+    endFrame: number
   ) => {
     if (isBusy) return
 
     setIsPreparing(true)
 
-    await preloadRange(startFrame, endFrame)
+    await preloadRange(startFrame, endFrame, isMobile)
 
-    setActivePhase(nextPhase)
-    setDirection(playbackDirection)
+    setCurrentFrame(startFrame)
     setTargetFrame(endFrame)
+    setDirection(endFrame >= startFrame ? 1 : -1)
+    setActivePhase(nextPhase)
+
     setIsPreparing(false)
-    setIsPlaying(true)
+    setIsPlaying(startFrame !== endFrame)
   }
 
   const goToNext = async () => {
     if (isBusy) return
 
-    // Opening image → Phase 01.
+    // Opening → Phase 01: instant change, no frame animation.
     if (isIntro) {
-      await preloadFrame(1)
+      const firstFrame = phases[0].frame
+
+      await preloadFrame(firstFrame, isMobile)
+
+      setCurrentFrame(firstFrame)
+      setTargetFrame(firstFrame)
       setActivePhase(0)
-      setCurrentFrame(1)
-      setTargetFrame(1)
+      setIsPlaying(false)
+
       return
     }
 
     if (activePhase >= phases.length - 1) return
 
     const nextPhase = activePhase + 1
-    const nextFrame = phases[nextPhase].frame
 
-    await playTransition(
-      currentFrame,
-      nextFrame,
+    await transitionTo(
       nextPhase,
-      1
+      currentFrame,
+      phases[nextPhase].frame
     )
   }
 
   const goToPrevious = async () => {
-    if (isBusy) return
+    if (isBusy || isIntro) return
 
-    // Phase 01 → Opening image.
+    // Phase 01 → Opening: instant change, no animation.
     if (activePhase === 0) {
+      const openingFrame = isMobile ? 299 : 1
+
       setIsPlaying(false)
+      setCurrentFrame(openingFrame)
+      setTargetFrame(openingFrame)
       setActivePhase(-1)
-      setCurrentFrame(1)
-      setTargetFrame(1)
+
       return
     }
 
-    if (isIntro) return
-
     const previousPhase = activePhase - 1
-    const previousFrame = phases[previousPhase].frame
 
-    await playTransition(
-      currentFrame,
-      previousFrame,
+    await transitionTo(
       previousPhase,
-      -1
+      currentFrame,
+      phases[previousPhase].frame
     )
   }
+
+  const displayedImage = isIntro
+    ? isMobile
+      ? getFramePath(299, true)
+      : DESKTOP_INTRO_IMAGE
+    : getFramePath(currentFrame, isMobile)
 
   return (
     <section className="timeline-section" id="timeline">
       <div className="timeline-slide">
         <img
-          src={isIntro ? INTRO_IMAGE : getFramePath(currentFrame)}
+          src={displayedImage}
           alt={
             isIntro
               ? 'ETE 7.0 classified timeline opening'
@@ -225,6 +313,7 @@ export default function TimelineSection() {
 
       <div className="timeline-top-bar">
         <span className="timeline-brand">EASE THE ERROR</span>
+
         <span className="timeline-classification">
           CLASSIFIED // TIMELINE
         </span>
@@ -248,9 +337,7 @@ export default function TimelineSection() {
         </div>
 
         <div className="timeline-slide-counter">
-          <span>
-            {isIntro ? 'INTRO' : currentPhase.number}
-          </span>
+          <span>{isIntro ? 'INTRO' : currentPhase.number}</span>
           <span className="timeline-counter-divider">/</span>
           <span>05</span>
         </div>
