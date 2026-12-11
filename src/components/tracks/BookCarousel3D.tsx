@@ -80,11 +80,9 @@ export default function BookCarousel3D({
 
     setActiveIndex(0)
 
-    wrapperRefs.current = []
-
-    if (progressRef.current) {
-      progressRef.current.style.width = '0%'
-    }
+  if (progressRef.current) {
+    progressRef.current.style.width = '0%'
+  }
   }, [tracks])
 
   // Main animation loop.
@@ -144,21 +142,33 @@ export default function BookCarousel3D({
         setActiveIndex(currentActive)
       }
 
-      // Mobile-only fit calculation.
-      // Desktop always uses scale 1, preserving its current appearance.
+      // Responsive fit calculation.
+      // Fit the complete bookshelf, not just the selected cover.
       const scene = sceneRef.current
-      const isMobile = window.innerWidth <= 768
 
-      let mobileScale = 1
+      let layoutScale = 1
 
-      if (isMobile && scene) {
+      if (scene) {
         const availableWidth = Math.max(0, scene.clientWidth - 32)
         const availableHeight = Math.max(0, scene.clientHeight - 28)
 
-        const widthScale = availableWidth / OPEN_WIDTH
-        const heightScale = availableHeight / BOOK_HEIGHT
+        // Total horizontal space required for:
+        // one open cover + all remaining spines + their gaps.
+        const bookshelfWidth =
+          OPEN_WIDTH +
+          (tracks.length - 1) * (BOOK_SPINE_WIDTH + BOOK_GAP)
 
-        mobileScale = Math.min(1, widthScale, heightScale)
+        const widthScale =
+          bookshelfWidth > 0
+            ? availableWidth / bookshelfWidth
+            : 1
+
+        const heightScale =
+          BOOK_HEIGHT > 0
+            ? availableHeight / BOOK_HEIGHT
+            : 1
+
+        layoutScale = Math.min(1, widthScale, heightScale)
       }
 
       wrapperRefs.current.forEach((element, index) => {
@@ -178,7 +188,6 @@ export default function BookCarousel3D({
 
         const rotateY = (1 - eased) * 90
         const zIndex = Math.round(100 - Math.abs(difference) * 10)
-        const scale = mobileScale
 
         const targetOpen = state.opened === index ? 1 : 0
 
@@ -204,11 +213,13 @@ export default function BookCarousel3D({
           state.opened === index ? 200 : zIndex,
         )
 
+        // Scale both the book and its horizontal position.
+        // This keeps every volume inside the visible bookshelf.
         element.style.transform = `
-          translateX(${finalX}px)
-          translateY(${y}px)
-          translateZ(${z}px)
-          scale(${scale})
+          translateX(${finalX * layoutScale}px)
+          translateY(${y * layoutScale}px)
+          translateZ(${z * layoutScale}px)
+          scale(${layoutScale})
         `
 
         const book = element.querySelector<HTMLElement>('.ete-book')
@@ -292,9 +303,12 @@ export default function BookCarousel3D({
     stateRef.current.startX = event.clientX
     stateRef.current.scrollStart = stateRef.current.target
 
-    // Capture touch/pointer movement so a swipe remains connected
-    // to the bookshelf even if the finger moves outside its bounds.
-    event.currentTarget.setPointerCapture(event.pointerId)
+    const bookWrapper =
+  event.target instanceof HTMLElement
+    ? event.target.closest<HTMLDivElement>('.ete-book-wrapper')
+    : null
+
+;(bookWrapper ?? event.currentTarget).setPointerCapture(event.pointerId)
   }
 
   const handlePointerMove = (
@@ -311,8 +325,6 @@ export default function BookCarousel3D({
       state.dragged = true
     }
 
-    // Keep desktop sensitivity unchanged.
-    // Mobile uses a more controlled swipe distance.
     const sensitivity = isMobile ? 0.0045 : 0.009
 
     state.target = clampIndex(
@@ -331,8 +343,6 @@ export default function BookCarousel3D({
 
     state.dragging = false
 
-    // Snap mobile swipes to one clear book selection.
-    // Desktop retains its existing free movement behavior.
     if (window.innerWidth <= 768 && state.dragged) {
       state.target = clampIndex(Math.round(state.target))
     }
@@ -502,7 +512,7 @@ export default function BookCarousel3D({
         </div>
       </div>
 
-      {/* Mobile swipe guidance. CSS will control its mobile-only visibility. */}
+      {/* Mobile swipe guidance. CSS controls its mobile-only visibility. */}
       <div className="ete-book-swipe-hint" aria-hidden="true">
         <span className="ete-book-swipe-arrow">←</span>
         <span>SWIPE LEFT TO EXPLORE</span>
