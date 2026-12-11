@@ -113,13 +113,15 @@ const frameCache = new Map<string, CachedFrame>()
 // FRAME PATHS
 // --------------------------------------------------
 
+
 function getFramePath(frame: number, isMobile: boolean) {
-  const filename = `ezgif-frame-${String(frame).padStart(3, '0')}.png`
+  const filename = `ezgif-frame-${String(frame).padStart(3, '0')}.webp`
 
   return isMobile
     ? `/images/Timeline/mobile/${filename}`
     : `/images/Timeline/${filename}`
 }
+
 
 
 // --------------------------------------------------
