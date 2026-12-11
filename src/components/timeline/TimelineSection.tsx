@@ -84,9 +84,8 @@ const mobilePhases = [
 const DESKTOP_INTRO_IMAGE = '/images/Timeline/start_frame.png'
 
 const DESKTOP_FRAME_INTERVAL = 20
-const MOBILE_FRAME_INTERVAL = 12
+const MOBILE_FRAME_INTERVAL = 1000 / 60
 
-// Separate preload limits: desktop remains unchanged.
 const DESKTOP_PRELOAD_AHEAD = 10
 const MOBILE_PRELOAD_AHEAD = 40
 
@@ -163,6 +162,34 @@ function preloadFrame(
   frameCache.set(path, { image, promise })
 
   return promise
+}
+
+// --------------------------------------------------
+// MOBILE: PRELOAD COMPLETE TRANSITION
+// --------------------------------------------------
+
+async function preloadFrameRange(
+  startFrame: number,
+  endFrame: number,
+  isMobile: boolean
+): Promise<boolean> {
+  const direction = endFrame >= startFrame ? 1 : -1
+
+  const frames: number[] = []
+
+  for (
+    let frame = startFrame + direction;
+    direction > 0 ? frame <= endFrame : frame >= endFrame;
+    frame += direction
+  ) {
+    frames.push(frame)
+  }
+
+  const results = await Promise.all(
+    frames.map(frame => preloadFrame(frame, isMobile))
+  )
+
+  return results.every(Boolean)
 }
 
 // --------------------------------------------------
@@ -285,6 +312,53 @@ export default function TimelineSection() {
 
     let cancelled = false
 
+    // MOBILE: REQUEST ANIMATION FRAME PLAYBACK
+    if (isMobile) {
+      let frameCursor = currentFrame
+      let lastTimestamp = 0
+      let animationId = 0
+
+      const animate = (timestamp: number) => {
+        if (cancelled) return
+
+        if (!lastTimestamp) {
+          lastTimestamp = timestamp
+        }
+
+        if (timestamp - lastTimestamp >= MOBILE_FRAME_INTERVAL) {
+          lastTimestamp = timestamp
+
+          const nextFrame = frameCursor + direction
+
+          const reachedTarget =
+            direction > 0
+              ? nextFrame >= targetFrame
+              : nextFrame <= targetFrame
+
+          frameCursor = reachedTarget
+            ? targetFrame
+            : nextFrame
+
+          setCurrentFrame(frameCursor)
+
+          if (reachedTarget) {
+            setIsPlaying(false)
+            return
+          }
+        }
+
+        animationId = window.requestAnimationFrame(animate)
+      }
+
+      animationId = window.requestAnimationFrame(animate)
+
+      return () => {
+        cancelled = true
+        window.cancelAnimationFrame(animationId)
+      }
+    }
+
+    // DESKTOP: ORIGINAL ANIMATION LOGIC
     const nextFrame = currentFrame + direction
 
     const reachedTarget =
@@ -296,14 +370,8 @@ export default function TimelineSection() {
       ? targetFrame
       : nextFrame
 
-    const frameInterval = isMobile
-      ? MOBILE_FRAME_INTERVAL
-      : DESKTOP_FRAME_INTERVAL
-
     const timer = window.setTimeout(async () => {
-      // Mobile waits for the actual image to load AND decode.
-      // Desktop retains its original loading behaviour.
-      const loaded = await preloadFrame(frameToLoad, isMobile)
+      const loaded = await preloadFrame(frameToLoad, false)
 
       if (cancelled) return
 
@@ -317,7 +385,7 @@ export default function TimelineSection() {
       if (reachedTarget) {
         setIsPlaying(false)
       }
-    }, frameInterval)
+    }, DESKTOP_FRAME_INTERVAL)
 
     return () => {
       cancelled = true
@@ -354,7 +422,11 @@ export default function TimelineSection() {
         ? endFrame
         : startFrame + nextDirection
 
-    const loaded = await preloadFrame(firstFrame, isMobile)
+    // MOBILE: PRELOAD ENTIRE TRANSITION
+    // DESKTOP: LOAD ONLY FIRST FRAME AS BEFORE
+    const loaded = isMobile
+      ? await preloadFrameRange(startFrame, endFrame, true)
+      : await preloadFrame(firstFrame, false)
 
     if (transitionId !== transitionIdRef.current) return
 
@@ -375,6 +447,14 @@ export default function TimelineSection() {
       return
     }
 
+    // MOBILE: START FROM EXISTING MILESTONE
+    if (isMobile) {
+      setCurrentFrame(startFrame)
+      setIsPlaying(true)
+      return
+    }
+
+    // DESKTOP: ORIGINAL START POSITION
     setCurrentFrame(firstFrame)
     setIsPlaying(firstFrame !== endFrame)
   }
@@ -477,6 +557,7 @@ export default function TimelineSection() {
           }
           className="timeline-background-image"
           draggable={false}
+          decoding="async"
         />
 
         <div className="timeline-dark-overlay" />
