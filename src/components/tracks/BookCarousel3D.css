@@ -1081,3 +1081,10 @@
     font-size: 5px;
   }
 }
+
+/* Desktop — lift track selector slightly above the books */
+@media (min-width: 601px) {
+  .ete-track-selector {
+    transform: translateY(-8px);
+  }
+}
