@@ -92,17 +92,19 @@ const mobilePhases = [
 const DESKTOP_INTRO_IMAGE = '/images/Timeline/start_frame.png'
 const MOBILE_INTRO_FRAME = 299
 
-// 30 FPS provides a more stable target on common 60Hz screens.
 const FRAME_RATE = 30
 const FRAME_INTERVAL = 1000 / FRAME_RATE
 
-// Limit background image requests to avoid overwhelming
-// the browser, especially on mobile devices.
 const PRELOAD_CONCURRENCY = 6
+
+// Keep the cache bounded to avoid retaining too many
+// decoded images, particularly on mobile devices.
+const MAX_CACHED_FRAMES = 70
 
 type CachedFrame = {
   image: HTMLImageElement
   promise: Promise<boolean>
+  loaded: boolean
 }
 
 const frameCache = new Map<string, CachedFrame>()
@@ -120,6 +122,33 @@ function getFramePath(frame: number, isMobile: boolean) {
 }
 
 // --------------------------------------------------
+// CACHE MANAGEMENT
+// --------------------------------------------------
+
+function touchCache(path: string, cached: CachedFrame) {
+  frameCache.delete(path)
+  frameCache.set(path, cached)
+}
+
+function trimFrameCache() {
+  while (frameCache.size > MAX_CACHED_FRAMES) {
+    let removed = false
+
+    for (const [path, cached] of frameCache) {
+      // Never evict a frame that is still loading.
+      if (cached.loaded) {
+        frameCache.delete(path)
+        removed = true
+        break
+      }
+    }
+
+    // All remaining entries are still loading.
+    if (!removed) break
+  }
+}
+
+// --------------------------------------------------
 // LOAD AND DECODE A FRAME
 // --------------------------------------------------
 
@@ -132,82 +161,96 @@ function preloadFrame(
   const cached = frameCache.get(path)
 
   if (cached) {
+    touchCache(path, cached)
     return cached.promise
   }
 
   const image = new Image()
   image.decoding = 'async'
 
+  let resolveLoad!: (success: boolean) => void
+  let settled = false
+
   const loadPromise = new Promise<boolean>((resolve) => {
-    let settled = false
-
-    const finish = async (success: boolean) => {
-      if (settled) return
-
-      settled = true
-
-      if (success && image.decode) {
-        try {
-          await image.decode()
-        } catch {
-          // The image may already be decoded by the browser.
-        }
-      }
-
-      resolve(success)
-    }
-
-    image.onload = () => {
-      void finish(true)
-    }
-
-    image.onerror = () => {
-      void finish(false)
-    }
-
-    image.src = path
-
-    if (image.complete) {
-      void finish(image.naturalWidth > 0)
-    }
+    resolveLoad = resolve
   })
+
+  const finish = async (success: boolean) => {
+    if (settled) return
+
+    settled = true
+
+    if (success && typeof image.decode === 'function') {
+      try {
+        await image.decode()
+      } catch {
+        // Continue if the browser has already decoded the image.
+      }
+    }
+
+    resolveLoad(success)
+  }
 
   const promise = loadPromise.then((success) => {
-    // Allow a failed image to be retried later.
     if (!success) {
       frameCache.delete(path)
+      return false
     }
 
-    return success
+    const entry = frameCache.get(path)
+
+    if (entry) {
+      entry.loaded = true
+      touchCache(path, entry)
+    }
+
+    trimFrameCache()
+
+    return true
   })
 
-  frameCache.set(path, { image, promise })
+  frameCache.set(path, {
+    image,
+    promise,
+    loaded: false,
+  })
+
+  image.onload = () => {
+    void finish(true)
+  }
+
+  image.onerror = () => {
+    void finish(false)
+  }
+
+  image.src = path
+
+  if (image.complete) {
+    void finish(image.naturalWidth > 0)
+  }
 
   return promise
 }
 
 // --------------------------------------------------
-// PROGRESSIVE BACKGROUND PRELOADING
-//
-// Unlike the previous implementation, this function
-// does NOT block the animation until every frame loads.
-//
-// It prepares frames in the background with limited
-// concurrency while the animation starts progressively.
+// BACKGROUND FRAME PRELOADING
 // --------------------------------------------------
 
 function preloadFrameRangeInBackground(
   startFrame: number,
   endFrame: number,
-  isMobile: boolean,
-  isCurrentTransition: () => boolean
+  isMobile: boolean
 ) {
   const direction = endFrame >= startFrame ? 1 : -1
 
   let nextFrame = startFrame + direction
 
+  const totalFrames = Math.abs(endFrame - startFrame)
+
+  if (totalFrames === 0) return
+
   const worker = async () => {
-    while (isCurrentTransition()) {
+    while (true) {
       const frame = nextFrame
 
       if (
@@ -218,6 +261,8 @@ function preloadFrameRangeInBackground(
         return
       }
 
+      // Assign the next frame before awaiting so that
+      // concurrent workers receive different frames.
       nextFrame += direction
 
       await preloadFrame(frame, isMobile)
@@ -226,10 +271,8 @@ function preloadFrameRangeInBackground(
 
   const workerCount = Math.min(
     PRELOAD_CONCURRENCY,
-    Math.abs(endFrame - startFrame)
+    totalFrames
   )
-
-  if (workerCount === 0) return
 
   void Promise.all(
     Array.from({ length: workerCount }, () => worker())
@@ -264,7 +307,6 @@ export default function TimelineSection() {
   const transitionIdRef = useRef(0)
   const isBusyRef = useRef(false)
 
-  // Keep refs synchronized with the latest React state.
   currentFrameRef.current = currentFrame
   activePhaseRef.current = activePhase
 
@@ -300,8 +342,7 @@ export default function TimelineSection() {
             : 1
           : phaseList[phase].frame
 
-      // Cancel any transition that was running before
-      // the screen size changed.
+      // Invalidate any animation using the old frame set.
       transitionIdRef.current += 1
       isBusyRef.current = false
 
@@ -325,12 +366,42 @@ export default function TimelineSection() {
   }, [])
 
   // --------------------------------------------------
+  // PRELOAD THE FIRST PHASE
+  // --------------------------------------------------
+
+  useEffect(() => {
+    // Prepare the first milestone before the user clicks
+    // the arrow on the intro screen.
+    void preloadFrame(phases[0].frame, isMobile)
+  }, [isMobile])
+
+  // --------------------------------------------------
+  // PRELOAD THE UPCOMING TRANSITION
+  // --------------------------------------------------
+
+  useEffect(() => {
+    // Do not start another preload while an animation
+    // is already running.
+    if (isPlaying) return
+
+    if (activePhase < 0) return
+
+    if (activePhase >= phases.length - 1) return
+
+    const currentMilestone = phases[activePhase].frame
+    const nextMilestone = phases[activePhase + 1].frame
+
+    // Prepare the entire upcoming transition while the
+    // current phase is visible.
+    preloadFrameRangeInBackground(
+      currentMilestone,
+      nextMilestone,
+      isMobile
+    )
+  }, [activePhase, isMobile, isPlaying])
+
+  // --------------------------------------------------
   // PROGRESSIVE FRAME TRANSITION
-  //
-  // 1. Start background preloading.
-  // 2. Update the phase information immediately.
-  // 3. Display each frame as soon as it is ready.
-  // 4. Do not trigger React renders for every frame.
   // --------------------------------------------------
 
   const transitionTo = async (
@@ -344,57 +415,54 @@ export default function TimelineSection() {
 
     const transitionId = ++transitionIdRef.current
 
-    const nextDirection = endFrame >= startFrame ? 1 : -1
+    const direction = endFrame >= startFrame ? 1 : -1
 
     setIsPlaying(true)
     setActivePhase(nextPhase)
 
     if (startFrame === endFrame) {
       currentFrameRef.current = endFrame
+
       setCurrentFrame(endFrame)
       setIsPlaying(false)
+
       isBusyRef.current = false
       return
     }
 
-    // Begin preloading all transition frames in the
-    // background. Playback does not wait for completion.
+    // Continue preloading in the background. If the
+    // upcoming frames were already prepared, this reuses
+    // their existing cached loading promises.
     preloadFrameRangeInBackground(
       startFrame,
       endFrame,
-      isMobile,
-      () => transitionId === transitionIdRef.current
+      isMobile
     )
 
     let lastDisplayedFrame = startFrame
 
-    // Display frames progressively as they become ready.
     for (
-      let frame = startFrame + nextDirection;
-      nextDirection > 0
+      let frame = startFrame + direction;
+      direction > 0
         ? frame <= endFrame
         : frame >= endFrame;
-      frame += nextDirection
+      frame += direction
     ) {
       const loaded = await preloadFrame(frame, isMobile)
 
-      // Stop if the user resized the screen or the
-      // transition was cancelled.
       if (transitionId !== transitionIdRef.current) {
         return
       }
 
       if (loaded && imageRef.current) {
-        const path = getFramePath(frame, isMobile)
-
-        // Direct image update avoids a React re-render
-        // for every individual animation frame.
-        imageRef.current.src = path
+        imageRef.current.src = getFramePath(frame, isMobile)
 
         lastDisplayedFrame = frame
         currentFrameRef.current = frame
       } else if (!loaded) {
-        console.warn(`Timeline frame could not be loaded: ${frame}`)
+        console.warn(
+          `Timeline frame could not be loaded: ${frame}`
+        )
       }
 
       await waitForFrameInterval()
@@ -404,7 +472,7 @@ export default function TimelineSection() {
       }
     }
 
-    // Commit the final displayed frame to React state.
+    // Commit the final frame after playback finishes.
     currentFrameRef.current = lastDisplayedFrame
 
     setCurrentFrame(lastDisplayedFrame)
@@ -420,6 +488,7 @@ export default function TimelineSection() {
   const goToNext = async () => {
     if (isBusyRef.current) return
 
+    // Move from the intro to Phase 01.
     if (isIntro) {
       isBusyRef.current = true
 
@@ -433,7 +502,10 @@ export default function TimelineSection() {
       }
 
       if (!loaded) {
-        console.error('Timeline opening frame could not be loaded.')
+        console.error(
+          'Timeline opening frame could not be loaded.'
+        )
+
         isBusyRef.current = false
         return
       }
@@ -466,6 +538,7 @@ export default function TimelineSection() {
   const goToPrevious = async () => {
     if (isBusyRef.current || isIntro) return
 
+    // Return directly to the intro from Phase 01.
     if (activePhase === 0) {
       const openingFrame = isMobile
         ? MOBILE_INTRO_FRAME
