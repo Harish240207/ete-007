@@ -45,7 +45,7 @@ const desktopPhases = [
 const mobilePhases = [
   {
     number: '01',
-    frame: 60,
+    frame: 62,
     label: 'PHASE 01',
     title: 'REGISTRATIONS OPEN',
     description: 'Registrations and Round 1 submissions open.',
