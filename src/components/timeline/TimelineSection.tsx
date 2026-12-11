@@ -95,7 +95,7 @@ const MOBILE_INTRO_FRAME = 299
 const FRAME_RATE = 50
 const FRAME_INTERVAL = 1000 / FRAME_RATE
 
-const PRELOAD_CONCURRENCY = 6
+const PRELOAD_CONCURRENCY = 3
 
 // Keep the cache bounded to avoid retaining too many
 // decoded images, particularly on mobile devices.
@@ -121,9 +121,12 @@ function getFramePath(frame: number, isMobile: boolean) {
     : `/images/Timeline/${filename}`
 }
 
+
 // --------------------------------------------------
 // CACHE MANAGEMENT
 // --------------------------------------------------
+
+const pinnedFrames = new Set<string>()
 
 function touchCache(path: string, cached: CachedFrame) {
   frameCache.delete(path)
@@ -135,17 +138,39 @@ function trimFrameCache() {
     let removed = false
 
     for (const [path, cached] of frameCache) {
-      // Never evict a frame that is still loading.
-      if (cached.loaded) {
+      // Never remove frames required by active playback.
+      if (cached.loaded && !pinnedFrames.has(path)) {
         frameCache.delete(path)
         removed = true
         break
       }
     }
 
-    // All remaining entries are still loading.
     if (!removed) break
   }
+}
+
+function pinFrameRange(
+  startFrame: number,
+  endFrame: number,
+  isMobile: boolean
+) {
+  pinnedFrames.clear()
+
+  const direction = endFrame >= startFrame ? 1 : -1
+
+  for (
+    let frame = startFrame;
+    direction > 0 ? frame <= endFrame : frame >= endFrame;
+    frame += direction
+  ) {
+    pinnedFrames.add(getFramePath(frame, isMobile))
+  }
+}
+
+function unpinFrames() {
+  pinnedFrames.clear()
+  trimFrameCache()
 }
 
 // --------------------------------------------------
@@ -192,12 +217,12 @@ function preloadFrame(
   }
 
   const promise = loadPromise.then((success) => {
+    const entry = frameCache.get(path)
+
     if (!success) {
       frameCache.delete(path)
       return false
     }
-
-    const entry = frameCache.get(path)
 
     if (entry) {
       entry.loaded = true
@@ -205,7 +230,6 @@ function preloadFrame(
     }
 
     trimFrameCache()
-
     return true
   })
 
@@ -232,9 +256,6 @@ function preloadFrame(
   return promise
 }
 
-// --------------------------------------------------
-// BACKGROUND FRAME PRELOADING
-// --------------------------------------------------
 
 function preloadFrameRangeInBackground(
   startFrame: number,
@@ -242,12 +263,11 @@ function preloadFrameRangeInBackground(
   isMobile: boolean
 ) {
   const direction = endFrame >= startFrame ? 1 : -1
-
-  let nextFrame = startFrame + direction
-
   const totalFrames = Math.abs(endFrame - startFrame)
 
   if (totalFrames === 0) return
+
+  let nextFrame = startFrame + direction
 
   const worker = async () => {
     while (true) {
@@ -261,10 +281,9 @@ function preloadFrameRangeInBackground(
         return
       }
 
-      // Assign the next frame before awaiting so that
-      // concurrent workers receive different frames.
       nextFrame += direction
 
+      // Reuse existing requests and decode only once.
       await preloadFrame(frame, isMobile)
     }
   }
@@ -279,15 +298,7 @@ function preloadFrameRangeInBackground(
   )
 }
 
-// --------------------------------------------------
-// FRAME INTERVAL
-// --------------------------------------------------
 
-function waitForFrameInterval() {
-  return new Promise<void>((resolve) => {
-    window.setTimeout(resolve, FRAME_INTERVAL)
-  })
-}
 
 // --------------------------------------------------
 // MAIN TIMELINE COMPONENT
@@ -417,82 +428,141 @@ useEffect(() => {
   // PROGRESSIVE FRAME TRANSITION
   // --------------------------------------------------
 
-  const transitionTo = async (
-    nextPhase: number,
-    startFrame: number,
-    endFrame: number
-  ) => {
-    if (isBusyRef.current) return
+  
+const transitionTo = async (
+  nextPhase: number,
+  startFrame: number,
+  endFrame: number
+) => {
+  if (isBusyRef.current) return
 
-    isBusyRef.current = true
+  isBusyRef.current = true
 
-    const transitionId = ++transitionIdRef.current
+  const transitionId = ++transitionIdRef.current
+  const direction = endFrame >= startFrame ? 1 : -1
 
-    const direction = endFrame >= startFrame ? 1 : -1
+  setIsPlaying(true)
+  setActivePhase(nextPhase)
 
-    setIsPlaying(true)
-    setActivePhase(nextPhase)
+  if (startFrame === endFrame) {
+    currentFrameRef.current = endFrame
+    setCurrentFrame(endFrame)
+    setIsPlaying(false)
+    isBusyRef.current = false
+    return
+  }
 
-    if (startFrame === endFrame) {
-      currentFrameRef.current = endFrame
+  // Protect every frame required for this transition.
+  pinFrameRange(startFrame, endFrame, isMobile)
 
-      setCurrentFrame(endFrame)
-      setIsPlaying(false)
-
-      isBusyRef.current = false
-      return
-    }
-
-    // Continue preloading in the background. If the
-    // upcoming frames were already prepared, this reuses
-    // their existing cached loading promises.
-    preloadFrameRangeInBackground(
-      startFrame,
-      endFrame,
-      isMobile
-    )
-
-    let lastDisplayedFrame = startFrame
+  try {
+    // Prepare all frames before starting playback.
+    const frameNumbers: number[] = []
 
     for (
-      let frame = startFrame + direction;
-      direction > 0
-        ? frame <= endFrame
-        : frame >= endFrame;
+      let frame = startFrame;
+      direction > 0 ? frame <= endFrame : frame >= endFrame;
       frame += direction
     ) {
-      const loaded = await preloadFrame(frame, isMobile)
-
-      if (transitionId !== transitionIdRef.current) {
-        return
-      }
-
-      if (loaded && imageRef.current) {
-        imageRef.current.src = getFramePath(frame, isMobile)
-
-        lastDisplayedFrame = frame
-        currentFrameRef.current = frame
-      } else if (!loaded) {
-        console.warn(
-          `Timeline frame could not be loaded: ${frame}`
-        )
-      }
-
-      await waitForFrameInterval()
-
-      if (transitionId !== transitionIdRef.current) {
-        return
-      }
+      frameNumbers.push(frame)
     }
 
-    // Commit the final frame after playback finishes.
-    currentFrameRef.current = lastDisplayedFrame
+    const loadedFrames = await Promise.all(
+      frameNumbers.map((frame) => preloadFrame(frame, isMobile))
+    )
 
-    setCurrentFrame(lastDisplayedFrame)
-    setIsPlaying(false)
+    if (transitionId !== transitionIdRef.current) return
 
-    isBusyRef.current = false
+    if (loadedFrames.some((loaded) => !loaded)) {
+      console.warn('Some timeline frames could not be loaded.')
+    }
+
+    const playableFrames = frameNumbers.filter(
+      (_, index) => loadedFrames[index]
+    )
+
+    if (playableFrames.length === 0) return
+
+    let frameIndex = 0
+    
+    let previousTimestamp = 0
+    let animationId = 0
+
+    const displayFrame = (frame: number) => {
+      const path = getFramePath(frame, isMobile)
+      const cached = frameCache.get(path)
+
+      if (!cached?.loaded || !imageRef.current) return
+
+      touchCache(path, cached)
+      imageRef.current.src = cached.image.src
+
+      
+      currentFrameRef.current = frame
+    }
+
+    // Display the first available frame immediately.
+    displayFrame(playableFrames[0])
+    frameIndex = 1
+
+    await new Promise<void>((resolve) => {
+      const animate = (timestamp: number) => {
+        if (transitionId !== transitionIdRef.current) {
+          cancelAnimationFrame(animationId)
+          resolve()
+          return
+        }
+
+        if (previousTimestamp === 0) {
+          previousTimestamp = timestamp
+        }
+
+        const elapsed = timestamp - previousTimestamp
+
+        if (elapsed >= FRAME_INTERVAL) {
+          const framesToAdvance = Math.max(
+            1,
+            Math.floor(elapsed / FRAME_INTERVAL)
+          )
+
+          frameIndex = Math.min(
+            frameIndex + framesToAdvance,
+            playableFrames.length - 1
+          )
+
+          displayFrame(playableFrames[frameIndex])
+
+          previousTimestamp = timestamp
+        }
+
+        if (frameIndex >= playableFrames.length - 1) {
+          resolve()
+          return
+        }
+
+        animationId = requestAnimationFrame(animate)
+      }
+
+      animationId = requestAnimationFrame(animate)
+    })
+
+    if (transitionId !== transitionIdRef.current) return
+
+    // Ensure the exact destination frame is displayed.
+    displayFrame(endFrame)
+
+    currentFrameRef.current = endFrame
+    setCurrentFrame(endFrame)
+  } finally {
+    unpinFrames()
+
+    if (transitionId === transitionIdRef.current) {
+      setIsPlaying(false)
+      isBusyRef.current = false
+    }
   }
+}
+
 
   // --------------------------------------------------
   // NEXT PHASE
