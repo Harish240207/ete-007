@@ -83,14 +83,10 @@ const mobilePhases = [
 
 const DESKTOP_INTRO_IMAGE = '/images/Timeline/start_frame.png'
 
-const DESKTOP_FRAME_INTERVAL = 20
+const FRAME_RATE = 50
+const FRAME_INTERVAL = 1000 / FRAME_RATE
 
-// Mobile animation speed: 180 frames per second.
-// On a 60Hz display, approximately 3 frames advance per refresh.
-const MOBILE_FRAME_RATE = 180
-
-const DESKTOP_PRELOAD_AHEAD = 10
-const MOBILE_PRELOAD_AHEAD = 40
+const PRELOAD_CONCURRENCY = 8
 
 type CachedFrame = {
   image: HTMLImageElement
@@ -120,6 +116,7 @@ function preloadFrame(
   isMobile: boolean
 ): Promise<boolean> {
   const path = getFramePath(frame, isMobile)
+
   const cached = frameCache.get(path)
 
   if (cached) return cached.promise
@@ -132,6 +129,7 @@ function preloadFrame(
 
     const finish = async (success: boolean) => {
       if (settled) return
+
       settled = true
 
       if (success) {
@@ -169,6 +167,8 @@ function preloadFrame(
 
 // --------------------------------------------------
 // PRELOAD COMPLETE TRANSITION
+// Uses limited concurrency to avoid overwhelming
+// the browser with too many simultaneous requests.
 // --------------------------------------------------
 
 async function preloadFrameRange(
@@ -188,39 +188,35 @@ async function preloadFrameRange(
     frames.push(frame)
   }
 
-  const results = await Promise.all(
-    frames.map(frame => preloadFrame(frame, isMobile))
+  if (frames.length === 0) return true
+
+  let nextIndex = 0
+  let allLoaded = true
+
+  const worker = async () => {
+    while (true) {
+      const index = nextIndex++
+
+      if (index >= frames.length) return
+
+      const loaded = await preloadFrame(frames[index], isMobile)
+
+      if (!loaded) {
+        allLoaded = false
+      }
+    }
+  }
+
+  const workerCount = Math.min(
+    PRELOAD_CONCURRENCY,
+    frames.length
   )
 
-  return results.every(Boolean)
-}
+  await Promise.all(
+    Array.from({ length: workerCount }, () => worker())
+  )
 
-// --------------------------------------------------
-// PRELOAD UPCOMING FRAMES
-// --------------------------------------------------
-
-function preloadUpcomingFrames(
-  currentFrame: number,
-  targetFrame: number,
-  direction: number,
-  isMobile: boolean
-) {
-  const preloadAhead = isMobile
-    ? MOBILE_PRELOAD_AHEAD
-    : DESKTOP_PRELOAD_AHEAD
-
-  for (let i = 1; i <= preloadAhead; i++) {
-    const frame = currentFrame + direction * i
-
-    const withinTarget =
-      direction > 0
-        ? frame <= targetFrame
-        : frame >= targetFrame
-
-    if (!withinTarget) break
-
-    void preloadFrame(frame, isMobile)
-  }
+  return allLoaded
 }
 
 // --------------------------------------------------
@@ -263,7 +259,9 @@ export default function TimelineSection() {
 
       const frame =
         phase === -1
-          ? mobile ? 299 : 1
+          ? mobile
+            ? 299
+            : 1
           : phaseList[phase].frame
 
       transitionIdRef.current += 1
@@ -286,38 +284,18 @@ export default function TimelineSection() {
   }, [])
 
   // --------------------------------------------------
-  // PRELOAD UPCOMING FRAMES
+  // SMOOTH FRAME ANIMATION
+  // Shared by desktop and mobile.
+  // Uses requestAnimationFrame instead of repeatedly
+  // waiting for individual image loads.
   // --------------------------------------------------
 
   useEffect(() => {
     if (!isPlaying) return
 
-    preloadUpcomingFrames(
-      currentFrame,
-      targetFrame,
-      direction,
-      isMobile
-    )
-  }, [
-    currentFrame,
-    targetFrame,
-    direction,
-    isPlaying,
-    isMobile,
-  ])
-
-  // --------------------------------------------------
-  // MOBILE ANIMATION
-  // IMPORTANT: currentFrame IS NOT A DEPENDENCY HERE.
-  // This prevents the animation from restarting on
-  // every frame update.
-  // --------------------------------------------------
-
-  useEffect(() => {
-    if (!isPlaying || !isMobile) return
-
     let cancelled = false
     let animationId = 0
+
     let startTimestamp: number | null = null
     let lastDisplayedFrame = currentFrame
 
@@ -333,9 +311,8 @@ export default function TimelineSection() {
 
       const elapsed = timestamp - startTimestamp
 
-      // Advance multiple frames per screen refresh.
       const framesElapsed = Math.floor(
-        (elapsed * MOBILE_FRAME_RATE) / 1000
+        elapsed / FRAME_INTERVAL
       )
 
       const framesToAdvance = Math.min(
@@ -369,60 +346,14 @@ export default function TimelineSection() {
   }, [
     isPlaying,
     isMobile,
-  ])
-
-  // --------------------------------------------------
-  // DESKTOP ANIMATION
-  // ORIGINAL DESKTOP LOGIC PRESERVED
-  // --------------------------------------------------
-
-  useEffect(() => {
-    if (!isPlaying || isMobile) return
-
-    let cancelled = false
-
-    const nextFrame = currentFrame + direction
-
-    const reachedTarget =
-      direction > 0
-        ? nextFrame >= targetFrame
-        : nextFrame <= targetFrame
-
-    const frameToLoad = reachedTarget
-      ? targetFrame
-      : nextFrame
-
-    const timer = window.setTimeout(async () => {
-      const loaded = await preloadFrame(frameToLoad, false)
-
-      if (cancelled) return
-
-      if (!loaded) {
-        setIsPlaying(false)
-        return
-      }
-
-      setCurrentFrame(frameToLoad)
-
-      if (reachedTarget) {
-        setIsPlaying(false)
-      }
-    }, DESKTOP_FRAME_INTERVAL)
-
-    return () => {
-      cancelled = true
-      window.clearTimeout(timer)
-    }
-  }, [
-    currentFrame,
     targetFrame,
     direction,
-    isPlaying,
-    isMobile,
   ])
 
   // --------------------------------------------------
   // NAVIGATION BETWEEN PHASES
+  // Preload and decode every transition frame before
+  // beginning playback on both desktop and mobile.
   // --------------------------------------------------
 
   const transitionTo = async (
@@ -439,16 +370,11 @@ export default function TimelineSection() {
 
     const nextDirection = endFrame >= startFrame ? 1 : -1
 
-    const firstFrame =
-      startFrame === endFrame
-        ? endFrame
-        : startFrame + nextDirection
-
-    // Mobile: preload complete transition.
-    // Desktop: load only the first frame.
-    const loaded = isMobile
-      ? await preloadFrameRange(startFrame, endFrame, true)
-      : await preloadFrame(firstFrame, false)
+    const loaded = await preloadFrameRange(
+      startFrame,
+      endFrame,
+      isMobile
+    )
 
     if (transitionId !== transitionIdRef.current) return
 
@@ -458,6 +384,8 @@ export default function TimelineSection() {
     setIsPreparing(false)
 
     if (!loaded) {
+      console.error('Some timeline frames could not be loaded.')
+
       setCurrentFrame(endFrame)
       setIsPlaying(false)
       return
@@ -469,16 +397,8 @@ export default function TimelineSection() {
       return
     }
 
-    // Mobile: begin from the existing milestone.
-    if (isMobile) {
-      setCurrentFrame(startFrame)
-      setIsPlaying(true)
-      return
-    }
-
-    // Desktop: original starting position.
-    setCurrentFrame(firstFrame)
-    setIsPlaying(firstFrame !== endFrame)
+    setCurrentFrame(startFrame)
+    setIsPlaying(true)
   }
 
   // --------------------------------------------------
@@ -495,9 +415,15 @@ export default function TimelineSection() {
 
       setIsPreparing(true)
 
-      await preloadFrame(firstFrame, isMobile)
+      const loaded = await preloadFrame(firstFrame, isMobile)
 
       if (transitionId !== transitionIdRef.current) return
+
+      if (!loaded) {
+        console.error('Timeline opening frame could not be loaded.')
+        setIsPreparing(false)
+        return
+      }
 
       setCurrentFrame(firstFrame)
       setTargetFrame(firstFrame)
