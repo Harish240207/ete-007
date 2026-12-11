@@ -733,3 +733,229 @@
     width: 220px;
   }
 }
+
+
+
+
+
+/* =========================================================
+   ETE 007 — MOBILE BOOK FIT + SWIPE DISCOVERY
+   Mobile-only overrides. Desktop remains unchanged.
+   ========================================================= */
+
+/* Hidden on desktop and tablet */
+.ete-book-swipe-hint {
+  display: none;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ete-book-carousel {
+    min-height: auto;
+    padding-top: 25px;
+    padding-bottom: 30px;
+    overflow: hidden;
+  }
+
+  .ete-bookshelf-label {
+    padding: 0 6%;
+    gap: 10px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .ete-bookshelf-label span:first-child {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* Give the scaled book enough vertical room */
+  .ete-book-scene {
+    width: 100%;
+    height: clamp(390px, 105vw, 470px);
+    margin-top: 18px;
+    overflow: hidden;
+    perspective: 1200px;
+    perspective-origin: 50% 45%;
+    touch-action: pan-y;
+  }
+
+  .ete-book-track {
+    bottom: 27px;
+  }
+
+  .ete-book-wrapper {
+    bottom: 0;
+    transform-origin: left bottom;
+  }
+
+  .ete-book {
+    width: 220px;
+    transform-origin: left center;
+  }
+
+  .ete-book-hinge,
+  .ete-book-front,
+  .ete-book-inside,
+  .ete-book-back {
+    width: 220px;
+  }
+
+  .ete-book-cover-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Swipe instruction */
+  .ete-book-swipe-hint {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: fit-content;
+    max-width: 90%;
+    margin: 4px auto 0;
+    padding: 10px 15px;
+    border: 1px solid rgba(197, 164, 93, 0.22);
+    background: rgba(197, 164, 93, 0.035);
+    color: var(--ete-book-gold);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-align: center;
+    white-space: nowrap;
+    animation: eteSwipeHintPulse 2s ease-in-out infinite;
+  }
+
+  .ete-book-swipe-arrow {
+    display: inline-block;
+    font-size: 15px;
+    line-height: 1;
+    animation: eteSwipeArrowMove 1.2s ease-in-out infinite;
+  }
+
+  .ete-book-swipe-arrow:last-child {
+    animation-delay: 0.2s;
+  }
+
+  /* Selected track information */
+  .ete-book-caption {
+    width: 88%;
+    margin: 14px auto 0;
+    padding-top: 17px;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .ete-book-caption-label {
+    font-size: 8px;
+    letter-spacing: 1.7px;
+  }
+
+  .ete-book-caption h3 {
+    margin-top: 9px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .ete-book-caption p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .ete-book-caption-number {
+    padding-top: 2px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  /* Navigation controls */
+  .ete-book-controls {
+    width: 88%;
+    margin: 22px auto 0;
+    gap: 10px;
+    font-size: 7px;
+    letter-spacing: 0.7px;
+  }
+
+  .ete-book-progress {
+    width: 55px;
+  }
+
+  .ete-book-close {
+    top: 15px;
+    right: 6%;
+    min-height: 35px;
+    padding: 0 10px;
+    font-size: 8px;
+  }
+}
+
+/* Smaller phones */
+@media (max-width: 380px) {
+  .ete-book-scene {
+    height: 390px;
+  }
+
+  .ete-book-swipe-hint {
+    gap: 9px;
+    padding: 9px 12px;
+    font-size: 7px;
+    letter-spacing: 1.2px;
+  }
+
+  .ete-book-caption h3 {
+    font-size: 14px;
+  }
+
+  .ete-book-caption p {
+    font-size: 14px;
+  }
+
+  .ete-book-controls {
+    gap: 7px;
+    font-size: 6px;
+  }
+
+  .ete-book-progress {
+    width: 40px;
+  }
+}
+
+/* Swipe hint animation */
+@keyframes eteSwipeHintPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes eteSwipeArrowMove {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: translateX(-5px);
+    opacity: 1;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .ete-book-swipe-hint,
+  .ete-book-swipe-arrow {
+    animation: none;
+  }
+}

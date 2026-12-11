@@ -33,7 +33,7 @@ export default function BookCarousel3D({
 
   const [activeIndex, setActiveIndex] = useState(0)
 
-  // All books use Book 1 dimensions.
+  // All books retain Book 1 dimensions.
   const BOOK_HEIGHT = tracks[0]?.height || 360
   const BOOK_SPINE_WIDTH = tracks[0]?.spineWidth || 40
 
@@ -63,25 +63,34 @@ export default function BookCarousel3D({
     stateRef.current.opened = openedIndex
   }, [readingTrack, tracks])
 
-  // Reset the bookshelf when its data changes.
+  // Always initialise the bookshelf at Book 1.
+  // This also resets the carousel if its track data changes.
   useEffect(() => {
     const state = stateRef.current
 
     state.current = 0
     state.target = 0
+    state.dragging = false
+    state.startX = 0
+    state.scrollStart = 0
+    state.dragged = false
     state.opened = -1
     state.openness = tracks.map(() => 0)
     state.lastActive = -1
 
     setActiveIndex(0)
+
     wrapperRefs.current = []
+
+    if (progressRef.current) {
+      progressRef.current.style.width = '0%'
+    }
   }, [tracks])
 
   // Main animation loop.
   useEffect(() => {
     if (tracks.length === 0) return
 
-    // Same spine width for every book.
     const spineWidths = tracks.map(() => BOOK_SPINE_WIDTH)
 
     const animate = () => {
@@ -135,6 +144,23 @@ export default function BookCarousel3D({
         setActiveIndex(currentActive)
       }
 
+      // Mobile-only fit calculation.
+      // Desktop always uses scale 1, preserving its current appearance.
+      const scene = sceneRef.current
+      const isMobile = window.innerWidth <= 768
+
+      let mobileScale = 1
+
+      if (isMobile && scene) {
+        const availableWidth = Math.max(0, scene.clientWidth - 32)
+        const availableHeight = Math.max(0, scene.clientHeight - 28)
+
+        const widthScale = availableWidth / OPEN_WIDTH
+        const heightScale = availableHeight / BOOK_HEIGHT
+
+        mobileScale = Math.min(1, widthScale, heightScale)
+      }
+
       wrapperRefs.current.forEach((element, index) => {
         if (!element) return
 
@@ -142,7 +168,7 @@ export default function BookCarousel3D({
         const openness = Math.max(0, 1 - Math.abs(difference))
         const eased = smoothstep(openness)
 
-        let x =
+        const x =
           positions[index] -
           cameraX +
           (1 - eased) * (spineWidths[index] / 2)
@@ -152,7 +178,7 @@ export default function BookCarousel3D({
 
         const rotateY = (1 - eased) * 90
         const zIndex = Math.round(100 - Math.abs(difference) * 10)
-        const scale = 1
+        const scale = mobileScale
 
         const targetOpen = state.opened === index ? 1 : 0
 
@@ -169,7 +195,8 @@ export default function BookCarousel3D({
           Math.max(0, (openProgress - 0.5) * 2),
         )
 
-        x += swingProgress * (OPEN_WIDTH / 2)
+        const finalX = x + swingProgress * (OPEN_WIDTH / 2)
+
         z += riseProgress * 135
         y -= riseProgress * 95
 
@@ -178,7 +205,7 @@ export default function BookCarousel3D({
         )
 
         element.style.transform = `
-          translateX(${x}px)
+          translateX(${finalX}px)
           translateY(${y}px)
           translateZ(${z}px)
           scale(${scale})
@@ -223,7 +250,7 @@ export default function BookCarousel3D({
         cancelAnimationFrame(rafRef.current)
       }
     }
-  }, [tracks, clampIndex, BOOK_SPINE_WIDTH])
+  }, [tracks, clampIndex, BOOK_SPINE_WIDTH, BOOK_HEIGHT])
 
   // Mouse wheel navigation is restricted to the bookshelf.
   useEffect(() => {
@@ -264,6 +291,10 @@ export default function BookCarousel3D({
     stateRef.current.dragged = false
     stateRef.current.startX = event.clientX
     stateRef.current.scrollStart = stateRef.current.target
+
+    // Capture touch/pointer movement so a swipe remains connected
+    // to the bookshelf even if the finger moves outside its bounds.
+    event.currentTarget.setPointerCapture(event.pointerId)
   }
 
   const handlePointerMove = (
@@ -274,18 +305,37 @@ export default function BookCarousel3D({
     if (!state.dragging || state.opened !== -1) return
 
     const distance = event.clientX - state.startX
+    const isMobile = window.innerWidth <= 768
 
     if (Math.abs(distance) > 5) {
       state.dragged = true
     }
 
+    // Keep desktop sensitivity unchanged.
+    // Mobile uses a more controlled swipe distance.
+    const sensitivity = isMobile ? 0.0045 : 0.009
+
     state.target = clampIndex(
-      state.scrollStart + distance * -0.009,
+      state.scrollStart + distance * -sensitivity,
     )
   }
 
-  const handlePointerUp = () => {
-    stateRef.current.dragging = false
+  const handlePointerUp = (
+    event?: React.PointerEvent<HTMLDivElement>,
+  ) => {
+    const state = stateRef.current
+
+    if (event?.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
+
+    state.dragging = false
+
+    // Snap mobile swipes to one clear book selection.
+    // Desktop retains its existing free movement behavior.
+    if (window.innerWidth <= 768 && state.dragged) {
+      state.target = clampIndex(Math.round(state.target))
+    }
   }
 
   const handleBookClick = (index: number) => {
@@ -323,10 +373,12 @@ export default function BookCarousel3D({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
+        onLostPointerCapture={() => {
+          stateRef.current.dragging = false
+        }}
       >
         <div className="ete-book-track">
           {tracks.map((track, index) => {
-            // Identical dimensions for every book.
             const spineWidth = BOOK_SPINE_WIDTH
 
             return (
@@ -448,6 +500,13 @@ export default function BookCarousel3D({
             )
           })}
         </div>
+      </div>
+
+      {/* Mobile swipe guidance. CSS will control its mobile-only visibility. */}
+      <div className="ete-book-swipe-hint" aria-hidden="true">
+        <span className="ete-book-swipe-arrow">←</span>
+        <span>SWIPE LEFT TO EXPLORE</span>
+        <span className="ete-book-swipe-arrow">←</span>
       </div>
 
       <div className="ete-book-caption">
