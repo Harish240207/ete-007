@@ -92,7 +92,7 @@ const mobilePhases = [
 const DESKTOP_INTRO_IMAGE = '/images/Timeline/start_frame.png'
 const MOBILE_INTRO_FRAME = 299
 
-const FRAME_RATE = 30
+const FRAME_RATE = 50
 const FRAME_INTERVAL = 1000 / FRAME_RATE
 
 const PRELOAD_CONCURRENCY = 6
@@ -369,11 +369,24 @@ export default function TimelineSection() {
   // PRELOAD THE FIRST PHASE
   // --------------------------------------------------
 
-  useEffect(() => {
-    // Prepare the first milestone before the user clicks
-    // the arrow on the intro screen.
-    void preloadFrame(phases[0].frame, isMobile)
-  }, [isMobile])
+  // --------------------------------------------------
+// PRELOAD THE FIRST PHASE AND UPCOMING TRANSITION
+// --------------------------------------------------
+
+useEffect(() => {
+  // Prepare the first milestone.
+  void preloadFrame(phases[0].frame, isMobile)
+
+  // Preload the complete first transition before the
+  // user reaches Phase 01 and clicks the next arrow.
+  if (phases.length > 1) {
+    preloadFrameRangeInBackground(
+      phases[0].frame,
+      phases[1].frame,
+      isMobile
+    )
+  }
+}, [isMobile])
 
   // --------------------------------------------------
   // PRELOAD THE UPCOMING TRANSITION
