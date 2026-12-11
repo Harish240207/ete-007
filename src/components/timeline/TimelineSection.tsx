@@ -84,11 +84,11 @@ const mobilePhases = [
 const DESKTOP_INTRO_IMAGE = '/images/Timeline/start_frame.png'
 
 const DESKTOP_FRAME_INTERVAL = 20
-const MOBILE_FRAME_INTERVAL = 20
+const MOBILE_FRAME_INTERVAL = 12
 
 // Separate preload limits: desktop remains unchanged.
 const DESKTOP_PRELOAD_AHEAD = 10
-const MOBILE_PRELOAD_AHEAD = 30
+const MOBILE_PRELOAD_AHEAD = 40
 
 type CachedFrame = {
   image: HTMLImageElement
