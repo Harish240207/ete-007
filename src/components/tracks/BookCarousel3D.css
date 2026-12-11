@@ -666,3 +666,70 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================================
+   ETE 007 — UNIFORM 3D BOOK DIMENSIONS
+   All books follow Book 1's dimensions.
+   ========================================================= */
+
+/* Consistent book geometry */
+.ete-book {
+  width: 220px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* Every book face follows the same book height */
+.ete-book-hinge,
+.ete-book-front,
+.ete-book-inside,
+.ete-book-back,
+.ete-book-spine,
+.ete-book-page,
+.ete-book-pages-right {
+  box-sizing: border-box;
+}
+
+/* Prevent artwork from changing book dimensions */
+.ete-book-cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Keep all books aligned to the same shelf baseline */
+.ete-book-wrapper {
+  bottom: 0;
+  transform-origin: left bottom;
+}
+
+/* Ensure the scene has enough room for the books */
+.ete-book-scene {
+  overflow: hidden;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .ete-book-scene {
+    overflow: hidden;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ete-book-scene {
+    overflow: hidden;
+  }
+
+  .ete-book {
+    width: 220px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
+  .ete-book {
+    width: 220px;
+  }
+}

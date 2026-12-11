@@ -33,6 +33,10 @@ export default function BookCarousel3D({
 
   const [activeIndex, setActiveIndex] = useState(0)
 
+  // All books use Book 1 dimensions.
+  const BOOK_HEIGHT = tracks[0]?.height || 360
+  const BOOK_SPINE_WIDTH = tracks[0]?.spineWidth || 40
+
   const stateRef = useRef({
     current: 0,
     target: 0,
@@ -62,11 +66,13 @@ export default function BookCarousel3D({
   // Reset the bookshelf when its data changes.
   useEffect(() => {
     const state = stateRef.current
+
     state.current = 0
     state.target = 0
     state.opened = -1
     state.openness = tracks.map(() => 0)
     state.lastActive = -1
+
     setActiveIndex(0)
     wrapperRefs.current = []
   }, [tracks])
@@ -75,7 +81,8 @@ export default function BookCarousel3D({
   useEffect(() => {
     if (tracks.length === 0) return
 
-    const spineWidths = tracks.map((track) => track.spineWidth || 40)
+    // Same spine width for every book.
+    const spineWidths = tracks.map(() => BOOK_SPINE_WIDTH)
 
     const animate = () => {
       const state = stateRef.current
@@ -145,7 +152,7 @@ export default function BookCarousel3D({
 
         const rotateY = (1 - eased) * 90
         const zIndex = Math.round(100 - Math.abs(difference) * 10)
-        const scale = 1 + eased * 0.045
+        const scale = 1
 
         const targetOpen = state.opened === index ? 1 : 0
 
@@ -187,7 +194,7 @@ export default function BookCarousel3D({
 
         if (hinge) {
           hinge.style.transform = `
-            translateZ(${spineWidths[index] / 2}px)
+            translateZ(${BOOK_SPINE_WIDTH / 2}px)
             rotateY(${swingProgress * -140}deg)
           `
         }
@@ -216,7 +223,7 @@ export default function BookCarousel3D({
         cancelAnimationFrame(rafRef.current)
       }
     }
-  }, [tracks, clampIndex])
+  }, [tracks, clampIndex, BOOK_SPINE_WIDTH])
 
   // Mouse wheel navigation is restricted to the bookshelf.
   useEffect(() => {
@@ -319,7 +326,8 @@ export default function BookCarousel3D({
       >
         <div className="ete-book-track">
           {tracks.map((track, index) => {
-            const spineWidth = track.spineWidth || 40
+            // Identical dimensions for every book.
+            const spineWidth = BOOK_SPINE_WIDTH
 
             return (
               <div
@@ -347,7 +355,9 @@ export default function BookCarousel3D({
               >
                 <div
                   className="ete-book"
-                  style={{ height: `${track.height}px` }}
+                  style={{
+                    height: `${BOOK_HEIGHT}px`,
+                  }}
                 >
                   <div
                     className="ete-book-hinge"
