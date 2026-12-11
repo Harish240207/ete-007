@@ -83,8 +83,10 @@ const mobilePhases = [
 
 const DESKTOP_INTRO_IMAGE = '/images/Timeline/start_frame.png'
 
-const DESKTOP_FRAME_INTERVAL = 45
-const MOBILE_FRAME_INTERVAL = 35
+const DESKTOP_FRAME_INTERVAL = 20
+const MOBILE_FRAME_INTERVAL = 20
+
+const PRELOAD_AHEAD = 10
 
 type CachedFrame = {
   image: HTMLImageElement
@@ -95,8 +97,6 @@ const frameCache = new Map<string, CachedFrame>()
 
 // --------------------------------------------------
 // FRAME PATHS
-// IMPORTANT: Timeline uses uppercase T on both
-// desktop and mobile. Linux paths are case-sensitive.
 // --------------------------------------------------
 
 function getFramePath(frame: number, isMobile: boolean) {
@@ -108,7 +108,7 @@ function getFramePath(frame: number, isMobile: boolean) {
 }
 
 // --------------------------------------------------
-// PRELOAD AND DECODE INDIVIDUAL FRAMES
+// PRELOAD AND DECODE FRAMES
 // --------------------------------------------------
 
 function preloadFrame(
@@ -136,7 +136,7 @@ function preloadFrame(
             await image.decode()
           }
         } catch {
-          // The browser may already have decoded the image.
+          // Continue if the browser has already decoded the image.
         }
       }
 
@@ -161,6 +161,30 @@ function preloadFrame(
   frameCache.set(path, { image, promise })
 
   return promise
+}
+
+// --------------------------------------------------
+// PRELOAD UPCOMING FRAMES IN BACKGROUND
+// --------------------------------------------------
+
+function preloadUpcomingFrames(
+  currentFrame: number,
+  targetFrame: number,
+  direction: number,
+  isMobile: boolean
+) {
+  for (let i = 1; i <= PRELOAD_AHEAD; i++) {
+    const frame = currentFrame + direction * i
+
+    const withinTarget =
+      direction > 0
+        ? frame <= targetFrame
+        : frame >= targetFrame
+
+    if (!withinTarget) break
+
+    void preloadFrame(frame, isMobile)
+  }
 }
 
 // --------------------------------------------------
@@ -190,8 +214,6 @@ export default function TimelineSection() {
 
   // --------------------------------------------------
   // SCREEN SIZE DETECTION
-  // This effect runs only on mount and resize.
-  // It does NOT restart animation on phase changes.
   // --------------------------------------------------
 
   useEffect(() => {
@@ -228,8 +250,28 @@ export default function TimelineSection() {
   }, [])
 
   // --------------------------------------------------
+  // PRELOAD UPCOMING FRAMES
+  // --------------------------------------------------
+
+  useEffect(() => {
+    if (!isPlaying) return
+
+    preloadUpcomingFrames(
+      currentFrame,
+      targetFrame,
+      direction,
+      isMobile
+    )
+  }, [
+    currentFrame,
+    targetFrame,
+    direction,
+    isPlaying,
+    isMobile,
+  ])
+
+  // --------------------------------------------------
   // FRAME-BY-FRAME ANIMATION
-  // Loads the next frame before displaying it.
   // --------------------------------------------------
 
   useEffect(() => {
@@ -327,12 +369,12 @@ export default function TimelineSection() {
 
   // --------------------------------------------------
   // NEXT PHASE
-  // Opening -> Phase 01 is instantaneous.
   // --------------------------------------------------
 
   const goToNext = async () => {
     if (isBusy) return
 
+    // Opening -> Phase 01: instant transition.
     if (isIntro) {
       const firstFrame = phases[0].frame
 
@@ -366,12 +408,12 @@ export default function TimelineSection() {
 
   // --------------------------------------------------
   // PREVIOUS PHASE
-  // Phase 01 -> Opening is instantaneous.
   // --------------------------------------------------
 
   const goToPrevious = async () => {
     if (isBusy || isIntro) return
 
+    // Phase 01 -> Opening: instant transition.
     if (activePhase === 0) {
       const openingFrame = isMobile ? 299 : 1
 
