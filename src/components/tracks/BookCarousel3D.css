@@ -959,3 +959,125 @@
     animation: none;
   }
 }
+
+
+
+
+/* =========================================================
+   ETE 007 — COMPACT HORIZONTAL TRACK SELECTION TABS
+   ========================================================= */
+
+.ete-track-selector {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: fit-content;
+  max-width: 90%;
+  margin: 16px auto 0;
+  border: 1px solid rgba(197, 164, 93, 0.32);
+  overflow: hidden;
+}
+
+.ete-track-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 0;
+  border-right: 1px solid rgba(197, 164, 93, 0.2);
+  border-radius: 0;
+  background: rgba(11, 13, 16, 0.72);
+  color: #a5a5a5;
+  cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+.ete-track-tab:last-child {
+  border-right: 0;
+}
+
+.ete-track-tab:hover:not(:disabled) {
+  background: rgba(197, 164, 93, 0.1);
+  color: var(--ete-book-gold-light);
+}
+
+.ete-track-tab.is-active {
+  background: rgba(197, 164, 93, 0.2);
+  color: var(--ete-book-gold-light);
+  box-shadow: inset 0 -2px 0 var(--ete-book-gold);
+}
+
+.ete-track-tab-number {
+  color: var(--ete-book-gold);
+  font-size: 7px;
+  opacity: 0.8;
+}
+
+.ete-track-tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ete-track-tab:focus-visible {
+  outline: 2px solid var(--ete-book-gold-light);
+  outline-offset: -3px;
+}
+
+/* Mobile — compact, non-scrollable track selector */
+@media (max-width: 600px) {
+  .ete-track-selector {
+    display: flex;
+    justify-content: center;
+    width: 94%;
+    max-width: 94%;
+    margin: 12px auto 0;
+    overflow: hidden;
+  }
+
+  .ete-track-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 26px;
+    padding: 5px 3px;
+    gap: 3px;
+    font-size: 6px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+
+  .ete-track-tab-number {
+    font-size: 6px;
+  }
+}
+
+/* Very small mobile screens */
+@media (max-width: 380px) {
+  .ete-track-selector {
+    width: 96%;
+    max-width: 96%;
+  }
+
+  .ete-track-tab {
+    min-height: 24px;
+    padding: 4px 2px;
+    gap: 2px;
+    font-size: 5.5px;
+    letter-spacing: 0;
+  }
+
+  .ete-track-tab-number {
+    font-size: 5px;
+  }
+}

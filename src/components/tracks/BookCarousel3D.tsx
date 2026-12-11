@@ -374,6 +374,30 @@ export default function BookCarousel3D({
         <span>CLASSIFIED ARCHIVE / TRACK INDEX</span>
       </div>
 
+      {/* Track selection tabs */}
+<div className="ete-track-selector" aria-label="Select a track">
+  {tracks.map((track, index) => (
+    <button
+      key={track.id}
+      type="button"
+      className={`ete-track-tab ${
+        activeIndex === index ? 'is-active' : ''
+      }`}
+      onClick={() => {
+        if (stateRef.current.opened !== -1) return
+        stateRef.current.target = index
+      }}
+      disabled={Boolean(readingTrack)}
+      aria-pressed={activeIndex === index}
+    >
+      <span className="ete-track-tab-number">
+        {track.number}
+      </span>
+      <span>{track.shortTitle}</span>
+    </button>
+  ))}
+</div>
+
       <div
         ref={sceneRef}
         className={`ete-book-scene ${
